@@ -63,6 +63,7 @@ Changes that are not related to specific components
 - [Fieldset] The Storybook example's first name input no longer has an empty `aria-labelledby` attribute.
 - [StepByStep] The step marker and number are drawn with `:before` and the connecting line with `:after`, so screen readers read the step number of a numbered step by step at the start of the step instead of after its content.
 - [LoadingSpinner, Button] The loading spinner Storybook examples have `aria-hidden="true"`, so screen readers do not announce the spinner as an empty group.
+- [Notification] The "With close button" Storybook example sets `role="alert"` on the notification content instead of the whole notification, so the close button is not read as part of the alert.
 
 ### Documentation
 
