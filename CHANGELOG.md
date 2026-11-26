@@ -35,6 +35,7 @@ Changes that are not related to specific components
 - [StepByStep] Screen readers read the step number of a numbered step by step at the start of the step instead of after its content.
 - [LoadingSpinner] The spinner element has `aria-hidden="true"`, so screen readers do not announce it as an empty group. The loading status is still announced with `loadingText` and `loadingFinishedText`.
 - [Accordion] After the close button closes the accordion, focus is no longer moved back to the header button a moment later.
+- [Breadcrumb] Items that have the same title no longer cause duplicate React key warnings.
 - [DateInput] The date picker's month change announcement puts the month and year inside the alert, so screen readers read it.
 - [Notification] Toast and invisible notifications set `role="alert"` on the notification content instead of the whole notification, so screen readers no longer read the close button's name as part of the alert. An `aria-live` prop is set on that alert too.
 
