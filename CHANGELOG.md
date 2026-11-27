@@ -51,7 +51,9 @@ Changes that are not related to specific components
 
 #### Fixed
 
-- [Component] What bugs/typos are fixed?
+- [NumberInput, PasswordInput, PhoneInput, SearchInput, TextArea, TextInput] The Storybook examples link the assistive, error, success and info texts to the input with `aria-describedby`, so screen readers read them when the input is focused.
+- [PasswordInput] The Storybook examples close the reveal password button and name it "Show password" instead of "Search".
+- [SearchInput] The Storybook example closes the search button.
 
 ### Documentation
 
@@ -71,7 +73,7 @@ Changes that are not related to specific components
 
 #### Fixed
 
-- [Component] What bugs/typos are fixed?
+- [NumberInput, PasswordInput, PhoneInput, SearchInput, TextArea, TextInput] The core HTML examples link the assistive and error texts to the input with `aria-describedby`, so screen readers read them when the input is focused.
 
 ### Figma
 

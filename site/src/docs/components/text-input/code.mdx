@@ -54,9 +54,9 @@ import { TextInput } from 'hds-react';
   <div class="hds-text-input">
     <label for="textinput-core" class="hds-text-input__label">Label<span class="hds-text-input__required">*</span></label>
     <div class="hds-text-input__input-wrapper">
-      <input id="textinput-core" class="hds-text-input__input" type="text" placeholder="Placeholder" required />
+      <input id="textinput-core" aria-describedby="textinput-core-helper" class="hds-text-input__input" type="text" placeholder="Placeholder" required />
     </div>
-    <span class="hds-text-input__helper-text">Assistive text</span>
+    <span id="textinput-core-helper" class="hds-text-input__helper-text">Assistive text</span>
   </div>
 
   <div class="hds-text-input" style="margin-top:var(--spacing-s);">
@@ -64,9 +64,9 @@ import { TextInput } from 'hds-react';
       Label
     </label>
     <div class="hds-text-input__input-wrapper">
-      <input id="textinput-disabled-core" class="hds-text-input__input" type="text" value="Text input value" disabled />
+      <input id="textinput-disabled-core" aria-describedby="textinput-disabled-core-helper" class="hds-text-input__input" type="text" value="Text input value" disabled />
     </div>
-    <span class="hds-text-input__helper-text">Assistive text</span>
+    <span id="textinput-disabled-core-helper" class="hds-text-input__helper-text">Assistive text</span>
   </div>
 
   <div class="hds-text-input hds-text-input--invalid" style="margin-top:var(--spacing-s);">
@@ -74,10 +74,10 @@ import { TextInput } from 'hds-react';
       Label
     </label>
     <div class="hds-text-input__input-wrapper">
-      <input id="textinput-invalid-core" class="hds-text-input__input" type="text" value="Text input value" />
+      <input id="textinput-invalid-core" aria-describedby="textinput-invalid-core-helper textinput-invalid-core-error" class="hds-text-input__input" type="text" value="Text input value" />
     </div>
-    <span class="hds-text-input__error-text">Error text</span>
-    <span class="hds-text-input__helper-text">Assistive text</span>
+    <span id="textinput-invalid-core-error" class="hds-text-input__error-text">Error text</span>
+    <span id="textinput-invalid-core-helper" class="hds-text-input__helper-text">Assistive text</span>
   </div>
 </div>
 ```
@@ -107,9 +107,9 @@ import { TextInput } from 'hds-react';
     Label
   </label>
   <div class="hds-text-input__input-wrapper">
-    <input id="textinput-readonly-core" class="hds-text-input__input" type="text" value="Text input value" readonly />
+    <input id="textinput-readonly-core" aria-describedby="textinput-readonly-core-helper" class="hds-text-input__input" type="text" value="Text input value" readonly />
   </div>
-  <span class="hds-text-input__helper-text">Assistive text</span>
+  <span id="textinput-readonly-core-helper" class="hds-text-input__helper-text">Assistive text</span>
 </div>
 ```
 

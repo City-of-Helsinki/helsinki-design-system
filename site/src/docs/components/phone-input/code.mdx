@@ -35,9 +35,9 @@ import { PhoneInput } from 'hds-react';
 <div class="hds-text-input" style="max-width:320px">
   <label for="phone-input-1-core" class="hds-text-input__label"> Phone number </label>
   <div class="hds-text-input__input-wrapper">
-    <input id="phone-input-1-core" class="hds-text-input__input" type="tel" autocomplete="tel" value="0451234567" />
+    <input id="phone-input-1-core" aria-describedby="phone-input-1-core-helper" class="hds-text-input__input" type="tel" autocomplete="tel" value="0451234567" />
   </div>
-  <span class="hds-text-input__helper-text">Assistive text</span>
+  <span id="phone-input-1-core-helper" class="hds-text-input__helper-text">Assistive text</span>
 </div>
 ```
 
