@@ -54,9 +54,9 @@ import { TextArea } from 'hds-react';
   <div class="hds-text-input">
     <label for="textarea-core" class="hds-text-input__label">Label<span class="hds-text-input__required">*</span></label>
     <div class="hds-text-input__input-wrapper">
-      <textarea id="textarea-core" class="hds-text-input__input" placeholder="Placeholder" required></textarea>
+      <textarea id="textarea-core" aria-describedby="textarea-core-helper" class="hds-text-input__input" placeholder="Placeholder" required></textarea>
     </div>
-    <span class="hds-text-input__helper-text">Assistive text</span>
+    <span id="textarea-core-helper" class="hds-text-input__helper-text">Assistive text</span>
   </div>
 
   <div class="hds-text-input" style="margin-top:var(--spacing-s);">
@@ -64,9 +64,9 @@ import { TextArea } from 'hds-react';
       Label
     </label>
     <div class="hds-text-input__input-wrapper">
-      <textarea id="textarea-disabled-core" class="hds-text-input__input" disabled>Text area value</textarea>
+      <textarea id="textarea-disabled-core" aria-describedby="textarea-disabled-core-helper" class="hds-text-input__input" disabled>Text area value</textarea>
     </div>
-    <span class="hds-text-input__helper-text">Assistive text</span>
+    <span id="textarea-disabled-core-helper" class="hds-text-input__helper-text">Assistive text</span>
   </div>
 
   <div class="hds-text-input hds-text-input--invalid" style="margin-top:var(--spacing-s);">
@@ -74,10 +74,10 @@ import { TextArea } from 'hds-react';
       Label
     </label>
     <div class="hds-text-input__input-wrapper">
-      <textarea id="textarea-invalid-core" class="hds-text-input__input">Text area value</textarea>
+      <textarea id="textarea-invalid-core" aria-describedby="textarea-invalid-core-helper textarea-invalid-core-error" class="hds-text-input__input">Text area value</textarea>
     </div>
-    <span class="hds-text-input__error-text">Error text</span>
-    <span class="hds-text-input__helper-text">Assistive text</span>
+    <span id="textarea-invalid-core-error" class="hds-text-input__error-text">Error text</span>
+    <span id="textarea-invalid-core-helper" class="hds-text-input__helper-text">Assistive text</span>
   </div>
 </div>
 ```
