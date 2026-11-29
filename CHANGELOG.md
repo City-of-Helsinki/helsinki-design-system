@@ -36,6 +36,7 @@ Changes that are not related to specific components
 - [LoadingSpinner] The spinner element has `aria-hidden="true"`, so screen readers do not announce it as an empty group. The loading status is still announced with `loadingText` and `loadingFinishedText`.
 - [Accordion] After the close button closes the accordion, focus is no longer moved back to the header button a moment later.
 - [Breadcrumb] Items that have the same title no longer cause duplicate React key warnings.
+- [DateInput] Clearing the field removes the error of an invalid or out-of-range date.
 - [DateInput] The date picker's month change announcement puts the month and year inside the alert, so screen readers read it.
 - [Link] Numbers in the link text are kept in the aria-label of an external link.
 - [Notification] Toast and invisible notifications set `role="alert"` on the notification content instead of the whole notification, so screen readers no longer read the close button's name as part of the alert. An `aria-live` prop is set on that alert too.
