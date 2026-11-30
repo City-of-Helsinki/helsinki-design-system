@@ -37,7 +37,7 @@ export const Default = () => `
 `;
 
 export const Invalid = () => `
-   <div class="hds-text-input">
+   <div class="hds-text-input hds-text-input--invalid">
      ${getLabel('input2')}
      <div class="hds-text-input__input-wrapper">
        <input
@@ -62,7 +62,7 @@ export const Invalid = () => `
 `;
 
 export const Success = () => `
-   <div class="hds-text-input">
+   <div class="hds-text-input hds-text-input--success">
      ${getLabel('input3')}
      <div class="hds-text-input__input-wrapper">
        <input

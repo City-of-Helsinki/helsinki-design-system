@@ -54,6 +54,7 @@ Changes that are not related to specific components
 - [NumberInput, PasswordInput, PhoneInput, SearchInput, TextArea, TextInput] The Storybook examples link the assistive, error, success and info texts to the input with `aria-describedby`, so screen readers read them when the input is focused.
 - [PasswordInput] The Storybook examples close the reveal password button and name it "Show password" instead of "Search".
 - [SearchInput] The Storybook example closes the search button.
+- [NumberInput, PasswordInput, PhoneInput] The invalid and success Storybook examples have the `hds-text-input--invalid` and `hds-text-input--success` classes, so the input border shows the state.
 
 ### Documentation
 
