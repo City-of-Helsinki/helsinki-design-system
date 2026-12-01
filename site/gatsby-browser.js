@@ -13,6 +13,17 @@ exports.wrapPageElement = ({ element, props }) => {
   return <Layout {...props}>{element}</Layout>;
 };
 
+// Keep the scroll position when switching between page tabs (src/components/PageTabs.js).
+// Each tab is a separate page, so Gatsby would scroll to the top on every tab switch.
+// Only new navigations from a tab are affected: back and forward still restore the saved position.
+// Returning undefined leaves the decision to Gatsby and gatsby-remark-autolink-headers.
+exports.shouldUpdateScroll = ({ routerProps: { location } }) => {
+  if (location.action === 'PUSH' && location.state?.pageTabNavigation) {
+    return false;
+  }
+  return undefined;
+};
+
 // Handle in-page anchor links ourselves.
 //
 // The doc pages render markdown links like [text](#slug) and heading permalink
