@@ -31,7 +31,7 @@ Changes that are not related to specific components
 
 #### Fixed
 
-- [Component] What bugs/typos are fixed?
+- [DateInput] Clearing the field removes the error of an invalid or out-of-range date.
 
 ### Core
 

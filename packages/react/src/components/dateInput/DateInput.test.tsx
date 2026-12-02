@@ -213,4 +213,21 @@ describe('<DateInput /> spec', () => {
     fireEvent.keyDown(input, { key: 'Enter' });
     expect(onChange).not.toHaveBeenCalled();
   });
+
+  it.each([
+    ['an invalid date', '32.1.2021', 'Invalid date or date format'],
+    ['a date outside the allowed range', '1.1.2020', 'Date is outside the allowed range'],
+  ])('removes the error when the field is cleared after %s', (_, value, errorText) => {
+    render(<DateInput id="date" label="Choose a date" language="en" minDate={new Date(2021, 0, 1)} />);
+    const input = screen.getByRole('textbox');
+    fireEvent.change(input, { target: { value } });
+    fireEvent.blur(input);
+    expect(input).toHaveAttribute('aria-invalid', 'true');
+    expect(screen.getByText(errorText)).toBeInTheDocument();
+
+    fireEvent.change(input, { target: { value: '' } });
+    fireEvent.blur(input);
+    expect(input).not.toHaveAttribute('aria-invalid');
+    expect(screen.queryByText(errorText)).not.toBeInTheDocument();
+  });
 });
