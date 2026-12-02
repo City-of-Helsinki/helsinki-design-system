@@ -10,6 +10,7 @@ linkWorkspacePackages: true
 minimumReleaseAge: 10080
 minimumReleaseAgeExclude:
   - 'hds-*'
+  - 'ws@8.23.1'
 
 
 # Hoist all dependencies to the root of node_modules, for better compatibility with packages that expect flat node_modules
