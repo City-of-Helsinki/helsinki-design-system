@@ -29,11 +29,12 @@ const PageTabs = ({ pageContext, children }) => {
   const slug = pageContext.frontmatter.slug;
 
   useEffect(() => {
-    const shouldFocusTab = pathToFocusTabOn !== null && pathToFocusTabOn === trimTrailingSlash(slug);
-    pathToFocusTabOn = null;
-    if (!shouldFocusTab) {
+    // Gatsby renders every started navigation, so a page loaded by an earlier tab click can render before
+    // the page of a later one. Only the page the target points to clears it, so the later page still gets the focus.
+    if (pathToFocusTabOn === null || pathToFocusTabOn !== trimTrailingSlash(slug)) {
       return undefined;
     }
+    pathToFocusTabOn = null;
     // Gatsby's router focuses its page wrapper in an effect of a parent component, which runs after this one.
     // The timeout lets that happen first, so the selected tab gets the focus.
     const timeout = setTimeout(() => {
