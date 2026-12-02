@@ -73,7 +73,7 @@ import { Fieldset, TextInput, Tooltip } from 'hds-react';
 
 ```html
 <div>
-  <fieldset class="hds-fieldset" style="max-width: 400px">
+  <fieldset id="fieldset-child-information" aria-describedby="fieldset-child-information-helper" class="hds-fieldset" style="max-width: 400px">
     <legend class="hds-fieldset-legend">Child information</legend>
     <div class="hds-text-input">
       <label for="first-name-child-1" class="hds-text-input__label">First name<span class="hds-text-input__required">*</span></label>
@@ -99,7 +99,7 @@ import { Fieldset, TextInput, Tooltip } from 'hds-react';
         />
       </div>
     </div>
-    <div class="helper-text">Assistive text</div>
+    <div id="fieldset-child-information-helper" class="helper-text">Assistive text</div>
   </fieldset>
   <fieldset class="hds-fieldset" style="max-width: 400px;margin-top: var(--spacing-s);">
     <legend class="hds-fieldset-legend">Guardian information</legend>

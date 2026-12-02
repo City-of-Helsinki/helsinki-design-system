@@ -5,8 +5,8 @@ import '../../icons/icon.css';
 import '../../icons/share.css';
 import '../../icons/angle-right.css';
 
-const getHelperText = (text = 'Assistive text') =>
-  `<div class="hds-selection-group__helper-text-gap helper-text">${text}</div>`;
+const getHelperText = (id, text = 'Assistive text') =>
+  `<div id="${id}-helper" class="hds-selection-group__helper-text-gap helper-text">${text}</div>`;
 
 const getCheckboxLabel = (id = 'input', label = 'Option') =>
   `<label for="${id}"  class="hds-checkbox__label">${label}</label>`;
@@ -119,29 +119,29 @@ export const Required = () => `
 `;
 
 export const InvalidWithHelperText = () => `
-  <fieldset class="hds-selection-group">
+  <fieldset id="selection-group-invalid-checkboxes" class="hds-selection-group" aria-describedby="selection-group-invalid-checkboxes-helper selection-group-invalid-checkboxes-error">
     <legend class="hds-selection-group__legend">
       Label
       <span class="hds-selection-group__required">*</span>
     </legend>
     <div class="hds-selection-group__items">
-      ${getCheckboxes('Required')}
+      ${getCheckboxes('Invalid')}
     </div>
-    <div class="hds-selection-group__error-text">Error text</div>
-     ${getHelperText()}
+    <div id="selection-group-invalid-checkboxes-error" class="hds-selection-group__error-text">Error text</div>
+     ${getHelperText('selection-group-invalid-checkboxes')}
   </fieldset>
   <br/>
   <br/>
-  <fieldset class="hds-selection-group">
+  <fieldset id="selection-group-invalid-radios" class="hds-selection-group" aria-describedby="selection-group-invalid-radios-helper selection-group-invalid-radios-error">
     <legend class="hds-selection-group__legend">
       Label
       <span class="hds-selection-group__required">*</span>
     </legend>
     <div class="hds-selection-group__items">
-      ${getRadios('Required')}
+      ${getRadios('Invalid')}
     </div>
-    <div class="hds-selection-group__error-text">Error text</div>
-    ${getHelperText()}
+    <div id="selection-group-invalid-radios-error" class="hds-selection-group__error-text">Error text</div>
+    ${getHelperText('selection-group-invalid-radios')}
   </fieldset>
 `;
 
@@ -205,20 +205,20 @@ WithParent.play = () => {
 };
 
 export const WithHelperText = () => `
-  <fieldset class="hds-selection-group">
+  <fieldset id="selection-group-helper-text-checkboxes" class="hds-selection-group" aria-describedby="selection-group-helper-text-checkboxes-helper">
     <legend class="hds-selection-group__legend">Label</legend>
     <div class="hds-selection-group__items">
-      ${getCheckboxes('Default')}
+      ${getCheckboxes('HelperText')}
     </div>
-    ${getHelperText()}
+    ${getHelperText('selection-group-helper-text-checkboxes')}
   </fieldset>
   <br/>
   <br/>
-  <fieldset class="hds-selection-group">
+  <fieldset id="selection-group-helper-text-radios" class="hds-selection-group" aria-describedby="selection-group-helper-text-radios-helper">
     <legend class="hds-selection-group__legend">Label</legend>
     <div class="hds-selection-group__items">
-      ${getRadios('Default')}
+      ${getRadios('HelperText')}
     </div>
-    ${getHelperText()}
+    ${getHelperText('selection-group-helper-text-radios')}
   </fieldset>
 `;

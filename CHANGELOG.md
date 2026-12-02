@@ -31,7 +31,7 @@ Changes that are not related to specific components
 
 #### Fixed
 
-- [Component] What bugs/typos are fixed?
+- [Fieldset, SelectionGroup] The assistive text, and the error text in SelectionGroup, are linked to the fieldset with `aria-describedby`, so screen readers read them when the user enters the group.
 
 ### Core
 
@@ -55,6 +55,8 @@ Changes that are not related to specific components
 - [PasswordInput] The Storybook examples close the reveal password button and name it "Show password" instead of "Search".
 - [SearchInput] The Storybook example closes the search button.
 - [NumberInput, PasswordInput, PhoneInput] The invalid and success Storybook examples have the `hds-text-input--invalid` and `hds-text-input--success` classes, so the input border shows the state.
+- [Fieldset, SelectionGroup] The Storybook examples link the assistive and error texts to the fieldset with `aria-describedby`, and each story has its own input ids.
+- [Fieldset] The Storybook example's first name input no longer has an empty `aria-labelledby` attribute.
 
 ### Documentation
 
@@ -75,6 +77,7 @@ Changes that are not related to specific components
 #### Fixed
 
 - [NumberInput, PasswordInput, PhoneInput, SearchInput, TextArea, TextInput] The core HTML examples link the assistive and error texts to the input with `aria-describedby`, so screen readers read them when the input is focused.
+- [Fieldset, SelectionGroup] The core HTML examples link the assistive text to the fieldset with `aria-describedby`.
 
 ### Figma
 
