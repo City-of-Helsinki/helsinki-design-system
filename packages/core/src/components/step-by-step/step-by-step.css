@@ -37,7 +37,12 @@ ol.hds-step-by-step__steps-container {
   top: calc(var(--spacing-l) + (var(--title-font-size) * var(--title-line-height) / 2) - (var(--circle-size) / 2));
 }
 
-.hds-step-by-step__step-item:after {
+/**
+ * The step marker (circle and, in a numbered list, the step number) is drawn
+ * with :before, so that screen readers read the number before the step content.
+ */
+
+.hds-step-by-step__step-item:before {
   background-color: #fff;
   border: 3px solid #000;
   border-radius: 50%;
@@ -47,7 +52,7 @@ ol.hds-step-by-step__steps-container {
   z-index: 2;
 }
 
-ol.hds-step-by-step__steps-container .hds-step-by-step__step-item:after {
+ol.hds-step-by-step__steps-container .hds-step-by-step__step-item:before {
   --line-height: 1.3;
 
   align-items: center;
@@ -84,7 +89,9 @@ ul.hds-step-by-step__steps-container {
   margin: 0 0 16px;
 }
 
-.hds-step-by-step__step-item:before {
+/* The line connecting the step to the next one */
+
+.hds-step-by-step__step-item:after {
   background-color: #000;
   height: calc(100% + var(--spacing-l));
   transform: translateX(-50%) translateX(calc(-0.5 * var(--circle-size)));
@@ -92,6 +99,6 @@ ul.hds-step-by-step__steps-container {
   z-index: 1;
 }
 
-.hds-step-by-step__step-item:last-of-type:before {
+.hds-step-by-step__step-item:last-of-type:after {
   display: none;
 }
