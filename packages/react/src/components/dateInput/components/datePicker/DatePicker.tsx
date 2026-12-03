@@ -419,7 +419,6 @@ export const DatePicker = (providedProps: DayPickerProps) => {
             {!disableConfirmation && (
               <Button
                 disabled={!selectedDate}
-                aria-disabled={!selectedDate}
                 size={ButtonSize.Small}
                 variant={ButtonVariant.Secondary}
                 iconStart={<IconCheck />}
