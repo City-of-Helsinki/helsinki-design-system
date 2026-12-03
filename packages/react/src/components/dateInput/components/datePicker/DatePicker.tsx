@@ -27,7 +27,6 @@ import { scrollIntoViewIfNeeded } from '../../../../utils/scrollIntoViewIfNeeded
 
 const keyCode = {
   TAB: 9,
-  ESC: 27,
   SPACE: 32,
   LEFT: 37,
   UP: 38,
@@ -374,7 +373,7 @@ export const DatePicker = (providedProps: DayPickerProps) => {
    * Stop the event, so a dialog around the date input does not close too.
    */
   const handleEscape = (event: React.KeyboardEvent<HTMLDivElement>) => {
-    if (event.key === 'Escape' || event.keyCode === keyCode.ESC) {
+    if (event.key === 'Escape') {
       event.preventDefault();
       event.stopPropagation();
       onCloseButtonClick(true);
