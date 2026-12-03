@@ -229,4 +229,20 @@ describe('<DateInput /> spec', () => {
     });
     expect(screen.getByRole('dialog')).toHaveAttribute('aria-modal', 'true');
   });
+
+  it('renders every day as a button and the days that cannot be chosen as disabled buttons', async () => {
+    const { container } = render(<DateInput id="date" label="Date" minDate={new Date(2021, 0, 10)} />);
+    await act(async () => {
+      await userEvent.click(screen.getByLabelText('Choose date'));
+    });
+    const days = Array.from(container.querySelectorAll('[data-date]'));
+    expect(days.length).toBeGreaterThan(0);
+    days.forEach((day) => {
+      expect(day.tagName).toBe('BUTTON');
+      expect(day).toHaveAttribute('type', 'button');
+      expect(day).not.toHaveAttribute('aria-disabled');
+    });
+    expect(container.querySelector('[data-date="2021-01-09"]')).toBeDisabled();
+    expect(container.querySelector('[data-date="2021-01-10"]')).toBeEnabled();
+  });
 });

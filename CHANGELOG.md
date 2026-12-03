@@ -33,6 +33,7 @@ Changes that are not related to specific components
 
 - [Fieldset, SelectionGroup] The assistive text, and the error text in SelectionGroup, are linked to the fieldset with `aria-describedby`, so screen readers read them when the user enters the group.
 - [DateInput] The date picker is a modal dialog (`aria-modal="true"`), and the button that opens it has `aria-haspopup="dialog"` instead of `aria-expanded` and `aria-controls`. The date picker no longer has the hard-coded id `hds-date-picker`, which was repeated when the page had several date inputs.
+- [DateInput] Dates that cannot be chosen are disabled buttons, like the other dates, instead of `span` elements with `aria-pressed` and `aria-disabled`, which a `span` cannot have.
 
 ### Core
 
