@@ -38,6 +38,7 @@ Changes that are not related to specific components
 - [Breadcrumb] Items that have the same title no longer cause duplicate React key warnings.
 - [DateInput] Clearing the field removes the error of an invalid or out-of-range date.
 - [DateInput] The date picker is a modal dialog (`aria-modal="true"`), and the button that opens it has `aria-haspopup="dialog"` instead of `aria-expanded` and `aria-controls`. The date picker no longer has the hard-coded id `hds-date-picker`, which was repeated when the page had several date inputs.
+- [DateInput] Dates that cannot be chosen are disabled buttons, like the other dates, instead of `span` elements with `aria-pressed` and `aria-disabled`, which a `span` cannot have.
 - [DateInput] The date picker's month change announcement puts the month and year inside the alert, so screen readers read it.
 - [Link] Numbers in the link text are kept in the aria-label of an external link.
 - [Notification] Toast and invisible notifications set `role="alert"` on the notification content instead of the whole notification, so screen readers no longer read the close button's name as part of the alert. An `aria-live` prop is set on that alert too.

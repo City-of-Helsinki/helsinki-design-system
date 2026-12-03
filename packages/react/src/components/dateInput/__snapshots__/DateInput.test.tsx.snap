@@ -464,13 +464,13 @@ exports[`<DateInput /> spec renders the component with additional props 1`] = `
                     <td
                       class="hds-datepicker__day-cell"
                     >
-                      <span
-                        aria-disabled="true"
+                      <button
                         aria-hidden="true"
                         aria-pressed="false"
                         class="hds-datepicker__day hds-datepicker__day--disabled hds-datepicker__day--outside"
                         data-date="2020-12-28"
                         disabled=""
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -483,18 +483,18 @@ exports[`<DateInput /> spec renders the component with additional props 1`] = `
                         >
                           December 28
                         </span>
-                      </span>
+                      </button>
                     </td>
                     <td
                       class="hds-datepicker__day-cell"
                     >
-                      <span
-                        aria-disabled="true"
+                      <button
                         aria-hidden="true"
                         aria-pressed="false"
                         class="hds-datepicker__day hds-datepicker__day--disabled hds-datepicker__day--outside"
                         data-date="2020-12-29"
                         disabled=""
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -507,18 +507,18 @@ exports[`<DateInput /> spec renders the component with additional props 1`] = `
                         >
                           December 29
                         </span>
-                      </span>
+                      </button>
                     </td>
                     <td
                       class="hds-datepicker__day-cell"
                     >
-                      <span
-                        aria-disabled="true"
+                      <button
                         aria-hidden="true"
                         aria-pressed="false"
                         class="hds-datepicker__day hds-datepicker__day--disabled hds-datepicker__day--outside"
                         data-date="2020-12-30"
                         disabled=""
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -531,18 +531,18 @@ exports[`<DateInput /> spec renders the component with additional props 1`] = `
                         >
                           December 30
                         </span>
-                      </span>
+                      </button>
                     </td>
                     <td
                       class="hds-datepicker__day-cell"
                     >
-                      <span
-                        aria-disabled="true"
+                      <button
                         aria-hidden="true"
                         aria-pressed="false"
                         class="hds-datepicker__day hds-datepicker__day--disabled hds-datepicker__day--outside"
                         data-date="2020-12-31"
                         disabled=""
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -555,7 +555,7 @@ exports[`<DateInput /> spec renders the component with additional props 1`] = `
                         >
                           December 31
                         </span>
-                      </span>
+                      </button>
                     </td>
                     <td
                       class="hds-datepicker__day-cell"
@@ -565,6 +565,7 @@ exports[`<DateInput /> spec renders the component with additional props 1`] = `
                         class="hds-datepicker__day"
                         data-date="2021-01-01"
                         tabindex="0"
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -587,6 +588,7 @@ exports[`<DateInput /> spec renders the component with additional props 1`] = `
                         class="hds-datepicker__day"
                         data-date="2021-01-02"
                         tabindex="-1"
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -609,6 +611,7 @@ exports[`<DateInput /> spec renders the component with additional props 1`] = `
                         class="hds-datepicker__day"
                         data-date="2021-01-03"
                         tabindex="-1"
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -633,6 +636,7 @@ exports[`<DateInput /> spec renders the component with additional props 1`] = `
                         class="hds-datepicker__day"
                         data-date="2021-01-04"
                         tabindex="-1"
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -655,6 +659,7 @@ exports[`<DateInput /> spec renders the component with additional props 1`] = `
                         class="hds-datepicker__day"
                         data-date="2021-01-05"
                         tabindex="-1"
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -677,6 +682,7 @@ exports[`<DateInput /> spec renders the component with additional props 1`] = `
                         class="hds-datepicker__day"
                         data-date="2021-01-06"
                         tabindex="-1"
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -699,6 +705,7 @@ exports[`<DateInput /> spec renders the component with additional props 1`] = `
                         class="hds-datepicker__day"
                         data-date="2021-01-07"
                         tabindex="-1"
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -721,6 +728,7 @@ exports[`<DateInput /> spec renders the component with additional props 1`] = `
                         class="hds-datepicker__day"
                         data-date="2021-01-08"
                         tabindex="-1"
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -743,6 +751,7 @@ exports[`<DateInput /> spec renders the component with additional props 1`] = `
                         class="hds-datepicker__day"
                         data-date="2021-01-09"
                         tabindex="-1"
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -765,6 +774,7 @@ exports[`<DateInput /> spec renders the component with additional props 1`] = `
                         class="hds-datepicker__day"
                         data-date="2021-01-10"
                         tabindex="-1"
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -789,6 +799,7 @@ exports[`<DateInput /> spec renders the component with additional props 1`] = `
                         class="hds-datepicker__day"
                         data-date="2021-01-11"
                         tabindex="-1"
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -811,6 +822,7 @@ exports[`<DateInput /> spec renders the component with additional props 1`] = `
                         class="hds-datepicker__day"
                         data-date="2021-01-12"
                         tabindex="-1"
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -833,6 +845,7 @@ exports[`<DateInput /> spec renders the component with additional props 1`] = `
                         class="hds-datepicker__day"
                         data-date="2021-01-13"
                         tabindex="-1"
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -855,6 +868,7 @@ exports[`<DateInput /> spec renders the component with additional props 1`] = `
                         class="hds-datepicker__day"
                         data-date="2021-01-14"
                         tabindex="-1"
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -877,6 +891,7 @@ exports[`<DateInput /> spec renders the component with additional props 1`] = `
                         class="hds-datepicker__day"
                         data-date="2021-01-15"
                         tabindex="-1"
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -899,6 +914,7 @@ exports[`<DateInput /> spec renders the component with additional props 1`] = `
                         class="hds-datepicker__day"
                         data-date="2021-01-16"
                         tabindex="-1"
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -922,6 +938,7 @@ exports[`<DateInput /> spec renders the component with additional props 1`] = `
                         class="hds-datepicker__day hds-datepicker__day--today"
                         data-date="2021-01-17"
                         tabindex="-1"
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -946,6 +963,7 @@ exports[`<DateInput /> spec renders the component with additional props 1`] = `
                         class="hds-datepicker__day"
                         data-date="2021-01-18"
                         tabindex="-1"
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -968,6 +986,7 @@ exports[`<DateInput /> spec renders the component with additional props 1`] = `
                         class="hds-datepicker__day"
                         data-date="2021-01-19"
                         tabindex="-1"
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -990,6 +1009,7 @@ exports[`<DateInput /> spec renders the component with additional props 1`] = `
                         class="hds-datepicker__day"
                         data-date="2021-01-20"
                         tabindex="-1"
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -1012,6 +1032,7 @@ exports[`<DateInput /> spec renders the component with additional props 1`] = `
                         class="hds-datepicker__day"
                         data-date="2021-01-21"
                         tabindex="-1"
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -1034,6 +1055,7 @@ exports[`<DateInput /> spec renders the component with additional props 1`] = `
                         class="hds-datepicker__day"
                         data-date="2021-01-22"
                         tabindex="-1"
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -1056,6 +1078,7 @@ exports[`<DateInput /> spec renders the component with additional props 1`] = `
                         class="hds-datepicker__day"
                         data-date="2021-01-23"
                         tabindex="-1"
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -1078,6 +1101,7 @@ exports[`<DateInput /> spec renders the component with additional props 1`] = `
                         class="hds-datepicker__day"
                         data-date="2021-01-24"
                         tabindex="-1"
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -1102,6 +1126,7 @@ exports[`<DateInput /> spec renders the component with additional props 1`] = `
                         class="hds-datepicker__day"
                         data-date="2021-01-25"
                         tabindex="-1"
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -1124,6 +1149,7 @@ exports[`<DateInput /> spec renders the component with additional props 1`] = `
                         class="hds-datepicker__day"
                         data-date="2021-01-26"
                         tabindex="-1"
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -1146,6 +1172,7 @@ exports[`<DateInput /> spec renders the component with additional props 1`] = `
                         class="hds-datepicker__day"
                         data-date="2021-01-27"
                         tabindex="-1"
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -1168,6 +1195,7 @@ exports[`<DateInput /> spec renders the component with additional props 1`] = `
                         class="hds-datepicker__day"
                         data-date="2021-01-28"
                         tabindex="-1"
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -1190,6 +1218,7 @@ exports[`<DateInput /> spec renders the component with additional props 1`] = `
                         class="hds-datepicker__day"
                         data-date="2021-01-29"
                         tabindex="-1"
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -1212,6 +1241,7 @@ exports[`<DateInput /> spec renders the component with additional props 1`] = `
                         class="hds-datepicker__day"
                         data-date="2021-01-30"
                         tabindex="-1"
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -1234,6 +1264,7 @@ exports[`<DateInput /> spec renders the component with additional props 1`] = `
                         class="hds-datepicker__day"
                         data-date="2021-01-31"
                         tabindex="-1"
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -1253,13 +1284,13 @@ exports[`<DateInput /> spec renders the component with additional props 1`] = `
                     <td
                       class="hds-datepicker__day-cell"
                     >
-                      <span
-                        aria-disabled="true"
+                      <button
                         aria-hidden="true"
                         aria-pressed="false"
                         class="hds-datepicker__day hds-datepicker__day--disabled hds-datepicker__day--outside"
                         data-date="2021-02-01"
                         disabled=""
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -1272,18 +1303,18 @@ exports[`<DateInput /> spec renders the component with additional props 1`] = `
                         >
                           February 1
                         </span>
-                      </span>
+                      </button>
                     </td>
                     <td
                       class="hds-datepicker__day-cell"
                     >
-                      <span
-                        aria-disabled="true"
+                      <button
                         aria-hidden="true"
                         aria-pressed="false"
                         class="hds-datepicker__day hds-datepicker__day--disabled hds-datepicker__day--outside"
                         data-date="2021-02-02"
                         disabled=""
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -1296,18 +1327,18 @@ exports[`<DateInput /> spec renders the component with additional props 1`] = `
                         >
                           February 2
                         </span>
-                      </span>
+                      </button>
                     </td>
                     <td
                       class="hds-datepicker__day-cell"
                     >
-                      <span
-                        aria-disabled="true"
+                      <button
                         aria-hidden="true"
                         aria-pressed="false"
                         class="hds-datepicker__day hds-datepicker__day--disabled hds-datepicker__day--outside"
                         data-date="2021-02-03"
                         disabled=""
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -1320,18 +1351,18 @@ exports[`<DateInput /> spec renders the component with additional props 1`] = `
                         >
                           February 3
                         </span>
-                      </span>
+                      </button>
                     </td>
                     <td
                       class="hds-datepicker__day-cell"
                     >
-                      <span
-                        aria-disabled="true"
+                      <button
                         aria-hidden="true"
                         aria-pressed="false"
                         class="hds-datepicker__day hds-datepicker__day--disabled hds-datepicker__day--outside"
                         data-date="2021-02-04"
                         disabled=""
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -1344,18 +1375,18 @@ exports[`<DateInput /> spec renders the component with additional props 1`] = `
                         >
                           February 4
                         </span>
-                      </span>
+                      </button>
                     </td>
                     <td
                       class="hds-datepicker__day-cell"
                     >
-                      <span
-                        aria-disabled="true"
+                      <button
                         aria-hidden="true"
                         aria-pressed="false"
                         class="hds-datepicker__day hds-datepicker__day--disabled hds-datepicker__day--outside"
                         data-date="2021-02-05"
                         disabled=""
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -1368,18 +1399,18 @@ exports[`<DateInput /> spec renders the component with additional props 1`] = `
                         >
                           February 5
                         </span>
-                      </span>
+                      </button>
                     </td>
                     <td
                       class="hds-datepicker__day-cell"
                     >
-                      <span
-                        aria-disabled="true"
+                      <button
                         aria-hidden="true"
                         aria-pressed="false"
                         class="hds-datepicker__day hds-datepicker__day--disabled hds-datepicker__day--outside"
                         data-date="2021-02-06"
                         disabled=""
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -1392,18 +1423,18 @@ exports[`<DateInput /> spec renders the component with additional props 1`] = `
                         >
                           February 6
                         </span>
-                      </span>
+                      </button>
                     </td>
                     <td
                       class="hds-datepicker__day-cell"
                     >
-                      <span
-                        aria-disabled="true"
+                      <button
                         aria-hidden="true"
                         aria-pressed="false"
                         class="hds-datepicker__day hds-datepicker__day--disabled hds-datepicker__day--outside"
                         data-date="2021-02-07"
                         disabled=""
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -1416,7 +1447,7 @@ exports[`<DateInput /> spec renders the component with additional props 1`] = `
                         >
                           February 7
                         </span>
-                      </span>
+                      </button>
                     </td>
                   </tr>
                 </tbody>
@@ -1921,13 +1952,13 @@ exports[`<DateInput /> spec renders the component with default props 1`] = `
                     <td
                       class="hds-datepicker__day-cell"
                     >
-                      <span
-                        aria-disabled="true"
+                      <button
                         aria-hidden="true"
                         aria-pressed="false"
                         class="hds-datepicker__day hds-datepicker__day--disabled hds-datepicker__day--outside"
                         data-date="2020-12-28"
                         disabled=""
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -1940,18 +1971,18 @@ exports[`<DateInput /> spec renders the component with default props 1`] = `
                         >
                           December 28
                         </span>
-                      </span>
+                      </button>
                     </td>
                     <td
                       class="hds-datepicker__day-cell"
                     >
-                      <span
-                        aria-disabled="true"
+                      <button
                         aria-hidden="true"
                         aria-pressed="false"
                         class="hds-datepicker__day hds-datepicker__day--disabled hds-datepicker__day--outside"
                         data-date="2020-12-29"
                         disabled=""
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -1964,18 +1995,18 @@ exports[`<DateInput /> spec renders the component with default props 1`] = `
                         >
                           December 29
                         </span>
-                      </span>
+                      </button>
                     </td>
                     <td
                       class="hds-datepicker__day-cell"
                     >
-                      <span
-                        aria-disabled="true"
+                      <button
                         aria-hidden="true"
                         aria-pressed="false"
                         class="hds-datepicker__day hds-datepicker__day--disabled hds-datepicker__day--outside"
                         data-date="2020-12-30"
                         disabled=""
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -1988,18 +2019,18 @@ exports[`<DateInput /> spec renders the component with default props 1`] = `
                         >
                           December 30
                         </span>
-                      </span>
+                      </button>
                     </td>
                     <td
                       class="hds-datepicker__day-cell"
                     >
-                      <span
-                        aria-disabled="true"
+                      <button
                         aria-hidden="true"
                         aria-pressed="false"
                         class="hds-datepicker__day hds-datepicker__day--disabled hds-datepicker__day--outside"
                         data-date="2020-12-31"
                         disabled=""
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -2012,7 +2043,7 @@ exports[`<DateInput /> spec renders the component with default props 1`] = `
                         >
                           December 31
                         </span>
-                      </span>
+                      </button>
                     </td>
                     <td
                       class="hds-datepicker__day-cell"
@@ -2022,6 +2053,7 @@ exports[`<DateInput /> spec renders the component with default props 1`] = `
                         class="hds-datepicker__day"
                         data-date="2021-01-01"
                         tabindex="0"
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -2044,6 +2076,7 @@ exports[`<DateInput /> spec renders the component with default props 1`] = `
                         class="hds-datepicker__day"
                         data-date="2021-01-02"
                         tabindex="-1"
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -2066,6 +2099,7 @@ exports[`<DateInput /> spec renders the component with default props 1`] = `
                         class="hds-datepicker__day"
                         data-date="2021-01-03"
                         tabindex="-1"
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -2090,6 +2124,7 @@ exports[`<DateInput /> spec renders the component with default props 1`] = `
                         class="hds-datepicker__day"
                         data-date="2021-01-04"
                         tabindex="-1"
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -2112,6 +2147,7 @@ exports[`<DateInput /> spec renders the component with default props 1`] = `
                         class="hds-datepicker__day"
                         data-date="2021-01-05"
                         tabindex="-1"
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -2134,6 +2170,7 @@ exports[`<DateInput /> spec renders the component with default props 1`] = `
                         class="hds-datepicker__day"
                         data-date="2021-01-06"
                         tabindex="-1"
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -2156,6 +2193,7 @@ exports[`<DateInput /> spec renders the component with default props 1`] = `
                         class="hds-datepicker__day"
                         data-date="2021-01-07"
                         tabindex="-1"
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -2178,6 +2216,7 @@ exports[`<DateInput /> spec renders the component with default props 1`] = `
                         class="hds-datepicker__day"
                         data-date="2021-01-08"
                         tabindex="-1"
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -2200,6 +2239,7 @@ exports[`<DateInput /> spec renders the component with default props 1`] = `
                         class="hds-datepicker__day"
                         data-date="2021-01-09"
                         tabindex="-1"
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -2222,6 +2262,7 @@ exports[`<DateInput /> spec renders the component with default props 1`] = `
                         class="hds-datepicker__day"
                         data-date="2021-01-10"
                         tabindex="-1"
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -2246,6 +2287,7 @@ exports[`<DateInput /> spec renders the component with default props 1`] = `
                         class="hds-datepicker__day"
                         data-date="2021-01-11"
                         tabindex="-1"
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -2268,6 +2310,7 @@ exports[`<DateInput /> spec renders the component with default props 1`] = `
                         class="hds-datepicker__day"
                         data-date="2021-01-12"
                         tabindex="-1"
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -2290,6 +2333,7 @@ exports[`<DateInput /> spec renders the component with default props 1`] = `
                         class="hds-datepicker__day"
                         data-date="2021-01-13"
                         tabindex="-1"
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -2312,6 +2356,7 @@ exports[`<DateInput /> spec renders the component with default props 1`] = `
                         class="hds-datepicker__day"
                         data-date="2021-01-14"
                         tabindex="-1"
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -2334,6 +2379,7 @@ exports[`<DateInput /> spec renders the component with default props 1`] = `
                         class="hds-datepicker__day"
                         data-date="2021-01-15"
                         tabindex="-1"
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -2356,6 +2402,7 @@ exports[`<DateInput /> spec renders the component with default props 1`] = `
                         class="hds-datepicker__day"
                         data-date="2021-01-16"
                         tabindex="-1"
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -2379,6 +2426,7 @@ exports[`<DateInput /> spec renders the component with default props 1`] = `
                         class="hds-datepicker__day hds-datepicker__day--today"
                         data-date="2021-01-17"
                         tabindex="-1"
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -2403,6 +2451,7 @@ exports[`<DateInput /> spec renders the component with default props 1`] = `
                         class="hds-datepicker__day"
                         data-date="2021-01-18"
                         tabindex="-1"
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -2425,6 +2474,7 @@ exports[`<DateInput /> spec renders the component with default props 1`] = `
                         class="hds-datepicker__day"
                         data-date="2021-01-19"
                         tabindex="-1"
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -2447,6 +2497,7 @@ exports[`<DateInput /> spec renders the component with default props 1`] = `
                         class="hds-datepicker__day"
                         data-date="2021-01-20"
                         tabindex="-1"
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -2469,6 +2520,7 @@ exports[`<DateInput /> spec renders the component with default props 1`] = `
                         class="hds-datepicker__day"
                         data-date="2021-01-21"
                         tabindex="-1"
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -2491,6 +2543,7 @@ exports[`<DateInput /> spec renders the component with default props 1`] = `
                         class="hds-datepicker__day"
                         data-date="2021-01-22"
                         tabindex="-1"
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -2513,6 +2566,7 @@ exports[`<DateInput /> spec renders the component with default props 1`] = `
                         class="hds-datepicker__day"
                         data-date="2021-01-23"
                         tabindex="-1"
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -2535,6 +2589,7 @@ exports[`<DateInput /> spec renders the component with default props 1`] = `
                         class="hds-datepicker__day"
                         data-date="2021-01-24"
                         tabindex="-1"
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -2559,6 +2614,7 @@ exports[`<DateInput /> spec renders the component with default props 1`] = `
                         class="hds-datepicker__day"
                         data-date="2021-01-25"
                         tabindex="-1"
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -2581,6 +2637,7 @@ exports[`<DateInput /> spec renders the component with default props 1`] = `
                         class="hds-datepicker__day"
                         data-date="2021-01-26"
                         tabindex="-1"
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -2603,6 +2660,7 @@ exports[`<DateInput /> spec renders the component with default props 1`] = `
                         class="hds-datepicker__day"
                         data-date="2021-01-27"
                         tabindex="-1"
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -2625,6 +2683,7 @@ exports[`<DateInput /> spec renders the component with default props 1`] = `
                         class="hds-datepicker__day"
                         data-date="2021-01-28"
                         tabindex="-1"
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -2647,6 +2706,7 @@ exports[`<DateInput /> spec renders the component with default props 1`] = `
                         class="hds-datepicker__day"
                         data-date="2021-01-29"
                         tabindex="-1"
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -2669,6 +2729,7 @@ exports[`<DateInput /> spec renders the component with default props 1`] = `
                         class="hds-datepicker__day"
                         data-date="2021-01-30"
                         tabindex="-1"
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -2691,6 +2752,7 @@ exports[`<DateInput /> spec renders the component with default props 1`] = `
                         class="hds-datepicker__day"
                         data-date="2021-01-31"
                         tabindex="-1"
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -2710,13 +2772,13 @@ exports[`<DateInput /> spec renders the component with default props 1`] = `
                     <td
                       class="hds-datepicker__day-cell"
                     >
-                      <span
-                        aria-disabled="true"
+                      <button
                         aria-hidden="true"
                         aria-pressed="false"
                         class="hds-datepicker__day hds-datepicker__day--disabled hds-datepicker__day--outside"
                         data-date="2021-02-01"
                         disabled=""
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -2729,18 +2791,18 @@ exports[`<DateInput /> spec renders the component with default props 1`] = `
                         >
                           February 1
                         </span>
-                      </span>
+                      </button>
                     </td>
                     <td
                       class="hds-datepicker__day-cell"
                     >
-                      <span
-                        aria-disabled="true"
+                      <button
                         aria-hidden="true"
                         aria-pressed="false"
                         class="hds-datepicker__day hds-datepicker__day--disabled hds-datepicker__day--outside"
                         data-date="2021-02-02"
                         disabled=""
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -2753,18 +2815,18 @@ exports[`<DateInput /> spec renders the component with default props 1`] = `
                         >
                           February 2
                         </span>
-                      </span>
+                      </button>
                     </td>
                     <td
                       class="hds-datepicker__day-cell"
                     >
-                      <span
-                        aria-disabled="true"
+                      <button
                         aria-hidden="true"
                         aria-pressed="false"
                         class="hds-datepicker__day hds-datepicker__day--disabled hds-datepicker__day--outside"
                         data-date="2021-02-03"
                         disabled=""
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -2777,18 +2839,18 @@ exports[`<DateInput /> spec renders the component with default props 1`] = `
                         >
                           February 3
                         </span>
-                      </span>
+                      </button>
                     </td>
                     <td
                       class="hds-datepicker__day-cell"
                     >
-                      <span
-                        aria-disabled="true"
+                      <button
                         aria-hidden="true"
                         aria-pressed="false"
                         class="hds-datepicker__day hds-datepicker__day--disabled hds-datepicker__day--outside"
                         data-date="2021-02-04"
                         disabled=""
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -2801,18 +2863,18 @@ exports[`<DateInput /> spec renders the component with default props 1`] = `
                         >
                           February 4
                         </span>
-                      </span>
+                      </button>
                     </td>
                     <td
                       class="hds-datepicker__day-cell"
                     >
-                      <span
-                        aria-disabled="true"
+                      <button
                         aria-hidden="true"
                         aria-pressed="false"
                         class="hds-datepicker__day hds-datepicker__day--disabled hds-datepicker__day--outside"
                         data-date="2021-02-05"
                         disabled=""
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -2825,18 +2887,18 @@ exports[`<DateInput /> spec renders the component with default props 1`] = `
                         >
                           February 5
                         </span>
-                      </span>
+                      </button>
                     </td>
                     <td
                       class="hds-datepicker__day-cell"
                     >
-                      <span
-                        aria-disabled="true"
+                      <button
                         aria-hidden="true"
                         aria-pressed="false"
                         class="hds-datepicker__day hds-datepicker__day--disabled hds-datepicker__day--outside"
                         data-date="2021-02-06"
                         disabled=""
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -2849,18 +2911,18 @@ exports[`<DateInput /> spec renders the component with default props 1`] = `
                         >
                           February 6
                         </span>
-                      </span>
+                      </button>
                     </td>
                     <td
                       class="hds-datepicker__day-cell"
                     >
-                      <span
-                        aria-disabled="true"
+                      <button
                         aria-hidden="true"
                         aria-pressed="false"
                         class="hds-datepicker__day hds-datepicker__day--disabled hds-datepicker__day--outside"
                         data-date="2021-02-07"
                         disabled=""
+                        type="button"
                       >
                         <span
                           aria-hidden="true"
@@ -2873,7 +2935,7 @@ exports[`<DateInput /> spec renders the component with default props 1`] = `
                         >
                           February 7
                         </span>
-                      </span>
+                      </button>
                     </td>
                   </tr>
                 </tbody>
