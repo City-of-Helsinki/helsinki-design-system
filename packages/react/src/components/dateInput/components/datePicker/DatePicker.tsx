@@ -369,6 +369,18 @@ export const DatePicker = (providedProps: DayPickerProps) => {
     return format(month, 'LLLL yyyy', { locale: getLocaleByLanguage(lang) });
   };
 
+  /**
+   * Close the datepicker and return focus to the button that opened it when Escape is pressed.
+   * Stop the event, so a dialog around the date input does not close too.
+   */
+  const handleEscape = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === 'Escape' || event.keyCode === keyCode.ESC) {
+      event.preventDefault();
+      event.stopPropagation();
+      onCloseButtonClick(true);
+    }
+  };
+
   const getAriaLabel = (lang: 'en' | 'fi' | 'sv') => {
     return {
       en: 'Date picker',
@@ -378,6 +390,8 @@ export const DatePicker = (providedProps: DayPickerProps) => {
   };
 
   return (
+    // The dialog handles Escape pressed on any of its controls
+    // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions
     <div
       id={id}
       ref={pickerWrapperRef}
@@ -386,6 +400,7 @@ export const DatePicker = (providedProps: DayPickerProps) => {
       aria-modal="true"
       aria-label={getAriaLabel(language)}
       aria-hidden={open ? undefined : true}
+      onKeyDown={handleEscape}
       style={datePickerPopperStyles.popper}
       {...datePickerPopperAttributes.popper}
     >

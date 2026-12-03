@@ -265,4 +265,38 @@ describe('<DateInput /> spec', () => {
       expect(container.querySelector('[data-date="2021-01-20"]')).toHaveFocus();
     });
   });
+
+  it('closes the date picker and returns focus to the open button when Escape is pressed', async () => {
+    const { container } = render(<DateInput id="date" label="Date" />);
+    const openButton = screen.getByLabelText('Choose date');
+    await act(async () => {
+      await userEvent.click(openButton);
+    });
+    await waitFor(() => {
+      expect(container.querySelector('[data-date="2021-01-01"]')).toHaveFocus();
+    });
+    await act(async () => {
+      await userEvent.keyboard('{Escape}');
+    });
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(openButton).toHaveFocus();
+  });
+
+  it('does not let Escape in the date picker reach the document, so a surrounding dialog stays open', async () => {
+    const onDocumentKeyDown = jest.fn();
+    document.addEventListener('keydown', onDocumentKeyDown);
+    const { container } = render(<DateInput id="date" label="Date" />);
+    await act(async () => {
+      await userEvent.click(screen.getByLabelText('Choose date'));
+    });
+    await waitFor(() => {
+      expect(container.querySelector('[data-date="2021-01-01"]')).toHaveFocus();
+    });
+    await act(async () => {
+      await userEvent.keyboard('{Escape}');
+    });
+    document.removeEventListener('keydown', onDocumentKeyDown);
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(onDocumentKeyDown).not.toHaveBeenCalled();
+  });
 });
