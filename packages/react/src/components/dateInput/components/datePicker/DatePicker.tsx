@@ -375,6 +375,7 @@ export const DatePicker = (providedProps: DayPickerProps) => {
       ref={pickerWrapperRef}
       className={classNames(styles.pickerWrapper, isPopperReady && styles.isVisible)}
       role="dialog"
+      aria-modal="true"
       aria-label={getAriaLabel(language)}
       aria-hidden={open ? undefined : true}
       style={datePickerPopperStyles.popper}
