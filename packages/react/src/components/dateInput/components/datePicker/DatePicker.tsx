@@ -182,20 +182,23 @@ export const DatePicker = (providedProps: DayPickerProps) => {
   }, []);
 
   /**
-   * Move focus into the datepicker when it opens: to the selected date, or to the
-   * first date that can be chosen. The datepicker is hidden until popper has
-   * positioned it, and a hidden element can't be focused, so wait for that.
+   * Move focus into the datepicker when it opens: to the selected date, today or the
+   * first date that can be chosen, in that order. The datepicker is hidden until popper
+   * has positioned it, and a hidden element can't be focused, so wait for that.
    */
   useEffect(() => {
     let scrollTimeout;
     if (open === true && isPopperReady && pickerWrapperRef.current) {
       const enabledDay = 'button[data-date]:not(:disabled)';
       const selectedDay = selectedDate && pickerWrapperRef.current.querySelector(`${enabledDay}[aria-pressed="true"]`);
+      const today = pickerWrapperRef.current.querySelector(
+        `${enabledDay}[data-date="${format(new Date(), 'yyyy-MM-dd')}"]`,
+      );
       const firstAvailableDay = pickerWrapperRef.current.querySelector(`${enabledDay}[tabindex="0"]`);
       const firstFocusableElement = pickerWrapperRef.current.querySelector(
         'button:not(:disabled), [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
       );
-      const elementToFocus = (selectedDay || firstAvailableDay || firstFocusableElement) as HTMLElement | null;
+      const elementToFocus = (selectedDay || today || firstAvailableDay || firstFocusableElement) as HTMLElement | null;
       if (elementToFocus) {
         // The scroll is done below, after the datepicker has been positioned
         elementToFocus.focus({ preventScroll: true });

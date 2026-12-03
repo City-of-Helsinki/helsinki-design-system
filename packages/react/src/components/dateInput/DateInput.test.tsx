@@ -246,13 +246,23 @@ describe('<DateInput /> spec', () => {
     expect(container.querySelector('[data-date="2021-01-10"]')).toBeEnabled();
   });
 
-  it('moves focus to the first date that can be chosen when the date picker opens', async () => {
-    const { container } = render(<DateInput id="date" label="Date" minDate={new Date(2021, 0, 10)} />);
+  it('moves focus to today when the date picker opens and no date is selected', async () => {
+    const { container } = render(<DateInput id="date" label="Date" />);
     await act(async () => {
       await userEvent.click(screen.getByLabelText('Choose date'));
     });
     await waitFor(() => {
-      expect(container.querySelector('[data-date="2021-01-10"]')).toHaveFocus();
+      expect(container.querySelector('[data-date="2021-01-17"]')).toHaveFocus();
+    });
+  });
+
+  it('moves focus to the first date that can be chosen when the date picker opens and today cannot be chosen', async () => {
+    const { container } = render(<DateInput id="date" label="Date" minDate={new Date(2021, 0, 20)} />);
+    await act(async () => {
+      await userEvent.click(screen.getByLabelText('Choose date'));
+    });
+    await waitFor(() => {
+      expect(container.querySelector('[data-date="2021-01-20"]')).toHaveFocus();
     });
   });
 
@@ -273,7 +283,7 @@ describe('<DateInput /> spec', () => {
       await userEvent.click(openButton);
     });
     await waitFor(() => {
-      expect(container.querySelector('[data-date="2021-01-01"]')).toHaveFocus();
+      expect(container.querySelector('[data-date="2021-01-17"]')).toHaveFocus();
     });
     await act(async () => {
       await userEvent.keyboard('{Escape}');
@@ -290,7 +300,7 @@ describe('<DateInput /> spec', () => {
       await userEvent.click(screen.getByLabelText('Choose date'));
     });
     await waitFor(() => {
-      expect(container.querySelector('[data-date="2021-01-01"]')).toHaveFocus();
+      expect(container.querySelector('[data-date="2021-01-17"]')).toHaveFocus();
     });
     await act(async () => {
       await userEvent.keyboard('{Escape}');
