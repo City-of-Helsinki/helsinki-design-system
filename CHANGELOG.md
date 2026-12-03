@@ -21,7 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 #### Added
 
-- [Component] What is added?
+- [TextInput] `buttonAriaHasPopup` prop sets `aria-haspopup` on the button, so screen readers can tell what the button opens.
 
 #### Changed
 

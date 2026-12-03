@@ -141,6 +141,24 @@ describe('<TextInput /> spec', () => {
     expect(onButtonClick).toHaveBeenCalled();
   });
 
+  it('sets aria-haspopup on the button only when buttonAriaHasPopup is given', () => {
+    const { getByLabelText, rerender } = render(
+      <TextInput {...textInputProps} buttonIcon={<IconSearch />} buttonAriaLabel="Search" onButtonClick={jest.fn()} />,
+    );
+    expect(getByLabelText('Search').hasAttribute('aria-haspopup')).toBe(false);
+
+    rerender(
+      <TextInput
+        {...textInputProps}
+        buttonIcon={<IconSearch />}
+        buttonAriaLabel="Search"
+        buttonAriaHasPopup="dialog"
+        onButtonClick={jest.fn()}
+      />,
+    );
+    expect(getByLabelText('Search').getAttribute('aria-haspopup')).toBe('dialog');
+  });
+
   // test that two buttons exist when type="search" and a button is given
   it('test that two buttons exist when type="search" and a button is given', () => {
     const onButtonClick = jest.fn();
