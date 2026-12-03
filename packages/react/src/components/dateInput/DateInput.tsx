@@ -281,8 +281,7 @@ export const DateInput = ({
         {...textInputProps}
         buttonIcon={disableDatePicker ? undefined : <IconCalendar />}
         buttonAriaLabel={disableDatePicker ? undefined : getOpenButtonLabel()}
-        buttonAriaControlsId="hds-date-picker"
-        buttonAriaExpanded={showPicker}
+        buttonAriaHasPopup={disableDatePicker ? undefined : 'dialog'}
         onButtonClick={disableDatePicker ? undefined : onOpenButtonClick}
         onChange={handleInputChange}
         onBlur={(e) => handleBlur(e.target.value, e)}
@@ -303,7 +302,6 @@ export const DateInput = ({
       >
         {disableDatePicker === false && showPicker && (
           <DatePicker
-            id="hds-date-picker"
             language={language}
             disableConfirmation={disableConfirmation}
             selected={selected}

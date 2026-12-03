@@ -213,4 +213,20 @@ describe('<DateInput /> spec', () => {
     fireEvent.keyDown(input, { key: 'Enter' });
     expect(onChange).not.toHaveBeenCalled();
   });
+
+  it('describes the open button as opening a dialog', () => {
+    render(<DateInput id="date" label="Date" />);
+    const button = screen.getByLabelText('Choose date');
+    expect(button).toHaveAttribute('aria-haspopup', 'dialog');
+    expect(button).not.toHaveAttribute('aria-expanded');
+    expect(button).not.toHaveAttribute('aria-controls');
+  });
+
+  it('renders the date picker as a modal dialog', async () => {
+    render(<DateInput id="date" label="Date" />);
+    await act(async () => {
+      await userEvent.click(screen.getByLabelText('Choose date'));
+    });
+    expect(screen.getByRole('dialog')).toHaveAttribute('aria-modal', 'true');
+  });
 });
