@@ -21,7 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 #### Added
 
-- [Component] What is added?
+- [TextInput] `buttonAriaHasPopup` prop sets `aria-haspopup` on the button, so screen readers can tell what the button opens.
 
 #### Changed
 
@@ -32,6 +32,10 @@ Changes that are not related to specific components
 #### Fixed
 
 - [Fieldset, SelectionGroup] The assistive text, and the error text in SelectionGroup, are linked to the fieldset with `aria-describedby`, so screen readers read them when the user enters the group.
+- [DateInput] The date picker is a modal dialog (`aria-modal="true"`), and the button that opens it has `aria-haspopup="dialog"` instead of `aria-expanded` and `aria-controls`. The date picker no longer has the hard-coded id `hds-date-picker`, which was repeated when the page had several date inputs.
+- [DateInput] Dates that cannot be chosen are disabled buttons, like the other dates, instead of `span` elements with `aria-pressed` and `aria-disabled`, which a `span` cannot have.
+- [DateInput] Focus moves into the date picker when it opens, to the selected date, today or the first date that can be chosen, in that order. Before, the date picker was still hidden when focus was moved, so focus stayed on the button.
+- [DateInput] Escape closes the date picker and returns focus to the button that opened it. The Escape key press does not close a dialog that contains the date input.
 
 ### Core
 

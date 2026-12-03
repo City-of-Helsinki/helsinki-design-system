@@ -19,8 +19,8 @@ export type DayProps = {
 };
 
 /**
- * The Day component renders the content of the day cell. It renders a button
- * if the day is interactive (i.e. it is clickable).
+ * The Day component renders the content of the day cell as a button. A day that
+ * can't be chosen is a disabled button.
  */
 export const Day = ({ day }: DayProps) => {
   const {
@@ -46,9 +46,6 @@ export const Day = ({ day }: DayProps) => {
   const isInteractive = onDayClick && !isDisabled;
   const customButtonClass = !isDisabled && !isOutsideCurrentMonth && setDateClassName && setDateClassName(day);
 
-  // Select the HTML element based on interactivity
-  const DayElement = isInteractive ? 'button' : 'span';
-
   let tabIndex = -1;
 
   const hasFocusedDate =
@@ -65,10 +62,9 @@ export const Day = ({ day }: DayProps) => {
 
   const dayElementProps = {
     'aria-describedby': setDateAriaDescribedBy ? setDateAriaDescribedBy(day) : undefined,
-    'aria-disabled': !isInteractive || undefined,
     'aria-hidden': isHidden || undefined,
     'aria-pressed': isSameDay(day, selectedDate),
-    disabled: isDisabled || undefined,
+    disabled: !isInteractive || undefined,
     onClick: isInteractive
       ? (e: React.MouseEvent<HTMLButtonElement>) => {
           e.stopPropagation();
@@ -92,11 +88,11 @@ export const Day = ({ day }: DayProps) => {
   };
 
   return (
-    <DayElement {...dayElementProps}>
+    <button type="button" {...dayElementProps}>
       <span className={styles['hds-datepicker__day__wrapper']} aria-hidden>
         {format(day, 'd', { locale })}
       </span>
       <span className={styles['hds-datepicker__day__wrapper-vhidden']}>{format(day, 'LLLL d', { locale })}</span>
-    </DayElement>
+    </button>
   );
 };
