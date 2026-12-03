@@ -245,4 +245,24 @@ describe('<DateInput /> spec', () => {
     expect(container.querySelector('[data-date="2021-01-09"]')).toBeDisabled();
     expect(container.querySelector('[data-date="2021-01-10"]')).toBeEnabled();
   });
+
+  it('moves focus to the first date that can be chosen when the date picker opens', async () => {
+    const { container } = render(<DateInput id="date" label="Date" minDate={new Date(2021, 0, 10)} />);
+    await act(async () => {
+      await userEvent.click(screen.getByLabelText('Choose date'));
+    });
+    await waitFor(() => {
+      expect(container.querySelector('[data-date="2021-01-10"]')).toHaveFocus();
+    });
+  });
+
+  it('moves focus to the selected date when the date picker opens', async () => {
+    const { container } = render(<DateInput id="date" label="Date" value="20.1.2021" onChange={() => null} />);
+    await act(async () => {
+      await userEvent.click(screen.getByLabelText('Choose date'));
+    });
+    await waitFor(() => {
+      expect(container.querySelector('[data-date="2021-01-20"]')).toHaveFocus();
+    });
+  });
 });

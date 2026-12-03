@@ -183,16 +183,23 @@ export const DatePicker = (providedProps: DayPickerProps) => {
   }, []);
 
   /**
-   * Focus the first focusable element inside the datepicker
-   * when opened.
+   * Move focus into the datepicker when it opens: to the selected date, or to the
+   * first date that can be chosen. The datepicker is hidden until popper has
+   * positioned it, and a hidden element can't be focused, so wait for that.
    */
   useEffect(() => {
     let scrollTimeout;
-    if (open === true && pickerWrapperRef.current) {
-      const focusableElements = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
-      const firstFocusableElement = pickerWrapperRef.current.querySelector(focusableElements);
-      if (firstFocusableElement) {
-        (firstFocusableElement as HTMLElement).focus();
+    if (open === true && isPopperReady && pickerWrapperRef.current) {
+      const enabledDay = 'button[data-date]:not(:disabled)';
+      const selectedDay = selectedDate && pickerWrapperRef.current.querySelector(`${enabledDay}[aria-pressed="true"]`);
+      const firstAvailableDay = pickerWrapperRef.current.querySelector(`${enabledDay}[tabindex="0"]`);
+      const firstFocusableElement = pickerWrapperRef.current.querySelector(
+        'button:not(:disabled), [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
+      );
+      const elementToFocus = (selectedDay || firstAvailableDay || firstFocusableElement) as HTMLElement | null;
+      if (elementToFocus) {
+        // The scroll is done below, after the datepicker has been positioned
+        elementToFocus.focus({ preventScroll: true });
       }
       scrollTimeout = setTimeout(() => {
         scrollIntoViewIfNeeded(pickerWrapperRef.current);
@@ -201,7 +208,8 @@ export const DatePicker = (providedProps: DayPickerProps) => {
     return () => {
       clearTimeout(scrollTimeout);
     };
-  }, [open]);
+    // Only when the datepicker opens, not when the selected date changes
+  }, [open, isPopperReady]);
 
   /**
    * Handle month change and call onMonthChange callback if provided
