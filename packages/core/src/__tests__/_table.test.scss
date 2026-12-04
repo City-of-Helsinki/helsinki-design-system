@@ -201,16 +201,21 @@
           }
 
           @supports (animation-timeline: scroll()) {
-            .hds-table-container:before {
-              animation: hds-table-scroll-shadow-fade-in linear both;
-              animation-range: 0 var(--scroll-shadow-width);
+            .hds-table-container:before,
+            .hds-table-container:after {
+              animation-fill-mode: both;
               animation-timeline: scroll(nearest inline);
+              animation-timing-function: linear;
+            }
+
+            .hds-table-container:before {
+              animation-name: hds-table-scroll-shadow-fade-in;
+              animation-range: 0 var(--scroll-shadow-width);
             }
 
             .hds-table-container:after {
-              animation: hds-table-scroll-shadow-fade-out linear both;
+              animation-name: hds-table-scroll-shadow-fade-out;
               animation-range: calc(100% - var(--scroll-shadow-width)) 100%;
-              animation-timeline: scroll(nearest inline);
             }
           }
 
