@@ -259,17 +259,26 @@
     background-image: linear-gradient(to right, var(--scroll-shadow-color), transparent);
   }
 
+  // Longhands only, no animation shorthand. The shorthand resets animation-range and
+  // animation-timeline, and minifiers that sort declarations (such as cssnano, which builds the
+  // .min.css files) move it after them. The animation then runs once on the document timeline and
+  // leaves the start shadow visible on tables that cannot be scrolled.
   @supports (animation-timeline: scroll()) {
-    &-container:before {
-      animation: hds-table-scroll-shadow-fade-in linear both;
-      animation-range: 0 var(--scroll-shadow-width);
+    &-container:before,
+    &-container:after {
+      animation-fill-mode: both;
       animation-timeline: scroll(nearest inline);
+      animation-timing-function: linear;
+    }
+
+    &-container:before {
+      animation-name: hds-table-scroll-shadow-fade-in;
+      animation-range: 0 var(--scroll-shadow-width);
     }
 
     &-container:after {
-      animation: hds-table-scroll-shadow-fade-out linear both;
+      animation-name: hds-table-scroll-shadow-fade-out;
       animation-range: calc(100% - var(--scroll-shadow-width)) 100%;
-      animation-timeline: scroll(nearest inline);
     }
   }
 }
