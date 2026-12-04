@@ -15,6 +15,14 @@ describe('<LoadingSpinner /> spec', () => {
     const results = await axe(container);
     expect(results).toHaveNoViolations();
   });
+  it('is hidden from assistive technologies by default', () => {
+    const { container } = render(<LoadingSpinner />);
+    expect(container.firstElementChild).toHaveAttribute('aria-hidden', 'true');
+  });
+  it('aria-hidden can be overridden', () => {
+    const { container } = render(<LoadingSpinner aria-hidden={false} />);
+    expect(container.firstElementChild).toHaveAttribute('aria-hidden', 'false');
+  });
   it('Native html props are passed to the element', async () => {
     const divProps = getCommonElementTestProps('div');
     const { getByTestId } = render(<LoadingSpinner {...divProps} />);
