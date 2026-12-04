@@ -57,6 +57,7 @@ Changes that are not related to specific components
 - [NumberInput, PasswordInput, PhoneInput] The invalid and success Storybook examples have the `hds-text-input--invalid` and `hds-text-input--success` classes, so the input border shows the state.
 - [Fieldset, SelectionGroup] The Storybook examples link the assistive and error texts to the fieldset with `aria-describedby`, and each story has its own input ids.
 - [Fieldset] The Storybook example's first name input no longer has an empty `aria-labelledby` attribute.
+- [Table] The scroll shadows follow the scroll position in the minified CSS too. The minifier moved the `animation` shorthand after `animation-timeline`, so the shadow animations ran once on page load and left the start shadow visible on tables that cannot be scrolled.
 
 ### Documentation
 
