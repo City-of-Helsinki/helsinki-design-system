@@ -33,6 +33,7 @@ Changes that are not related to specific components
 
 - [Fieldset, SelectionGroup] The assistive text, and the error text in SelectionGroup, are linked to the fieldset with `aria-describedby`, so screen readers read them when the user enters the group.
 - [StepByStep] Screen readers read the step number of a numbered step by step at the start of the step instead of after its content.
+- [LoadingSpinner] The spinner element has `aria-hidden="true"`, so screen readers do not announce it as an empty group. The loading status is still announced with `loadingText` and `loadingFinishedText`.
 
 ### Core
 
@@ -59,6 +60,7 @@ Changes that are not related to specific components
 - [Fieldset, SelectionGroup] The Storybook examples link the assistive and error texts to the fieldset with `aria-describedby`, and each story has its own input ids.
 - [Fieldset] The Storybook example's first name input no longer has an empty `aria-labelledby` attribute.
 - [StepByStep] The step marker and number are drawn with `:before` and the connecting line with `:after`, so screen readers read the step number of a numbered step by step at the start of the step instead of after its content.
+- [LoadingSpinner, Button] The loading spinner Storybook examples have `aria-hidden="true"`, so screen readers do not announce the spinner as an empty group.
 
 ### Documentation
 
@@ -80,6 +82,7 @@ Changes that are not related to specific components
 
 - [DateInput] The code and customisation examples have an `id` and a label, so each label is linked to its input with the `for` attribute.
 - [DateInput] The date range example shows the selected end date when only an end date is picked.
+- [LoadingSpinner] The core code and customisation examples have `aria-hidden="true"` on the spinner.
 - [NumberInput, PasswordInput, PhoneInput, SearchInput, TextArea, TextInput] The core HTML examples link the assistive and error texts to the input with `aria-describedby`, so screen readers read them when the input is focused.
 - [Fieldset, SelectionGroup] The core HTML examples link the assistive text to the fieldset with `aria-describedby`.
 - [PhoneInput] The usage example has an `id`, so its label is linked to the input with the `for` attribute.
