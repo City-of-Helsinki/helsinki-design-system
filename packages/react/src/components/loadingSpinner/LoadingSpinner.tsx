@@ -63,6 +63,7 @@ export const LoadingSpinner = ({
 
   return (
     <div
+      aria-hidden="true"
       className={classNames(
         styles.loadingSpinner,
         small && styles.small,

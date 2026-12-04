@@ -32,6 +32,7 @@ Changes that are not related to specific components
 #### Fixed
 
 - [Fieldset, SelectionGroup] The assistive text, and the error text in SelectionGroup, are linked to the fieldset with `aria-describedby`, so screen readers read them when the user enters the group.
+- [LoadingSpinner] The spinner element has `aria-hidden="true"`, so screen readers do not announce it as an empty group. The loading status is still announced with `loadingText` and `loadingFinishedText`.
 
 ### Core
 
@@ -57,6 +58,7 @@ Changes that are not related to specific components
 - [NumberInput, PasswordInput, PhoneInput] The invalid and success Storybook examples have the `hds-text-input--invalid` and `hds-text-input--success` classes, so the input border shows the state.
 - [Fieldset, SelectionGroup] The Storybook examples link the assistive and error texts to the fieldset with `aria-describedby`, and each story has its own input ids.
 - [Fieldset] The Storybook example's first name input no longer has an empty `aria-labelledby` attribute.
+- [LoadingSpinner, Button] The loading spinner Storybook examples have `aria-hidden="true"`, so screen readers do not announce the spinner as an empty group.
 
 ### Documentation
 
@@ -78,6 +80,7 @@ Changes that are not related to specific components
 
 - [DateInput] The code and customisation examples have an `id` and a label, so each label is linked to its input with the `for` attribute.
 - [DateInput] The date range example shows the selected end date when only an end date is picked.
+- [LoadingSpinner] The core code and customisation examples have `aria-hidden="true"` on the spinner.
 - [NumberInput, PasswordInput, PhoneInput, SearchInput, TextArea, TextInput] The core HTML examples link the assistive and error texts to the input with `aria-describedby`, so screen readers read them when the input is focused.
 - [Fieldset, SelectionGroup] The core HTML examples link the assistive text to the fieldset with `aria-describedby`.
 - [PhoneInput] The usage example has an `id`, so its label is linked to the input with the `for` attribute.

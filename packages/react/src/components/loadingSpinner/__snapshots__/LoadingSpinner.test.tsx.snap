@@ -3,6 +3,7 @@
 exports[`<LoadingSpinner /> spec renders the component 1`] = `
 <DocumentFragment>
   <div
+    aria-hidden="true"
     class="loadingSpinner"
   >
     <div />
