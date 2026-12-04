@@ -55,6 +55,7 @@ export const Tooltip = ({
   className,
   buttonClassName,
   tooltipClassName,
+  onBlur,
   ...rest
 }: TooltipProps) => {
   const [isTooltipOpen, setIsTooltipOpen] = useState(false);
@@ -121,8 +122,21 @@ export const Tooltip = ({
     };
   });
 
+  // Close when focus moves to an element outside the tooltip. When focus goes to the document
+  // (relatedTarget is null), e.g. a screen reader's browse mode moving into the content or a click
+  // on the tooltip text, keep it open: outside clicks and the Esc key still close it.
+  const handleBlur = (event: React.FocusEvent<HTMLDivElement>) => {
+    if (onBlur) {
+      onBlur(event);
+    }
+    const nextFocused = event.relatedTarget as Node | null;
+    if (nextFocused && !event.currentTarget.contains(nextFocused)) {
+      setIsTooltipOpen(false);
+    }
+  };
+
   return (
-    <div {...rest} className={classNames(styles.root, className)}>
+    <div {...rest} onBlur={handleBlur} className={classNames(styles.root, className)}>
       <button
         ref={buttonRef}
         type="button"
@@ -131,7 +145,6 @@ export const Tooltip = ({
         aria-label={buttonLabel}
         aria-expanded={isTooltipOpen}
         onClick={onButtonClick}
-        onBlur={() => setIsTooltipOpen(false)}
       >
         <span aria-hidden="true">
           <IconQuestionCircle />
