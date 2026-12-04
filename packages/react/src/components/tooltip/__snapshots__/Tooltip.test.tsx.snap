@@ -35,12 +35,15 @@ exports[`<TooltipNew /> spec opens the tooltip when button is clicked 1`] = `
     <section
       aria-label="Tooltip label"
       class="tooltip small tooltipClassName"
-      style="position: absolute; left: 0px; top: 0px;"
+      data-popper-escaped="true"
+      data-popper-placement="top"
+      data-popper-reference-hidden="true"
+      style="position: absolute; left: 0px; top: 0px; bottom: 0px; transform: translate(0px, -10px);"
     >
       Tooltip content
       <div
         class="arrow"
-        style="position: absolute;"
+        style="position: absolute; left: 0px; transform: translate(0px, 0px);"
       />
     </section>
   </div>
