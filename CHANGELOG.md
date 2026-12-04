@@ -45,6 +45,7 @@ Changes that are not related to specific components
 - [DateInput] The date picker's month change announcement puts the month and year inside the alert, so screen readers read it.
 - [Link] Numbers in the link text are kept in the aria-label of an external link.
 - [Notification] Toast and invisible notifications set `role="alert"` on the notification content instead of the whole notification, so screen readers no longer read the close button's name as part of the alert. An `aria-live` prop is set on that alert too.
+- [Select] Moving between options with the keyboard no longer scrolls the page.
 
 ### Core
 
