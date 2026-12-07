@@ -16,36 +16,38 @@ export default ({ children, pageContext }) => <TabsLayout pageContext={pageConte
 <PlaygroundPreview>
   <Footer title="Helsinki Design System" footerAriaLabel="HDS Footer">
     <Footer.Navigation navigationAriaLabel="HDS Footer navigation">
-      <Footer.Link label="Item" />
-      <Footer.Link label="Item" />
-      <Footer.Link label="Item" />
-      <Footer.Link label="Item" />
-      <Footer.Link label="Item" />
-      <Footer.Link label="Item" />
-      <Footer.Link label="Item" />
-      <Footer.Link label="Item" />
+      <Footer.Link label="Item" href="#" />
+      <Footer.Link label="Item" href="#" />
+      <Footer.Link label="Item" href="#" />
+      <Footer.Link label="Item" href="#" />
+      <Footer.Link label="Item" href="#" />
+      <Footer.Link label="Item" href="#" />
+      <Footer.Link label="Item" href="#" />
+      <Footer.Link label="Item" href="#" />
     </Footer.Navigation>
     <Footer.Utilities
       soMeLinks={[
-        <Footer.Link icon={<IconFacebook />} />,
-        <Footer.Link icon={<IconTwitter />} />,
-        <Footer.Link icon={<IconInstagram />} />,
-        <Footer.Link icon={<IconYoutube />} />,
-        <Footer.Link icon={<IconTiktok />} />,
+        <Footer.Link title="City of Helsinki on Facebook" aria-label="City of Helsinki on Facebook" href="https://facebook.com" icon={<IconFacebook />} />,
+        <Footer.Link title="City of Helsinki on Twitter" aria-label="City of Helsinki on Twitter" href="https://twitter.com" icon={<IconTwitter />} />,
+        <Footer.Link title="City of Helsinki on Instagram" aria-label="City of Helsinki on Instagram" href="https://instagram.com" icon={<IconInstagram />} />,
+        <Footer.Link title="City of Helsinki on Youtube" aria-label="City of Helsinki on Youtube" href="https://youtube.com" icon={<IconYoutube />} />,
+        <Footer.Link title="City of Helsinki on Tiktok" aria-label="City of Helsinki on Tiktok" href="https://tiktok.com" icon={<IconTiktok />} />,
       ]}
     >
-      <Footer.Link label="Contact us"  />
-      <Footer.Link label="Give feedback"  />
+      <Footer.Link label="Contact us"  href="#" />
+      <Footer.Link label="Give feedback"  href="#" />
     </Footer.Utilities>
     <Footer.Base
       copyrightHolder="Copyright"
       copyrightText="All rights reserved"
       backToTopLabel="Back to top"
       logo={<Logo src={logoFi} size={LogoSize.Medium} alt="City of Helsinki" />}
+      logoHref="https://hel.fi"
+      onLogoClick={(event) => event.preventDefault()}
     >
-      <Footer.Link label="Link" />
-      <Footer.Link label="Link" />
-      <Footer.Link label="Link" />
+      <Footer.Link label="Link" href="#" />
+      <Footer.Link label="Link" href="#" />
+      <Footer.Link label="Link" href="#" />
     </Footer.Base>
   </Footer>
 </PlaygroundPreview>
@@ -81,36 +83,38 @@ The default footer uses the black text colour variant and includes three section
 <PlaygroundPreview>
   <Footer title="Helsinki Design System" footerAriaLabel="HDS Footer">
     <Footer.Navigation navigationAriaLabel="HDS Footer navigation">
-      <Footer.Link label="Item" />
-      <Footer.Link label="Item" />
-      <Footer.Link label="Item" />
-      <Footer.Link label="Item" />
-      <Footer.Link label="Item" />
-      <Footer.Link label="Item" />
-      <Footer.Link label="Item" />
-      <Footer.Link label="Item" />
+      <Footer.Link label="Item" href="#" />
+      <Footer.Link label="Item" href="#" />
+      <Footer.Link label="Item" href="#" />
+      <Footer.Link label="Item" href="#" />
+      <Footer.Link label="Item" href="#" />
+      <Footer.Link label="Item" href="#" />
+      <Footer.Link label="Item" href="#" />
+      <Footer.Link label="Item" href="#" />
     </Footer.Navigation>
     <Footer.Utilities
       soMeLinks={[
-        <Footer.Link title="City of Helsinki on Facebook" icon={<IconFacebook />} />,
-        <Footer.Link title="City of Helsinki on Twitter" icon={<IconTwitter />} />,
-        <Footer.Link title="City of Helsinki on Instagram" icon={<IconInstagram />} />,
-        <Footer.Link title="City of Helsinki on Youtube" icon={<IconYoutube />} />,
-        <Footer.Link title="City of Helsinki on Tiktok" icon={<IconTiktok />} />,
+        <Footer.Link title="City of Helsinki on Facebook" aria-label="City of Helsinki on Facebook" href="https://facebook.com" icon={<IconFacebook />} />,
+        <Footer.Link title="City of Helsinki on Twitter" aria-label="City of Helsinki on Twitter" href="https://twitter.com" icon={<IconTwitter />} />,
+        <Footer.Link title="City of Helsinki on Instagram" aria-label="City of Helsinki on Instagram" href="https://instagram.com" icon={<IconInstagram />} />,
+        <Footer.Link title="City of Helsinki on Youtube" aria-label="City of Helsinki on Youtube" href="https://youtube.com" icon={<IconYoutube />} />,
+        <Footer.Link title="City of Helsinki on Tiktok" aria-label="City of Helsinki on Tiktok" href="https://tiktok.com" icon={<IconTiktok />} />,
       ]}
     >
-      <Footer.Link label="Contact us" />
-      <Footer.Link label="Give feedback" />
+      <Footer.Link label="Contact us" href="#" />
+      <Footer.Link label="Give feedback" href="#" />
     </Footer.Utilities>
     <Footer.Base
       copyrightHolder="Copyright"
       copyrightText="All rights reserved"
       backToTopLabel="Back to top"
       logo={<Logo src={logoFi} size={LogoSize.Medium} alt="City of Helsinki" />}
+      logoHref="https://hel.fi"
+      onLogoClick={(event) => event.preventDefault()}
     >
-      <Footer.Link label="Link" />
-      <Footer.Link label="Link" />
-      <Footer.Link label="Link" />
+      <Footer.Link label="Link" href="#" />
+      <Footer.Link label="Link" href="#" />
+      <Footer.Link label="Link" href="#" />
     </Footer.Base>
   </Footer>
 </PlaygroundPreview>
@@ -122,43 +126,47 @@ The Footer component supports light and dark themes.
 <PlaygroundPreview>
   <Footer title="Helsinki Design System">
     <Footer.Navigation>
-      <Footer.Link label="Item" />
-      <Footer.Link label="Item" />
-      <Footer.Link label="Item" />
-      <Footer.Link label="Item" />
-      <Footer.Link label="Item" />
-      <Footer.Link label="Item" />
+      <Footer.Link label="Item" href="#" />
+      <Footer.Link label="Item" href="#" />
+      <Footer.Link label="Item" href="#" />
+      <Footer.Link label="Item" href="#" />
+      <Footer.Link label="Item" href="#" />
+      <Footer.Link label="Item" href="#" />
     </Footer.Navigation>
     <Footer.Base
       copyrightHolder="Copyright"
       copyrightText="All rights reserved"
       backToTopLabel="Back to top"
       logo={<Logo src={logoFi} size={LogoSize.Medium} alt="City of Helsinki" />}
+      logoHref="https://hel.fi"
+      onLogoClick={(event) => event.preventDefault()}
     >
-      <Footer.Link label="Link" />
-      <Footer.Link label="Link" />
-      <Footer.Link label="Link" />
+      <Footer.Link label="Link" href="#" />
+      <Footer.Link label="Link" href="#" />
+      <Footer.Link label="Link" href="#" />
     </Footer.Base>
   </Footer>
   <br />
   <Footer title="Helsinki Design System" theme="dark">
     <Footer.Navigation>
-      <Footer.Link label="Item" />
-      <Footer.Link label="Item" />
-      <Footer.Link label="Item" />
-      <Footer.Link label="Item" />
-      <Footer.Link label="Item" />
-      <Footer.Link label="Item" />
+      <Footer.Link label="Item" href="#" />
+      <Footer.Link label="Item" href="#" />
+      <Footer.Link label="Item" href="#" />
+      <Footer.Link label="Item" href="#" />
+      <Footer.Link label="Item" href="#" />
+      <Footer.Link label="Item" href="#" />
     </Footer.Navigation>
     <Footer.Base
       copyrightHolder="Copyright"
       copyrightText="All rights reserved"
       backToTopLabel="Back to top"
       logo={<Logo src={logoFiDark} size={LogoSize.Medium} alt="City of Helsinki" />}
+      logoHref="https://hel.fi"
+      onLogoClick={(event) => event.preventDefault()}
     >
-      <Footer.Link label="Link" />
-      <Footer.Link label="Link" />
-      <Footer.Link label="Link" />
+      <Footer.Link label="Link" href="#" />
+      <Footer.Link label="Link" href="#" />
+      <Footer.Link label="Link" href="#" />
     </Footer.Base>
   </Footer>
 </PlaygroundPreview>
@@ -174,14 +182,14 @@ Navigation section two different layout options:
 <PlaygroundPreview>
   <Footer title="Default" footerAriaLabel="HDS Footer">
     <Footer.Navigation navigationAriaLabel="HDS Footer navigation">
-      <Footer.Link label="Item" />
-      <Footer.Link label="Item" />
-      <Footer.Link label="Item" />
-      <Footer.Link label="Item" />
-      <Footer.Link label="Item" />
-      <Footer.Link label="Item" />
-      <Footer.Link label="Item" />
-      <Footer.Link label="Item" />
+      <Footer.Link label="Item" href="#" />
+      <Footer.Link label="Item" href="#" />
+      <Footer.Link label="Item" href="#" />
+      <Footer.Link label="Item" href="#" />
+      <Footer.Link label="Item" href="#" />
+      <Footer.Link label="Item" href="#" />
+      <Footer.Link label="Item" href="#" />
+      <Footer.Link label="Item" href="#" />
     </Footer.Navigation>
   </Footer>
   <br />
@@ -190,12 +198,12 @@ Navigation section two different layout options:
     <Footer.Navigation navigationAriaLabel="HDS Footer navigation">
       {[1, 2, 3, 4].map((key) => (
         <Footer.NavigationGroup key={key} headingLink={<Footer.GroupHeading href="http://www.google.com" onClick={(e) => e.preventDefault()} label="Item" />}>
-          <Footer.Link label="Sub item" />
-          <Footer.Link label="Sub item" />
-          <Footer.Link label="Sub item" />
-          <Footer.Link label="Sub item" />
-          <Footer.Link label="Sub item" />
-          <Footer.Link label="Sub item" />
+          <Footer.Link label="Sub item" href="#" />
+          <Footer.Link label="Sub item" href="#" />
+          <Footer.Link label="Sub item" href="#" />
+          <Footer.Link label="Sub item" href="#" />
+          <Footer.Link label="Sub item" href="#" />
+          <Footer.Link label="Sub item" href="#" />
         </Footer.NavigationGroup>
       ))}
     </Footer.Navigation>
