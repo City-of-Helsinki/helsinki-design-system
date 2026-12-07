@@ -66,7 +66,10 @@ test.describe(`Testing ${storybook} component "${componentName}"`, () => {
       }
     }
   });
-  test('Dialog is opened and closed. Focus stays in the button.', async ({ page, hasTouch }, testInfo) => {
+  test('Opening the dialog moves focus to the current date. Escape closes it and moves focus back to the button.', async ({
+    page,
+    hasTouch,
+  }, testInfo) => {
     setCommonTestDate(page);
     await gotoStorybookUrlByName(page, storyWithDefault, componentName, storybook);
 
@@ -74,11 +77,20 @@ test.describe(`Testing ${storybook} component "${componentName}"`, () => {
     const isOpen = await inputUtil.isDialogOpen();
     expect(isOpen).toBeFalsy();
     await inputUtil.openDialog();
+    await waitFor(() => {
+      return isLocatorFocused(
+        inputUtil.getDateButtonLocator(commonTestDate.day, commonTestDate.month, commonTestDate.year),
+      );
+    });
 
     const screenshotName = createScreenshotFileName(testInfo, hasTouch, 'open');
     const clip = await inputUtil.getBoundingBox();
     await expect(page).toHaveScreenshot(screenshotName, { clip, fullPage: true });
 
+    await page.keyboard.press('Escape');
+    await waitFor(async () => {
+      return (await inputUtil.isDialogOpen()) === false;
+    });
     await waitFor(() => {
       return isLocatorFocused(inputUtil.getButtonLocator());
     });
@@ -265,8 +277,7 @@ test.describe(`Testing ${storybook} component "${componentName}"`, () => {
     createTimeControls(page, currentDate);
     await gotoStorybookUrlByName(page, storyWithMinAndMax, componentName, storybook);
     const inputUtil = createDateInputHelpers(page, selector);
-    // not using openDialogAndMoveFocusToFirstEnabledDay()
-    // because the "<" is disabled and tabbing works differently.
+    // The "<" is disabled, so tabbing from the open button skips it.
 
     await inputUtil.openDialog();
     await inputUtil.getButtonLocator().focus();
@@ -321,15 +332,14 @@ test.describe(`Testing ${storybook} component "${componentName}"`, () => {
 
     await Promise.all(
       saturdays.map((td) => {
-        // disabled = there is a span instead of button
-        return expect(td.locator('button')).toHaveCount(0);
+        return expect(td.locator('button')).toBeDisabled();
       }),
     );
 
     const sundays = await inputUtil.getAllDayNumberLocators(0).all();
     await Promise.all(
       sundays.map((td) => {
-        return expect(td.locator('button')).toHaveCount(0);
+        return expect(td.locator('button')).toBeDisabled();
       }),
     );
     const fridayThe6th = inputUtil.getDateButtonLocator(6, 12, 2024);

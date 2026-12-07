@@ -213,4 +213,100 @@ describe('<DateInput /> spec', () => {
     fireEvent.keyDown(input, { key: 'Enter' });
     expect(onChange).not.toHaveBeenCalled();
   });
+
+  it('describes the open button as opening a dialog', () => {
+    render(<DateInput id="date" label="Date" />);
+    const button = screen.getByLabelText('Choose date');
+    expect(button).toHaveAttribute('aria-haspopup', 'dialog');
+    expect(button).not.toHaveAttribute('aria-expanded');
+    expect(button).not.toHaveAttribute('aria-controls');
+  });
+
+  it('renders the date picker as a modal dialog', async () => {
+    render(<DateInput id="date" label="Date" />);
+    await act(async () => {
+      await userEvent.click(screen.getByLabelText('Choose date'));
+    });
+    expect(screen.getByRole('dialog')).toHaveAttribute('aria-modal', 'true');
+  });
+
+  it('renders every day as a button and the days that cannot be chosen as disabled buttons', async () => {
+    const { container } = render(<DateInput id="date" label="Date" minDate={new Date(2021, 0, 10)} />);
+    await act(async () => {
+      await userEvent.click(screen.getByLabelText('Choose date'));
+    });
+    const days = Array.from(container.querySelectorAll('[data-date]'));
+    expect(days.length).toBeGreaterThan(0);
+    days.forEach((day) => {
+      expect(day.tagName).toBe('BUTTON');
+      expect(day).toHaveAttribute('type', 'button');
+      expect(day).not.toHaveAttribute('aria-disabled');
+    });
+    expect(container.querySelector('[data-date="2021-01-09"]')).toBeDisabled();
+    expect(container.querySelector('[data-date="2021-01-10"]')).toBeEnabled();
+  });
+
+  it('moves focus to today when the date picker opens and no date is selected', async () => {
+    const { container } = render(<DateInput id="date" label="Date" />);
+    await act(async () => {
+      await userEvent.click(screen.getByLabelText('Choose date'));
+    });
+    await waitFor(() => {
+      expect(container.querySelector('[data-date="2021-01-17"]')).toHaveFocus();
+    });
+  });
+
+  it('moves focus to the first date that can be chosen when the date picker opens and today cannot be chosen', async () => {
+    const { container } = render(<DateInput id="date" label="Date" minDate={new Date(2021, 0, 20)} />);
+    await act(async () => {
+      await userEvent.click(screen.getByLabelText('Choose date'));
+    });
+    await waitFor(() => {
+      expect(container.querySelector('[data-date="2021-01-20"]')).toHaveFocus();
+    });
+  });
+
+  it('moves focus to the selected date when the date picker opens', async () => {
+    const { container } = render(<DateInput id="date" label="Date" value="20.1.2021" onChange={() => null} />);
+    await act(async () => {
+      await userEvent.click(screen.getByLabelText('Choose date'));
+    });
+    await waitFor(() => {
+      expect(container.querySelector('[data-date="2021-01-20"]')).toHaveFocus();
+    });
+  });
+
+  it('closes the date picker and returns focus to the open button when Escape is pressed', async () => {
+    const { container } = render(<DateInput id="date" label="Date" />);
+    const openButton = screen.getByLabelText('Choose date');
+    await act(async () => {
+      await userEvent.click(openButton);
+    });
+    await waitFor(() => {
+      expect(container.querySelector('[data-date="2021-01-17"]')).toHaveFocus();
+    });
+    await act(async () => {
+      await userEvent.keyboard('{Escape}');
+    });
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(openButton).toHaveFocus();
+  });
+
+  it('does not let Escape in the date picker reach the document, so a surrounding dialog stays open', async () => {
+    const onDocumentKeyDown = jest.fn();
+    document.addEventListener('keydown', onDocumentKeyDown);
+    const { container } = render(<DateInput id="date" label="Date" />);
+    await act(async () => {
+      await userEvent.click(screen.getByLabelText('Choose date'));
+    });
+    await waitFor(() => {
+      expect(container.querySelector('[data-date="2021-01-17"]')).toHaveFocus();
+    });
+    await act(async () => {
+      await userEvent.keyboard('{Escape}');
+    });
+    document.removeEventListener('keydown', onDocumentKeyDown);
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(onDocumentKeyDown).not.toHaveBeenCalled();
+  });
 });
