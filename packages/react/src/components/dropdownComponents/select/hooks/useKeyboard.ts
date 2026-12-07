@@ -161,9 +161,11 @@ export function useKeyboard() {
     }
   }, []);
 
+  // "nearest" scrolls only as much as needed to show the element.
+  // "center" would also scroll the page to center the element in the viewport.
   const scrollToFocusedElement = useCallback(() => {
     if (document.activeElement) {
-      document.activeElement.scrollIntoView({ block: 'center' });
+      document.activeElement.scrollIntoView({ block: 'nearest' });
     }
   }, []);
 
@@ -311,21 +313,6 @@ export function useKeyboard() {
       const isOpen = getData().open;
 
       keyCache.clearIfNeeded(type, wasAlphaNumKeyPressed);
-
-      // prevent default when in button (space/enter click is handled below) or list (prevent scrolling with space)
-      const shouldPreventDefault = () => {
-        if (!wasArrowDownPressed && !wasArrowUpPressed) {
-          return false;
-        }
-        if (isInSelectedOptionsType(type) || isListType(type) || isAnyListChildType(type)) {
-          return true;
-        }
-        return false;
-      };
-
-      if (shouldPreventDefault()) {
-        e.preventDefault();
-      }
 
       // esc should close the list
       if (isEscKey(e) && isOpen) {
@@ -545,6 +532,12 @@ export function useKeyboard() {
       }
 
       if (type && isAnyListChildType(type) && isClickKey(e)) {
+        e.preventDefault();
+      }
+
+      // Navigation keys are handled in onKeyUp, but the browser scrolls the page on keydown.
+      const isNavigationKey = isArrowDownKey(e) || isArrowUpKey(e) || (isOpen && (isHomekey(e) || isEndKey(e)));
+      if (type && isNavigationKey && (isInSelectedOptionsType(type) || isListType(type) || isAnyListChildType(type))) {
         e.preventDefault();
       }
     },

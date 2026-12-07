@@ -32,6 +32,7 @@ Changes that are not related to specific components
 #### Fixed
 
 - [Fieldset, SelectionGroup] The assistive text, and the error text in SelectionGroup, are linked to the fieldset with `aria-describedby`, so screen readers read them when the user enters the group.
+- [Select] Moving between options with the keyboard no longer scrolls the page.
 
 ### Core
 
