@@ -1431,7 +1431,7 @@ exports[`<DateInput /> spec renders the component with additional props 1`] = `
                 data-testid="closeButton"
                 type="button"
               >
-                <div
+                <span
                   aria-hidden="true"
                   class="icon"
                 >
@@ -1450,7 +1450,7 @@ exports[`<DateInput /> spec renders the component with additional props 1`] = `
                       fill-rule="evenodd"
                     />
                   </svg>
-                </div>
+                </span>
                 <span>
                   Close
                 </span>
@@ -2891,7 +2891,7 @@ exports[`<DateInput /> spec renders the component with default props 1`] = `
                 disabled=""
                 type="button"
               >
-                <div
+                <span
                   aria-hidden="true"
                   class="icon"
                 >
@@ -2910,7 +2910,7 @@ exports[`<DateInput /> spec renders the component with default props 1`] = `
                       fill-rule="evenodd"
                     />
                   </svg>
-                </div>
+                </span>
                 <span>
                   Select
                 </span>
@@ -2920,7 +2920,7 @@ exports[`<DateInput /> spec renders the component with default props 1`] = `
                 data-testid="closeButton"
                 type="button"
               >
-                <div
+                <span
                   aria-hidden="true"
                   class="icon"
                 >
@@ -2939,7 +2939,7 @@ exports[`<DateInput /> spec renders the component with default props 1`] = `
                       fill-rule="evenodd"
                     />
                   </svg>
-                </div>
+                </span>
                 <span>
                   Close
                 </span>
