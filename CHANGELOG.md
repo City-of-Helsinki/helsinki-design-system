@@ -33,6 +33,7 @@ Changes that are not related to specific components
 
 - [Fieldset, SelectionGroup] The assistive text, and the error text in SelectionGroup, are linked to the fieldset with `aria-describedby`, so screen readers read them when the user enters the group.
 - [StepByStep] Screen readers read the step number of a numbered step by step at the start of the step instead of after its content.
+- [Accordion] After the close button closes the accordion, focus is no longer moved back to the header button a moment later.
 
 ### Core
 
