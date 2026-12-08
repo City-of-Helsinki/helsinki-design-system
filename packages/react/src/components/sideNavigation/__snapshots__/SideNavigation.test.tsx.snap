@@ -17,7 +17,7 @@ exports[`<SideNavigation /> spec renders the component 1`] = `
       <span>
         Navigate to page
       </span>
-      <div
+      <span
         aria-hidden="true"
         class="icon"
       >
@@ -36,7 +36,7 @@ exports[`<SideNavigation /> spec renders the component 1`] = `
             fill-rule="evenodd"
           />
         </svg>
-      </div>
+      </span>
     </button>
     <ul
       aria-label="Navigate to page"
