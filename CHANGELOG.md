@@ -80,6 +80,7 @@ Changes that are not related to specific components
 
 - [DateInput] The code and customisation examples have an `id` and a label, so each label is linked to its input with the `for` attribute.
 - [DateInput] The date range example shows the selected end date when only an end date is picked.
+- [FileInput] The drag and drop example has the label "Choose files" instead of "Drag and drop files here", and the accessibility guidelines tell how to write the label.
 - [NumberInput, PasswordInput, PhoneInput, SearchInput, TextArea, TextInput] The core HTML examples link the assistive and error texts to the input with `aria-describedby`, so screen readers read them when the input is focused.
 - [Fieldset, SelectionGroup] The core HTML examples link the assistive text to the fieldset with `aria-describedby`.
 - [PhoneInput] The usage example has an `id`, so its label is linked to the input with the `for` attribute.

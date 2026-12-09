@@ -11,4 +11,5 @@ export default ({ children, pageContext }) => <TabsLayout pageContext={pageConte
 
 ### Pay attention to
 - While dragging and dropping files is not considered to be accessible, HDS will always include the default input below the drag and drop area. Clicking the drag and drop area also opens the device-specific file browser.
+- The `label` is the name of the file input for assistive technologies, also when `dragAndDrop` is used. Describe what the files are for, not how to add them. For example, use "Attach your CV" instead of "Drag and drop files here".
 - For selecting files, HDS utilises the file browser native to the user's device. While all devices' file browsers do not have the best accessibility features, they are often the most familiar way of selecting files for the user.
