@@ -210,13 +210,16 @@ export const Pagination = ({
 
   const onChangeWithInternalHandler = useCallback(
     (event, index, wasButtonClick = false) => {
-      // do not shift focus away from buttons
-      userSelectedIndex.current = wasButtonClick ? -1 : index;
+      // Do not shift focus away from the previous and next buttons, unless the clicked button is
+      // disabled on the new page. A disabled button loses focus, so focus is moved to the current
+      // page item instead, as after a page link click.
+      const clickedButtonBecomesDisabled = index === 0 || index === pageCount - 1;
+      userSelectedIndex.current = wasButtonClick && !clickedButtonBecomesDisabled ? -1 : index;
       if (onChange) {
         onChange(event, index);
       }
     },
-    [onChange],
+    [onChange, pageCount],
   );
 
   useEffect(() => {

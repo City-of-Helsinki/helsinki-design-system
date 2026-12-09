@@ -32,6 +32,7 @@ Changes that are not related to specific components
 #### Fixed
 
 - [Fieldset, SelectionGroup] The assistive text, and the error text in SelectionGroup, are linked to the fieldset with `aria-describedby`, so screen readers read them when the user enters the group.
+- [Pagination] When the previous or next button becomes disabled after it is clicked, focus moves to the current page instead of being lost.
 - [StepByStep] Screen readers read the step number of a numbered step by step at the start of the step instead of after its content.
 
 ### Core
