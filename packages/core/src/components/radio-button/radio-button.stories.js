@@ -1,47 +1,111 @@
 import './radio-button.css';
-
-const helperTextId = 'radiobutton-helper-text';
-const getLabel = (id = 'input', label = 'Option') =>
-  `<label for="${id}" class="hds-radio-button__label">${label}</label>`;
-const getHelperText = (text = 'Assistive text') => `<span id="${helperTextId}" class="helper-text">${text}</span>`;
+import '../selection-group/selection-group.css';
 
 export default {
   title: 'Components/Radio button',
 };
 
+// Radio buttons are always used in a group: a selection group (a fieldset with a legend),
+// and all radio buttons in the group have the same name.
+
 export const Default = () => `
-    <div class="hds-radio-button">
-      <input type="radio" id="radio1" class="hds-radio-button__input" name="example" value="foo" />
-      ${getLabel('radio1')}
+  <fieldset class="hds-selection-group">
+    <legend class="hds-selection-group__legend">Label</legend>
+    <div class="hds-selection-group__items">
+      <div class="hds-selection-group__item">
+        <div class="hds-radio-button">
+          <input type="radio" id="radio-default-1" class="hds-radio-button__input" name="radio-default" value="1" />
+          <label for="radio-default-1" class="hds-radio-button__label">Option 1</label>
+        </div>
+      </div>
+      <div class="hds-selection-group__item">
+        <div class="hds-radio-button">
+          <input type="radio" id="radio-default-2" class="hds-radio-button__input" name="radio-default" value="2" />
+          <label for="radio-default-2" class="hds-radio-button__label">Option 2</label>
+        </div>
+      </div>
     </div>
+  </fieldset>
 `;
 
 export const Selected = () => `
-    <div class="hds-radio-button">
-      <input type="radio" id="radio2" class="hds-radio-button__input" name="example" value="bar" checked />
-      ${getLabel('radio2')}
+  <fieldset class="hds-selection-group">
+    <legend class="hds-selection-group__legend">Label</legend>
+    <div class="hds-selection-group__items">
+      <div class="hds-selection-group__item">
+        <div class="hds-radio-button">
+          <input type="radio" id="radio-selected-1" class="hds-radio-button__input" name="radio-selected" value="1" checked />
+          <label for="radio-selected-1" class="hds-radio-button__label">Option 1</label>
+        </div>
+      </div>
+      <div class="hds-selection-group__item">
+        <div class="hds-radio-button">
+          <input type="radio" id="radio-selected-2" class="hds-radio-button__input" name="radio-selected" value="2" />
+          <label for="radio-selected-2" class="hds-radio-button__label">Option 2</label>
+        </div>
+      </div>
     </div>
+  </fieldset>
 `;
 
 export const Disabled = () => `
-    <div class="hds-radio-button">
-      <input type="radio" id="radio3" class="hds-radio-button__input" name="example" value="baz" disabled />
-      ${getLabel('radio3')}
+  <fieldset class="hds-selection-group">
+    <legend class="hds-selection-group__legend">Label</legend>
+    <div class="hds-selection-group__items">
+      <div class="hds-selection-group__item">
+        <div class="hds-radio-button">
+          <input type="radio" id="radio-disabled-1" class="hds-radio-button__input" name="radio-disabled" value="1" disabled />
+          <label for="radio-disabled-1" class="hds-radio-button__label">Option 1</label>
+        </div>
+      </div>
+      <div class="hds-selection-group__item">
+        <div class="hds-radio-button">
+          <input type="radio" id="radio-disabled-2" class="hds-radio-button__input" name="radio-disabled" value="2" disabled />
+          <label for="radio-disabled-2" class="hds-radio-button__label">Option 2</label>
+        </div>
+      </div>
     </div>
+  </fieldset>
 `;
 
 export const SelectedDisabled = () => `
-    <div class="hds-radio-button">
-      <input type="radio" id="radio4" class="hds-radio-button__input" checked disabled />
-      ${getLabel('radio4')}
+  <fieldset class="hds-selection-group">
+    <legend class="hds-selection-group__legend">Label</legend>
+    <div class="hds-selection-group__items">
+      <div class="hds-selection-group__item">
+        <div class="hds-radio-button">
+          <input type="radio" id="radio-selected-disabled-1" class="hds-radio-button__input" name="radio-selected-disabled" value="1" checked disabled />
+          <label for="radio-selected-disabled-1" class="hds-radio-button__label">Option 1</label>
+        </div>
+      </div>
+      <div class="hds-selection-group__item">
+        <div class="hds-radio-button">
+          <input type="radio" id="radio-selected-disabled-2" class="hds-radio-button__input" name="radio-selected-disabled" value="2" disabled />
+          <label for="radio-selected-disabled-2" class="hds-radio-button__label">Option 2</label>
+        </div>
+      </div>
     </div>
+  </fieldset>
 `;
 SelectedDisabled.storyName = 'Selected & disabled';
 
 export const WithHelperText = () => `
-    <div class="hds-radio-button">
-      <input type="radio" id="radio3" class="hds-radio-button__input" name="example" value="baz" aria-describedby="${helperTextId}"/>
-      ${getLabel('radio3')}
-      ${getHelperText()}
+  <fieldset class="hds-selection-group">
+    <legend class="hds-selection-group__legend">Label</legend>
+    <div class="hds-selection-group__items">
+      <div class="hds-selection-group__item">
+        <div class="hds-radio-button">
+          <input type="radio" id="radio-with-helper-1" class="hds-radio-button__input" name="radio-with-helper" value="1" aria-describedby="radio-with-helper-1-helper" />
+          <label for="radio-with-helper-1" class="hds-radio-button__label">Option 1</label>
+          <span id="radio-with-helper-1-helper" class="helper-text">Assistive text</span>
+        </div>
+      </div>
+      <div class="hds-selection-group__item">
+        <div class="hds-radio-button">
+          <input type="radio" id="radio-with-helper-2" class="hds-radio-button__input" name="radio-with-helper" value="2" />
+          <label for="radio-with-helper-2" class="hds-radio-button__label">Option 2</label>
+        </div>
+      </div>
     </div>
+  </fieldset>
 `;

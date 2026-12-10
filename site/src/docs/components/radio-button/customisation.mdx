@@ -3,7 +3,7 @@ slug: '/components/radio-button/customisation'
 title: 'RadioButton - Customisation'
 ---
 
-import { RadioButton } from 'hds-react';
+import { RadioButton, SelectionGroup } from 'hds-react';
 import { useState } from 'react';
 import TabsLayout from './tabs.mdx';
 import Notification from '../../../components/Notification';
@@ -40,10 +40,10 @@ See all available theme variables in the table below.
 
 ### Customisation example
 
-<Playground scope={{ RadioButton, useState }}>
+<Playground scope={{ RadioButton, SelectionGroup, useState }}>
 
 ```jsx
-import { RadioButton } from 'hds-react';
+import { RadioButton, SelectionGroup } from 'hds-react';
 
 () => {
   const [selectedItem, setSelectedItem] = useState('2');
@@ -63,11 +63,11 @@ import { RadioButton } from 'hds-react';
     '--focus-outline-color': 'var(--color-coat-of-arms)',
   };
   return (
-    <>
+    <SelectionGroup label="Label">
       <RadioButton
         id="radio1"
         name="example"
-        label="Label"
+        label="Option 1"
         value="1"
         checked={selectedItem === '1'}
         style={style}
@@ -76,13 +76,13 @@ import { RadioButton } from 'hds-react';
       <RadioButton
         id="radio2"
         name="example"
-        label="Label"
+        label="Option 2"
         value="2"
         checked={selectedItem === '2'}
         style={style}
         onChange={onChange}
       />
-    </>
+    </SelectionGroup>
   )
 }
 ```

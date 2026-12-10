@@ -9,6 +9,7 @@ import { RadioButton } from '../radioButton/RadioButton';
 import { Notification } from '../notification/Notification';
 import { Checkbox } from '../checkbox';
 import { Fieldset } from '../fieldset';
+import { SelectionGroup } from '../selectionGroup';
 
 export default {
   component: DataProvider,
@@ -202,22 +203,21 @@ export const Form = () => {
     };
     return (
       <div>
-        <p>
-          <strong>Age:</strong>
-        </p>
-        {ageRanges.map((value, i) => {
-          return (
-            <RadioButton
-              id={`radio${i}`}
-              label={value}
-              key={value}
-              value={value}
-              name="radio"
-              checked={selectedAgeRange === value}
-              onChange={handleChange}
-            />
-          );
-        })}
+        <SelectionGroup label="Age">
+          {ageRanges.map((value, i) => {
+            return (
+              <RadioButton
+                id={`radio${i}`}
+                label={value}
+                key={value}
+                value={value}
+                name="radio"
+                checked={selectedAgeRange === value}
+                onChange={handleChange}
+              />
+            );
+          })}
+        </SelectionGroup>
         <p>&nbsp;</p>
       </div>
     );

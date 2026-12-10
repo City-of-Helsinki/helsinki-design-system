@@ -5,6 +5,7 @@ title: 'RadioButton - Accessibility'
 
 import TabsLayout from './tabs.mdx';
 import InternalLink from '../../../components/InternalLink';
+import ExternalLink from '../../../components/ExternalLink';
 
 export default ({ children, pageContext }) => <TabsLayout pageContext={pageContext}>{children}</TabsLayout>;
 
@@ -13,4 +14,5 @@ export default ({ children, pageContext }) => <TabsLayout pageContext={pageConte
 ### Pay attention to
 
 - **It is advisable to use colour combinations provided by the implementation.** These combinations are ensured to comply with WCAG AA requirements. When customising colours, refer to <InternalLink href="/foundation/design-tokens/colour">colour guidelines</InternalLink> to ensure accessibility.
-- When multiple Radio buttons are related to each other, group them together using <InternalLink href="/components/selection-group">HDS Selection group</InternalLink>. Selection group also includes a title for the group.
+- **Always put radio buttons in a group** using <InternalLink href="/components/selection-group">HDS Selection group</InternalLink>. Selection group is a fieldset with a legend, so screen readers read the group label (the question) together with each option. Without the group label, the user hears only the option label, for example "Yes", and does not know what the question is. See <ExternalLink openInNewTab href="https://www.w3.org/WAI/WCAG21/Understanding/info-and-relationships.html">WCAG 1.3.1 Info and Relationships (Level A)</ExternalLink>.
+- Give all radio buttons in the group the same `name`. Then the user can select only one option, and the arrow keys move the selection between the options.

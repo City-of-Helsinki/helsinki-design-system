@@ -19,11 +19,11 @@ export const RadioButtonExample = () => {
     setSelectedItem(event.target.value);
   };
   return (
-    <>
+    <SelectionGroup label="Label">
       <RadioButton
         id="radio1"
         name="example1"
-        label="Label"
+        label="Option 1"
         value="1"
         checked={selectedItem === '1'}
         onChange={onChange}
@@ -31,7 +31,7 @@ export const RadioButtonExample = () => {
       <RadioButton
         id="radio2"
         name="example1"
-        label="Label"
+        label="Option 2"
         value="2"
         checked={selectedItem === '2'}
         onChange={onChange}
@@ -44,7 +44,7 @@ export const RadioButtonExample = () => {
         checked={selectedItem === '3'}
         onChange={onChange}
       />
-    </>
+    </SelectionGroup>
   );
 };
 
@@ -54,19 +54,22 @@ export const RadioButtonExample = () => {
 
 ### Principles
 
+- **Radio buttons are always used in a group.** Put the radio buttons inside a <InternalLink href="/components/selection-group">selection group</InternalLink> and give the group a label that tells what the user is choosing. The selection group is a fieldset with a legend, so screen readers read the group label together with the options.
+- Give all radio buttons in the group the same `name`. Only then can the user select just one option, and move between the options with the arrow keys.
 - If the user can select more than one option from a list, use <InternalLink href="/components/checkbox">checkboxes</InternalLink> instead.
 - Radio button label should always clearly describe what will happen if the specific option is chosen. A good practice is to keep labels a maximum of three words long.
 - **It is not recommended to have a default option selected** because
   - The user might not realise they’ve missed a question
   - The user might submit a wrong answer
-- If an answer can be left empty, include a 'None of the abobe' or similar option if it's suitable.
+- If an answer can be left empty, include a 'None of the above' or similar option if it's suitable.
 - When there are more than 4 options, consider switching to <InternalLink href="/components/dropdown">dropdown</InternalLink> component.
 - If the choices are not mutually exclusive, use <InternalLink href="/components/checkbox">checkboxes</InternalLink> component instead. Also see <InternalLink href="/foundation/guidelines/checkbox-radiobutton-toggle">guidelines for choosing between radiobuttons, checkboxes, and toggles.</InternalLink>
-- If Radio buttons are related to each other, use <InternalLink href="/components/selection-group">selection group</InternalLink> to achieve that.
 
 ### Variations
 
 #### Default
+
+Radio buttons are grouped with the Selection group component. A radio button can also have an assistive text. See <InternalLink href="/components/selection-group">HDS selection group page</InternalLink> for more about the group, for example the horizontal layout.
 
 export const DefaultRadioButtonExample = () => {
   const [selectedItem2, setSelectedItem2] = React.useState('');
@@ -74,11 +77,11 @@ export const DefaultRadioButtonExample = () => {
     setSelectedItem2(event.target.value);
   };
   return (
-    <>
+    <SelectionGroup label="Label">
       <RadioButton
         id="radio4"
         name="example2"
-        label="Label"
+        label="Option 1"
         value="1"
         checked={selectedItem2 === '1'}
         onChange={onChange2}
@@ -86,75 +89,24 @@ export const DefaultRadioButtonExample = () => {
       <RadioButton
         id="radio5"
         name="example2"
-        label="Label"
+        label="Option 2"
         value="2"
         checked={selectedItem2 === '2'}
         onChange={onChange2}
       />
       <RadioButton
         id="radio6"
-        name="example4-helper"
-        label="Label"
+        name="example2"
+        label="Option 3"
         value="3"
-        checked={selectedItem2 === "3"}
+        checked={selectedItem2 === '3'}
         onChange={onChange2}
         helperText="Assistive text"
-      />
-    </>
-  );
-};
-
-<PlaygroundPreview>
-  <DefaultRadioButtonExample />
-</PlaygroundPreview>
-
-#### Group
-
-Related radio buttons can be grouped together with the Selection group component. See <InternalLink href="/components/selection-group">HDS selection group page</InternalLink> for full documentation.
-
-export const GroupExample = () => {
-  const [selectedItem, setSelectedItem] = React.useState('');
-  const onChange = (event) => {
-    setSelectedItem(event.target.value);
-  };
-  return (
-    <SelectionGroup label="Radio button group">
-      <RadioButton
-        id="v-radio1"
-        name="v-radio"
-        value="1"
-        label="Option"
-        checked={selectedItem === '1'}
-        onChange={onChange}
-      />
-      <RadioButton
-        id="v-radio2"
-        name="v-radio"
-        value="2"
-        label="Option"
-        checked={selectedItem === '2'}
-        onChange={onChange}
-      />
-      <RadioButton
-        id="v-radio3"
-        name="v-radio"
-        value="3"
-        label="Option"
-        checked={selectedItem === '3'}
-        onChange={onChange}
-      />
-      <RadioButton
-        id="v-radio4"
-        name="v-radio"
-        value="4"
-        label="Option"
-        checked={selectedItem === '4'}
-        onChange={onChange}
       />
     </SelectionGroup>
   );
 };
 
 <PlaygroundPreview>
-  <GroupExample />
+  <DefaultRadioButtonExample />
 </PlaygroundPreview>
