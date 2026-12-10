@@ -7,10 +7,9 @@ packages:
 linkWorkspacePackages: true
 
 # Don't allow dependencies to be used before they have been released for at least 1 week
-minimumReleaseAge: 10080
+minimumReleaseAge: 5760
 minimumReleaseAgeExclude:
   - 'hds-*'
-  - 'ws@8.23.1'
 
 
 # Hoist all dependencies to the root of node_modules, for better compatibility with packages that expect flat node_modules
