@@ -434,7 +434,7 @@ export const HeaderActionBarNavigationMenu = ({
     setMobileMenuOpen(false);
   };
 
-  const animationDone = async (e: TransitionEvent) => {
+  const animationDone = (e: TransitionEvent) => {
     if (e.propertyName !== 'transform') {
       return;
     }

@@ -104,7 +104,7 @@ export async function advanceUntilPromiseResolvedAndReturnValue(promise: Promise
   return getLastMockCallArgs(listener)[0];
 }
 
-export async function createAdvancingPromiseResolver(promise: Promise<unknown>, advanceTime = 200) {
+export function createAdvancingPromiseResolver(promise: Promise<unknown>, advanceTime = 200) {
   return async () => {
     await advanceUntilPromiseResolvedAndReturnValue(promise, advanceTime);
   };
@@ -113,7 +113,7 @@ export async function createAdvancingPromiseResolver(promise: Promise<unknown>, 
 export function getPromiseResultLater(promise: Promise<unknown>, advanceTime = 200): () => Promise<unknown> {
   const listener = listenToPromise(promise);
   const getResult = async () => {
-    return getLastMockCallArgs(listener)[0] || advanceUntilListenerCalled(listener, advanceTime)[0];
+    return getLastMockCallArgs(listener)[0] || (await advanceUntilListenerCalled(listener, advanceTime))[0];
   };
   return getResult;
 }

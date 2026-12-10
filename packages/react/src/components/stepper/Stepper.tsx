@@ -148,9 +148,7 @@ export const Stepper = ({
 
   if (stepRefs.current.length !== arrLength) {
     // add or remove refs
-    stepRefs.current = Array(arrLength)
-      .fill(0)
-      .map((_, index) => stepRefs.current[index] || createRef());
+    stepRefs.current = new Array(arrLength).fill(0).map((_, index) => stepRefs.current[index] || createRef());
   }
 
   useEffect(() => {

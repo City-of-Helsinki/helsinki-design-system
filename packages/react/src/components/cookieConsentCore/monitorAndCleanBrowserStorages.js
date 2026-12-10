@@ -91,6 +91,9 @@ export default class MonitorAndCleanBrowserStorages {
             } else {
               console.log(`Cookie consent: Cache '${key}' not found`);
             }
+          }).catch(() => {
+            console.error(`Cookie consent: Error deleting cache '${key}'`);
+            this.#removalFailedKeys.cacheStorage.push(key);
           });
         }
       }
@@ -179,9 +182,10 @@ export default class MonitorAndCleanBrowserStorages {
 
     // Check if the key matches a wildcard pattern in consentedKeys that have * in them
     const consentedKeysWithWildcard = consentedKeys.filter((consentedKey) => consentedKey.includes('*'));
-    const consentedKeysRegexp = consentedKeysWithWildcard.map(
-      (consentedKey) => new RegExp(`^${consentedKey.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*')}$`),
-    );
+    const consentedKeysRegexp = consentedKeysWithWildcard.map((consentedKey) => {
+      const escapedKey = consentedKey.replace(/[.+?^${}()|[\]\\]/g, String.raw`\$&`).replaceAll('*', '.*');
+      return new RegExp(`^${escapedKey}$`);
+    });
 
     // Check if the key matches any of the wildcard patterns
     return consentedKeysRegexp.some((regexp) => regexp.test(key));
@@ -264,19 +268,21 @@ export default class MonitorAndCleanBrowserStorages {
    */
   async #monitorLoop() {
     // MARK: Public properties
-    this.BROWSER_STORAGES.forEach(async (storageType) => {
-      const acceptedGroups = this.#COOKIE_HANDLER.getConsentedGroupNames();
-      const consentedKeys = this.#COOKIE_HANDLER.getAllKeysInConsentedGroups();
+    await Promise.all(
+      this.BROWSER_STORAGES.map(async (storageType) => {
+        const acceptedGroups = this.#COOKIE_HANDLER.getConsentedGroupNames();
+        const consentedKeys = this.#COOKIE_HANDLER.getAllKeysInConsentedGroups();
 
-      // Loop through all browser storage types and monitor them
-      this.#monitor(
-        storageType,
-        consentedKeys[storageType],
-        this.#reportedKeys[storageType],
-        await this.getCurrentKeys(storageType),
-        acceptedGroups,
-      );
-    });
+        // Loop through all browser storage types and monitor them
+        this.#monitor(
+          storageType,
+          consentedKeys[storageType],
+          this.#reportedKeys[storageType],
+          await this.getCurrentKeys(storageType),
+          acceptedGroups,
+        );
+      }),
+    );
   }
 
   /**
@@ -284,9 +290,13 @@ export default class MonitorAndCleanBrowserStorages {
    * @private
    */
   #monitorCookiesAndStorage() {
-    this.#monitorLoop();
+    this.#monitorLoop().catch((error) => {
+      console.error('Cookie consent: Monitor loop failed:', error);
+    });
     setInterval(() => {
-      this.#monitorLoop();
+      this.#monitorLoop().catch((error) => {
+        console.error('Cookie consent: Monitor loop failed:', error);
+      });
     }, this.#MONITOR_INTERVAL);
   }
 

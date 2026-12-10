@@ -9,8 +9,9 @@ import { listenToPromise } from './timerTestUtil';
 const { setImmediate: realSetImmediate } = require('timers');
 
 async function advanceAndFlush(advanceTime: number) {
-  await act(async () => {
+  await act(() => {
     jest.advanceTimersByTime(advanceTime);
+    return Promise.resolve();
   });
   await new Promise<void>((resolve) => {
     realSetImmediate(resolve);

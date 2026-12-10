@@ -246,9 +246,10 @@ export const renderResultToHelpers = (result: RenderResult) => {
   };
 
   // metadata update does not trigger render!
-  const triggerMetaDataChange = async (metaData: Partial<ModularOptionListMetaData>) => {
+  const triggerMetaDataChange = (metaData: Partial<ModularOptionListMetaData>) => {
     tempMetaDataStorage(metaData);
     fireEvent.click(getElementById('meta-data-updater'));
+    return Promise.resolve();
   };
 
   const triggerDataChange = async (data: Partial<ModularOptionListData>) => {

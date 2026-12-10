@@ -91,9 +91,24 @@ const getAtRule = (rule: PostcssAtRule | Rule): string[] => {
 
 const hasClassSelector = (str: string): boolean => !!str && str.indexOf('.') >= 0;
 
+// removes parenthesized content innermost-first, so nested pseudo-class
+// arguments like `:not(.a:is(.b))` are removed completely
+const removeParenthesizedContent = (selector: string): string => {
+  let result = selector;
+  while (result.includes('(')) {
+    const next = result.replace(/\([^()]*\)/g, '');
+    if (next === result) {
+      // unbalanced parentheses, nothing more to remove
+      break;
+    }
+    result = next;
+  }
+  return result;
+};
+
 const mapSelector = (selector: string): string[] => {
   // replace `something:not(.something)` to `something:not`
-  const cleanSelector = selector.replace(/\([^)]*\)/g, '').replace(/(\\\+)/g, 'PLUS_SYMBOL');
+  const cleanSelector = removeParenthesizedContent(selector).replace(/(\\\+)/g, 'PLUS_SYMBOL');
   const ruleSelection =
     // anything like "class"
     cleanSelector.match(/\.([^>~+$:{[\s]+)?/g) || [];
@@ -130,7 +145,7 @@ const getPostfix = (rule: string) => {
 
 const extractParents = (selector: string): string[] => {
   // replace `something:not(.something)` to `something:not`
-  const cleanSelector = selector.replace(/\([^)]*\)/g, '').replace(/(\\\+)/g, 'PLUS_SYMBOL');
+  const cleanSelector = removeParenthesizedContent(selector).replace(/(\\\+)/g, 'PLUS_SYMBOL');
   const parts = cleanSelector.split(' ');
   // remove the last part
   parts.pop();

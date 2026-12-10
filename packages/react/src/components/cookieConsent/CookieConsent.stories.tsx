@@ -52,7 +52,7 @@ const Actions = () => {
     // eslint-disable-next-line no-console
     console.log('Adding chat cookie:', await window.hds.cookieConsent.setGroupsStatusToAccepted(['chat']));
   };
-  const removeConsentCookie = async () => {
+  const removeConsentCookie = () => {
     const cookieName = `helfi-cookie-consents`;
     document.cookie = `${cookieName}=; expires=Thu, 01 Jan 1970 00:00:01 GMT;`;
     // eslint-disable-next-line no-console

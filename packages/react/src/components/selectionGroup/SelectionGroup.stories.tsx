@@ -25,7 +25,7 @@ const getCheckboxItems = (
   checked: { [key: string]: boolean },
   handleChange: (e: ChangeEvent<HTMLInputElement>) => void,
 ) =>
-  [...Array(numberOfItems)].map((_, i) => (
+  Array.from({ length: numberOfItems }, (_, i) => (
     <Checkbox
       id={`checkbox${i}`}
       label={`Option ${i + 1}`}
@@ -41,7 +41,7 @@ const getRadioButtonItems = (
   radioValue: string,
   handleChange: (e: ChangeEvent<HTMLInputElement>) => void,
 ) =>
-  [...Array(numberOfItems)].map((_, i) => (
+  Array.from({ length: numberOfItems }, (_, i) => (
     <RadioButton
       id={`radio${i}`}
       label={`Option ${i + 1}`}
