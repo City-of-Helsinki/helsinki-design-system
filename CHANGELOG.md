@@ -88,6 +88,7 @@ Changes that are not related to specific components
 - [PhoneInput] The usage example has an `id`, so its label is linked to the input with the `for` attribute.
 - [Tabs] Selecting a page tab, such as Usage or Code, keeps the keyboard focus on the selected tab and keeps the scroll position after the new page has loaded, instead of moving them to the top of the page.
 - [Front page] The structure graph is a plain image, not a link to the image file.
+- [Typography] The heading examples do not have an `aria-label`, which had no effect on an element without a role. The Heading XXS example text is spelled correctly.
 
 ### Figma
 
