@@ -25,12 +25,22 @@ hds_e2e_docker_run() {
     mcr.microsoft.com/playwright:v1.64.1-noble \
     /bin/bash -s <<EOF
 set -e
-# The Playwright image ships Node 26, which no longer bundles corepack.
-# --force lets corepack replace the image's global yarn shims; this container does not use yarn.
-npm install -g --force --loglevel=error --no-update-notifier corepack@0.36.0
-corepack enable
-corepack prepare "\$(node -p "require('/${HDS_DIR_BASENAME}/package.json').packageManager")" --activate
 cd /${HDS_DIR_BASENAME}
+
+# Install the pnpm version pinned in packageManager (native linux-x64 binary; do not use Corepack).
+PNPM_VERSION="\$(node -p "require('./package.json').packageManager.replace(/^pnpm@/, '').split('+')[0]")"
+export PNPM_HOME="/${HDS_DIR_BASENAME}/e2e/.pnpm-home"
+export PATH="\${PNPM_HOME}:\${PATH}"
+if [ -x "\${PNPM_HOME}/pnpm" ] && [ "\$("\${PNPM_HOME}/pnpm" -v 2>/dev/null)" = "\${PNPM_VERSION}" ]; then
+  echo "Using cached pnpm \${PNPM_VERSION}"
+else
+  echo "Downloading pnpm \${PNPM_VERSION} (linux-x64)"
+  rm -rf "\${PNPM_HOME}"
+  mkdir -p "\${PNPM_HOME}"
+  curl -fsSL "https://github.com/pnpm/pnpm/releases/download/v\${PNPM_VERSION}/pnpm-linux-x64.tar.gz" \
+    | tar -xz -C "\${PNPM_HOME}"
+fi
+pnpm -v
 
 mkdir -p e2e/.pnpm-store
 
