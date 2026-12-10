@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 #### Changed
 
 - [Dependencies] Updated pnpm from 11.28.7 to 12.29.0.
+- [Dependencies] Patch security vulnerabilities in dependencies and Sonar cleanup
 
 ### React
 

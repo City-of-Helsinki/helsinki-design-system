@@ -31,7 +31,7 @@ const Actions = () => {
       await window.hds.cookieConsent.setGroupsStatusToAccepted(['unallowed']),
     );
   };
-  const removeConsentCookie = async () => {
+  const removeConsentCookie = () => {
     const cookieName = `helfi-cookie-consents`;
     document.cookie = `${cookieName}=; expires=Thu, 01 Jan 1970 00:00:01 GMT;`;
     // eslint-disable-next-line no-console
