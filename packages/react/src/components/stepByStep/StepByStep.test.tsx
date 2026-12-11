@@ -78,6 +78,11 @@ describe('<StepByStep /> spec', () => {
       const { getAllByRole } = render(<StepByStep steps={titleOnlySteps} stepHeaderLevel={4} />);
       expect(getAllByRole('heading', { level: 4 })).toHaveLength(2);
     });
+    it('limit stepHeaderLevel to level 6', () => {
+      // @ts-expect-error -- levels above 6 are not allowed by the type
+      const { getAllByRole } = render(<StepByStep steps={titleOnlySteps} stepHeaderLevel={7} />);
+      expect(getAllByRole('heading', { level: 6 })).toHaveLength(2);
+    });
     it('should not have basic accessibility issues as headings', async () => {
       const { container } = render(<StepByStep title="Main title" numberedList steps={steps} />);
       const results = await axe(container);
