@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/naming-convention */
 import React from 'react';
+import { VisuallyHidden } from '@react-aria/visually-hidden';
 
 import '../../../../styles/base.module.css';
 import styles from '../../Table.module.scss';
@@ -76,14 +77,15 @@ export const SortingHeaderCell = ({
     desc: ariaLabelSortButtonDescending,
   }[order];
 
+  const ariaSort = { asc: 'ascending' as const, desc: 'descending' as const }[order];
+
   return (
-    <th className={styles.sortingHeader} scope="col" {...rest}>
+    <th className={styles.sortingHeader} scope="col" aria-sort={ariaSort} {...rest}>
       <div className={styles.sortColumnCell}>
         <button
           data-testid={`hds-table-sorting-header-${colKey}`}
           className={styles.sortButton}
           type="button"
-          aria-label={orderLabel}
           onClick={(event) => {
             // Prevent default to not submit form if we happen to be inside form
             event.preventDefault();
@@ -95,6 +97,8 @@ export const SortingHeaderCell = ({
           }}
         >
           <span>{title}</span>
+          {/* The visible title starts the accessible name, followed by the sorting state */}
+          {orderLabel && <VisuallyHidden elementType="span">{`, ${orderLabel}`}</VisuallyHidden>}
           {renderSortIcon({ order, sortIconType })}
         </button>
       </div>
