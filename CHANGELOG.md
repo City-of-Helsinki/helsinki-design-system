@@ -85,7 +85,7 @@ Changes that are not related to specific components
 - [PhoneInput] The usage example has an `id`, so its label is linked to the input with the `for` attribute.
 - [Tabs] Selecting a page tab, such as Usage or Code, keeps the keyboard focus on the selected tab and keeps the scroll position after the new page has loaded, instead of moving them to the top of the page.
 - [Front page] The structure graph is a plain image, not a link to the image file.
-- [Notification] The accessibility guidelines say that the title must convey the type of the notification without the icon, and recommend describing the type in `notificationAriaLabel` in the language of the page.
+- [Notification] The accessibility guidelines say that the title must convey the type of the notification without the icon, and recommend describing the type in the name of the notification (`notificationAriaLabel` in React, `aria-label` in Core) in the language of the page.
 
 ### Figma
 
