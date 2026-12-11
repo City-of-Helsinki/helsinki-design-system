@@ -346,13 +346,13 @@ describe('<Table /> spec', () => {
     expect(mockOnSort).toHaveBeenCalledTimes(1);
   });
 
-  it('Should have correct aria-labels on sorting buttons based on sort state', async () => {
+  it('Should name sorting buttons with the column title and the sort state', async () => {
     const colsWithSorting = [
       { key: 'firstName', headerName: 'First name', isSortable: true },
       { key: 'age', headerName: 'Age', isSortable: true },
     ];
 
-    const { container } = render(
+    render(
       <Table
         {...defaultProps}
         ariaLabelSortButtonUnset="Not sorted"
@@ -363,29 +363,57 @@ describe('<Table /> spec', () => {
       />,
     );
 
-    // Initially, all sorting buttons should have "Not sorted" aria-label
-    const firstNameButton = container.querySelector(
-      '[data-testid="hds-table-sorting-header-firstName"]',
-    ) as HTMLButtonElement;
-    const ageButton = container.querySelector('[data-testid="hds-table-sorting-header-age"]') as HTMLButtonElement;
+    const getFirstNameButton = () => screen.getByRole('button', { name: /^First name/ });
+    const getAgeButton = () => screen.getByRole('button', { name: /^Age/ });
+    const getHeaderCell = (button: HTMLElement) => button.closest('th');
+    // The visually hidden state text may be separated from the title by whitespace
+    const nameWithState = (title: string, state: string) => new RegExp(`^${title}\\s*, ${state}$`);
 
-    expect(firstNameButton).toHaveAttribute('aria-label', 'Not sorted');
-    expect(ageButton).toHaveAttribute('aria-label', 'Not sorted');
+    // Initially, all columns are unsorted
+    expect(getFirstNameButton()).toHaveAccessibleName(nameWithState('First name', 'Not sorted'));
+    expect(getAgeButton()).toHaveAccessibleName(nameWithState('Age', 'Not sorted'));
+    expect(getHeaderCell(getFirstNameButton())).not.toHaveAttribute('aria-sort');
+    expect(getHeaderCell(getAgeButton())).not.toHaveAttribute('aria-sort');
 
     // Click age button to sort ascending
-    await userEvent.click(ageButton);
-    expect(ageButton).toHaveAttribute('aria-label', 'Sorted in ascending order');
-    expect(firstNameButton).toHaveAttribute('aria-label', 'Not sorted'); // Other columns should remain unsorted
+    await userEvent.click(getAgeButton());
+    expect(getAgeButton()).toHaveAccessibleName(nameWithState('Age', 'Sorted in ascending order'));
+    expect(getHeaderCell(getAgeButton())).toHaveAttribute('aria-sort', 'ascending');
+    expect(getFirstNameButton()).toHaveAccessibleName(nameWithState('First name', 'Not sorted')); // Other columns should remain unsorted
+    expect(getHeaderCell(getFirstNameButton())).not.toHaveAttribute('aria-sort');
 
     // Click age button again to sort descending
-    await userEvent.click(ageButton);
-    expect(ageButton).toHaveAttribute('aria-label', 'Sorted in descending order');
-    expect(firstNameButton).toHaveAttribute('aria-label', 'Not sorted');
+    await userEvent.click(getAgeButton());
+    expect(getAgeButton()).toHaveAccessibleName(nameWithState('Age', 'Sorted in descending order'));
+    expect(getHeaderCell(getAgeButton())).toHaveAttribute('aria-sort', 'descending');
 
     // Click firstName button to sort ascending (should reset age to unsorted)
-    await userEvent.click(firstNameButton);
-    expect(firstNameButton).toHaveAttribute('aria-label', 'Sorted in ascending order');
-    expect(ageButton).toHaveAttribute('aria-label', 'Not sorted');
+    await userEvent.click(getFirstNameButton());
+    expect(getFirstNameButton()).toHaveAccessibleName(nameWithState('First name', 'Sorted in ascending order'));
+    expect(getHeaderCell(getFirstNameButton())).toHaveAttribute('aria-sort', 'ascending');
+    expect(getAgeButton()).toHaveAccessibleName(nameWithState('Age', 'Not sorted'));
+    expect(getHeaderCell(getAgeButton())).not.toHaveAttribute('aria-sort');
+  });
+
+  it('Should name an unsorted sorting button with the column title only when the unset label is empty', () => {
+    render(<Table {...defaultProps} caption={caption} cols={[{ key: 'age', headerName: 'Age', isSortable: true }]} />);
+    expect(screen.getByRole('button', { name: 'Age' })).toBeInTheDocument();
+  });
+
+  it('Should not have basic accessibility issues with a sorted column', async () => {
+    const { container } = render(
+      <Table
+        {...defaultProps}
+        caption={caption}
+        cols={[
+          { key: 'firstName', headerName: 'First name', isSortable: true },
+          { key: 'age', headerName: 'Age', isSortable: true },
+        ]}
+      />,
+    );
+    await userEvent.click(screen.getByRole('button', { name: /^Age/ }));
+    const results = await axe(container);
+    expect(results).toHaveNoViolations();
   });
 
   it('Should successfully select and deselect a single row', async () => {
