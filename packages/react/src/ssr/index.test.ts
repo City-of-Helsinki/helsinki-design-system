@@ -39,6 +39,13 @@ describe('getCriticalHdsRules', () => {
     expect(criticalHdsStyles).toMatch(/\.tag_hds-tag\s*>\s*span\s*\{/);
     expect(criticalHdsStyles).toContain('.TextInput-module_root.TextInput-module_invalid label');
   });
+
+  it('should include rules whose selectors have nested pseudo-class arguments', async () => {
+    const styles = '.x:not(.a:is(.b).c){color:red}';
+    const criticalHdsStyles = await getCriticalHdsRules('<div class="x"></div>', styles);
+
+    expect(criticalHdsStyles).toContain('.x:not(.a:is(.b).c)');
+  });
 });
 
 describe('getCriticalHdsRulesSync', () => {

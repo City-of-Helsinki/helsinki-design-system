@@ -21,8 +21,9 @@ export const jestHelpers = {
     jest.useFakeTimers();
   },
   afterEach: async () => {
-    await act(async () => {
+    await act(() => {
       jest.runOnlyPendingTimers();
+      return Promise.resolve();
     });
     jest.useRealTimers();
     jest.restoreAllMocks();
@@ -50,7 +51,7 @@ export async function initTests(
       },
     };
     let result: ReturnType<typeof render>;
-    await act(async () => {
+    await act(() => {
       result = render(
         <Header>
           <LoginContextProvider loginProps={loginProps} modules={[helperModule]}>
@@ -61,6 +62,7 @@ export async function initTests(
           ,
         </Header>,
       );
+      return Promise.resolve();
     });
     const getButtonElement = () => {
       return result.container.querySelector(`#${props.id}`) as HTMLButtonElement;

@@ -16,7 +16,7 @@ import postcss from 'rollup-plugin-postcss';
 import postcssImport from 'postcss-import';
 import postcssNesting from 'postcss-nesting';
 import postcssImplicitNesting from './src/ssr/postcssImplicitNesting.js';
-import { terser } from 'rollup-plugin-terser';
+import terser from '@rollup/plugin-terser';
 import del from 'rollup-plugin-delete';
 import cssText from 'rollup-plugin-css-text';
 import generatePackageJson from 'rollup-plugin-generate-package-json';

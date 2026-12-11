@@ -283,9 +283,10 @@ export const renderResultToHelpers = (result: RenderResult) => {
   };
 
   // metadata update does not trigger render!
-  const triggerMetaDataChange = async (metaData: Partial<SelectMetaData>) => {
+  const triggerMetaDataChange = (metaData: Partial<SelectMetaData>) => {
     tempMetaDataStorage(metaData);
     fireEvent.click(getElementById('meta-data-updater'));
+    return Promise.resolve();
   };
 
   const triggerDataChange = async (data: Partial<SelectData>) => {

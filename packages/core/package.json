@@ -64,7 +64,7 @@
     "postcss-inline-svg": "4.1.0",
     "postcss-preset-env": "^7.8.3",
     "postcss-scss": "^4.0.9",
-    "rimraf": "3.0.2",
+    "rimraf": "^6.1.3",
     "sass": "^1.101.0",
     "sass-embedded": "^1.100.0",
     "sass-loader": "^16.0.8",

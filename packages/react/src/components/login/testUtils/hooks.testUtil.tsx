@@ -309,8 +309,9 @@ export function getCommonListenerFunctions(
   const resetSignalListener = async (index: number) => {
     const id = componentIds[index];
     const startTime = testUtil.getRenderTime(id);
-    await act(async () => {
+    await act(() => {
       fireEvent.click(testUtil.getElementById(`${id}-${testElementIds.resetButtonSuffix}`));
+      return Promise.resolve();
     });
     await testUtil.waitForComponentRerender(id, startTime);
   };

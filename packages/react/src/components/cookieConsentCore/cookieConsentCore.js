@@ -96,7 +96,7 @@ export class CookieConsentCore {
     },
     calledFromCreate = false,
   ) {
-    if (calledFromCreate !== privateSymbol) {
+    if (!Object.is(calledFromCreate, privateSymbol)) {
       throw new Error(
         'Cookie consent: direct construction not allowed. Use `await CookieConsentCore.create()` instead.',
       );
@@ -759,8 +759,8 @@ export class CookieConsentCore {
       // Update spacer and scroll-margin-bottom on banner resize
       const resizeObserver = new ResizeObserver((entries) => {
         entries.forEach((entry) => {
-          const bannerHeight = parseInt(entry.contentRect.height, 10);
-          const borderHeight = parseInt(getComputedStyle(entry.target).borderTopWidth, 10);
+          const bannerHeight = Number.parseInt(entry.contentRect.height, 10);
+          const borderHeight = Number.parseInt(getComputedStyle(entry.target).borderTopWidth, 10);
           document.documentElement.style.setProperty('--hds-cookie-consent-height', `${bannerHeight + borderHeight}px`);
         });
       });
