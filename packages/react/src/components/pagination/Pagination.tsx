@@ -231,12 +231,15 @@ export const Pagination = ({
   }, [pageIndex, hasUserChangedPage]);
 
   useEffect(() => {
-    if (userSelectedIndex.current > -1 && activeItemRef.current) {
-      // Active element changes from <a> to <span>, so focus is lost after re-render.
-      // Move it back manually
+    // Active element changes from <a> to <span>, so focus is lost after re-render.
+    // Move it back manually. The request is consumed on every page change, so a repeated
+    // selection of the same page works and a stale request cannot move focus later.
+    const requestedIndex = userSelectedIndex.current;
+    userSelectedIndex.current = -1;
+    if (requestedIndex === pageIndex && activeItemRef.current) {
       activeItemRef.current.focus();
     }
-  }, [userSelectedIndex.current]);
+  }, [pageIndex]);
 
   const itemList = useMemo(
     () => createPaginationItemList({ pageCount, pageIndex, siblingCount }),

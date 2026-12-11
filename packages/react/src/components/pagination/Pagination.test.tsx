@@ -203,20 +203,31 @@ describe('<Pagination /> spec', () => {
   });
 
   describe('focus after the previous and next buttons', () => {
-    const ControlledPagination = ({ initialPageIndex }: { initialPageIndex: number }) => {
+    const ControlledPagination = ({
+      initialPageIndex,
+      resetPageIndex = 0,
+    }: {
+      initialPageIndex: number;
+      resetPageIndex?: number;
+    }) => {
       const [pageIndex, setPageIndex] = useState(initialPageIndex);
       return (
-        <Pagination
-          onChange={(event, index) => {
-            event.preventDefault();
-            setPageIndex(index);
-          }}
-          paginationAriaLabel="Pagination"
-          pageCount={10}
-          pageIndex={pageIndex}
-          pageHref={() => '#'}
-          language="en"
-        />
+        <>
+          <button type="button" onClick={() => setPageIndex(resetPageIndex)}>
+            Reset
+          </button>
+          <Pagination
+            onChange={(event, index) => {
+              event.preventDefault();
+              setPageIndex(index);
+            }}
+            paginationAriaLabel="Pagination"
+            pageCount={10}
+            pageIndex={pageIndex}
+            pageHref={() => '#'}
+            language="en"
+          />
+        </>
       );
     };
     const getCurrentPageItem = () => document.querySelector('[aria-current="page"]');
@@ -247,6 +258,29 @@ describe('<Pagination /> spec', () => {
       expect(nextButton).toHaveFocus();
       await userEvent.click(previousButton);
       expect(previousButton).toHaveFocus();
+    });
+
+    it('moves focus to the current page when the same page link is clicked again after an external page change', async () => {
+      render(<ControlledPagination initialPageIndex={0} />);
+      await userEvent.click(screen.getByRole('link', { name: 'Page 5' }));
+      expect(getCurrentPageItem()).toHaveTextContent('5');
+      expect(getCurrentPageItem()).toHaveFocus();
+      await userEvent.click(screen.getByRole('button', { name: 'Reset' }));
+      await userEvent.click(screen.getByRole('link', { name: 'Page 5' }));
+      expect(getCurrentPageItem()).toHaveTextContent('5');
+      expect(getCurrentPageItem()).toHaveFocus();
+    });
+
+    it('moves focus to the current page when the next button becomes disabled again after an external page change', async () => {
+      render(<ControlledPagination initialPageIndex={8} resetPageIndex={8} />);
+      const nextButton = screen.getByRole('button', { name: 'Next' });
+      await userEvent.click(nextButton);
+      expect(getCurrentPageItem()).toHaveFocus();
+      await userEvent.click(screen.getByRole('button', { name: 'Reset' }));
+      await userEvent.click(nextButton);
+      expect(nextButton).toBeDisabled();
+      expect(getCurrentPageItem()).toHaveTextContent('10');
+      expect(getCurrentPageItem()).toHaveFocus();
     });
   });
 });
