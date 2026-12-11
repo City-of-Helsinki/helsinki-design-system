@@ -16,11 +16,11 @@ exports[`<StepByStep /> spec renders the component 1`] = `
       <li
         class="stepItem"
       >
-        <p
+        <h3
           class="stepItemTitle"
         >
           Vaiheen 1 otsikko
-        </p>
+        </h3>
         <div>
           <p>
             Tähän voit lisätä tekstiä, joka kertoo käyttäjälle mitä kyseisessä vaiheessa tapahtuu. Pidä teksti tiiviinä, jotta käyttäjä saa kokonaiskuvan prosessista ja sen vaiheista helposti silmäilemällä.
@@ -49,11 +49,11 @@ exports[`<StepByStep /> spec renders the component 1`] = `
       <li
         class="stepItem"
       >
-        <p
+        <h3
           class="stepItemTitle"
         >
           Vaiheen 2 otsikko
-        </p>
+        </h3>
         <div>
           <p>
             Tähän voit lisätä tekstiä.

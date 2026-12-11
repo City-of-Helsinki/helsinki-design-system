@@ -21,13 +21,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 #### Added
 
-- [Component] What is added?
+- [StepByStep] New `stepHeaderLevel` prop for the heading level of the step titles.
 
 #### Changed
 
 Changes that are not related to specific components
 
-- [Component] What has been changed
+- [StepByStep] When any step has a description, buttons or links, the step titles are headings one level below `headerLevel` instead of paragraphs, so that screen readers present the step content under its title.
 
 #### Fixed
 
@@ -49,7 +49,7 @@ Changes that are not related to specific components
 
 Changes that are not related to specific components
 
-- [Component] What has been changed
+- [StepByStep] The Storybook examples use `h3` headings for the step titles.
 
 #### Fixed
 
@@ -76,7 +76,7 @@ Changes that are not related to specific components
 
 Changes that are not related to specific components
 
-- [Component] What has been changed
+- [StepByStep] The accessibility guidelines say when the step titles should be headings, and the core HTML examples use `h3` headings for the step titles.
 
 #### Fixed
 
