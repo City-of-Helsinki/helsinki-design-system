@@ -211,7 +211,7 @@ Note! You can find the full list of properties in the <Link openInNewTab openInN
 | `headerLevel`                   | Heading level for the main heading.                       | `number`          | 2             |
 | `helpText`                      | Help text for the step by step component.                 | `string`          | -             |
 | `numberedList`                  | Boolean indicating whether the steps are numbered.        | `boolean`         | false         |
-| `stepHeaderLevel`               | Heading level for the step titles. If not set, the step titles are headings one level below `headerLevel` when any step has a description, buttons or links, and paragraphs otherwise. | `number` | - |
+| `stepHeaderLevel`               | Heading level for the step titles. If not set, the step titles are headings one level below `headerLevel`, at most level 6, when any step has a description, buttons or links, and paragraphs otherwise. | `1`–`6` | - |
 | `steps`                         | Steps for the step by step component.                     | `Array<StepType>` | []            |
 | `title`                         | Title text for the step by step component.                | `string`          | -             |
 | [Table 1:StepByStep properties] |

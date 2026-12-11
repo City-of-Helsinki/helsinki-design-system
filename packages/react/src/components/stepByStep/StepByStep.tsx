@@ -59,10 +59,10 @@ export type StepByStepProps = AllElementPropsWithoutRef<'div'> & {
   numberedList?: boolean;
 
   /**
-   * Heading level for the step titles. If not set, the step titles are headings one level below
-   * `headerLevel` when any step has a description, buttons or links, and paragraphs otherwise.
+   * Heading level for the step titles, from 1 to 6. If not set, the step titles are headings one level below
+   * `headerLevel`, at most level 6, when any step has a description, buttons or links, and paragraphs otherwise.
    */
-  stepHeaderLevel?: number;
+  stepHeaderLevel?: 1 | 2 | 3 | 4 | 5 | 6;
 
   /**
    * Steps for the step by step component.
@@ -102,9 +102,11 @@ const MAX_HEADING_LEVEL = 6;
 const stepHasContent = ({ description, buttons = [], links = [] }: StepType) =>
   !!description || buttons.length > 0 || links.length > 0;
 
+const limitHeadingLevel = (level: number) => Math.min(Math.max(Math.round(level), 1), MAX_HEADING_LEVEL);
+
 const resolveStepTitleElement = (steps: StepType[], headerLevel: number, stepHeaderLevel?: number) => {
   if (stepHeaderLevel) {
-    return `h${stepHeaderLevel}`;
+    return `h${limitHeadingLevel(stepHeaderLevel)}`;
   }
   if (steps.some(stepHasContent)) {
     return `h${Math.min(headerLevel + 1, MAX_HEADING_LEVEL)}`;
