@@ -206,9 +206,11 @@ describe('<Pagination /> spec', () => {
     const ControlledPagination = ({
       initialPageIndex,
       resetPageIndex = 0,
+      rejectChanges = false,
     }: {
       initialPageIndex: number;
       resetPageIndex?: number;
+      rejectChanges?: boolean;
     }) => {
       const [pageIndex, setPageIndex] = useState(initialPageIndex);
       return (
@@ -219,7 +221,9 @@ describe('<Pagination /> spec', () => {
           <Pagination
             onChange={(event, index) => {
               event.preventDefault();
-              setPageIndex(index);
+              if (!rejectChanges) {
+                setPageIndex(index);
+              }
             }}
             paginationAriaLabel="Pagination"
             pageCount={10}
@@ -281,6 +285,16 @@ describe('<Pagination /> spec', () => {
       expect(nextButton).toBeDisabled();
       expect(getCurrentPageItem()).toHaveTextContent('10');
       expect(getCurrentPageItem()).toHaveFocus();
+    });
+
+    it('does not move focus from another control when a rejected page change is later made from outside', async () => {
+      render(<ControlledPagination initialPageIndex={8} resetPageIndex={9} rejectChanges />);
+      await userEvent.click(screen.getByRole('button', { name: 'Next' }));
+      expect(getCurrentPageItem()).toHaveTextContent('9');
+      const resetButton = screen.getByRole('button', { name: 'Reset' });
+      await userEvent.click(resetButton);
+      expect(getCurrentPageItem()).toHaveTextContent('10');
+      expect(resetButton).toHaveFocus();
     });
   });
 });

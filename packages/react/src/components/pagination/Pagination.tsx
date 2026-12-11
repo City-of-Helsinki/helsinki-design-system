@@ -204,6 +204,7 @@ export const Pagination = ({
   ...rest
 }: PaginationProps) => {
   const initialPageIndex = useRef(pageIndex);
+  const containerRef = useRef<HTMLDivElement>(null);
   const activeItemRef = useRef<HTMLSpanElement>(null);
   const userSelectedIndex = useRef(-1);
   const [hasUserChangedPage, setHasUserChangedPage] = useState<boolean>(false);
@@ -234,9 +235,13 @@ export const Pagination = ({
     // Active element changes from <a> to <span>, so focus is lost after re-render.
     // Move it back manually. The request is consumed on every page change, so a repeated
     // selection of the same page works and a stale request cannot move focus later.
+    // Focus is not taken from another control the user has moved to in the meantime.
     const requestedIndex = userSelectedIndex.current;
     userSelectedIndex.current = -1;
-    if (requestedIndex === pageIndex && activeItemRef.current) {
+    const { activeElement } = document;
+    const focusIsLostOrInPagination =
+      !activeElement || activeElement === document.body || !!containerRef.current?.contains(activeElement);
+    if (requestedIndex === pageIndex && focusIsLostOrInPagination && activeItemRef.current) {
       activeItemRef.current.focus();
     }
   }, [pageIndex]);
@@ -253,7 +258,7 @@ export const Pagination = ({
   }
 
   return (
-    <div className={styles.container}>
+    <div className={styles.container} ref={containerRef}>
       <nav
         {...rest}
         className={classNames(
