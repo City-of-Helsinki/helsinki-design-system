@@ -32,6 +32,8 @@ Changes that are not related to specific components
 #### Fixed
 
 - [Fieldset, SelectionGroup] The assistive text, and the error text in SelectionGroup, are linked to the fieldset with `aria-describedby`, so screen readers read them when the user enters the group.
+- [Pagination] When the previous or next button becomes disabled after it is clicked, focus moves to the current page instead of being lost.
+- [Pagination] Selecting the same page again after the page was changed from outside the component moves focus to the current page instead of losing it.
 - [StepByStep] Screen readers read the step number of a numbered step by step at the start of the step instead of after its content.
 - [LoadingSpinner] The spinner element has `aria-hidden="true"`, so screen readers do not announce it as an empty group. The loading status is still announced with `loadingText` and `loadingFinishedText`.
 
