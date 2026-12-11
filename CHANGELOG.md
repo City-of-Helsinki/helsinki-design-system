@@ -31,6 +31,7 @@ Changes that are not related to specific components
 
 #### Fixed
 
+- [Table] The sort buttons are named with the column title followed by the sorting state, instead of the sorting state only, and the sorted column header has `aria-sort`.
 - [Fieldset, SelectionGroup] The assistive text, and the error text in SelectionGroup, are linked to the fieldset with `aria-describedby`, so screen readers read them when the user enters the group.
 - [StepByStep] Screen readers read the step number of a numbered step by step at the start of the step instead of after its content.
 - [LoadingSpinner] The spinner element has `aria-hidden="true"`, so screen readers do not announce it as an empty group. The loading status is still announced with `loadingText` and `loadingFinishedText`.
@@ -80,6 +81,7 @@ Changes that are not related to specific components
 
 #### Fixed
 
+- [Table] The accessibility guidelines and the properties table describe how the sort buttons are named and how the sorting state is conveyed.
 - [DateInput] The code and customisation examples have an `id` and a label, so each label is linked to its input with the `for` attribute.
 - [DateInput] The date range example shows the selected end date when only an end date is picked.
 - [LoadingSpinner] The core code and customisation examples have `aria-hidden="true"` on the spinner.
