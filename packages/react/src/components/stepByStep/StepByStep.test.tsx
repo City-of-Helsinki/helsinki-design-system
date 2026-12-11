@@ -45,6 +45,45 @@ describe('<StepByStep /> spec', () => {
     const element = getByTestId(divProps['data-testid']);
     expect(getElementAttributesMisMatches(element, { ...divProps })).toHaveLength(0);
   });
+  describe('step titles', () => {
+    const titleOnlySteps = [{ title: 'Step 1' }, { title: 'Step 2' }];
+
+    it('are paragraphs when no step has content', () => {
+      const { getByText, queryAllByRole } = render(<StepByStep title="Main title" steps={titleOnlySteps} />);
+      expect(queryAllByRole('heading')).toHaveLength(1);
+      expect(getByText('Step 1').tagName).toBe('P');
+    });
+    it('are headings one level below the main heading when a step has content', () => {
+      const { getAllByRole } = render(<StepByStep title="Main title" steps={steps} />);
+      expect(getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent)).toEqual([
+        'Vaiheen 1 otsikko',
+        'Vaiheen 2 otsikko',
+      ]);
+    });
+    it('are all headings when only one step has content', () => {
+      const { getAllByRole } = render(
+        <StepByStep steps={[{ title: 'Step 1' }, { title: 'Step 2', links: [{ children: 'Link', href: '#' }] }]} />,
+      );
+      expect(getAllByRole('heading', { level: 3 })).toHaveLength(2);
+    });
+    it('follow a custom headerLevel', () => {
+      const { getAllByRole } = render(<StepByStep title="Main title" headerLevel={3} steps={steps} />);
+      expect(getAllByRole('heading', { level: 4 })).toHaveLength(2);
+    });
+    it('are at most level 6 headings', () => {
+      const { getAllByRole } = render(<StepByStep title="Main title" headerLevel={6} steps={steps} />);
+      expect(getAllByRole('heading', { level: 6 })).toHaveLength(3);
+    });
+    it('use stepHeaderLevel when it is given, also without content', () => {
+      const { getAllByRole } = render(<StepByStep steps={titleOnlySteps} stepHeaderLevel={4} />);
+      expect(getAllByRole('heading', { level: 4 })).toHaveLength(2);
+    });
+    it('should not have basic accessibility issues as headings', async () => {
+      const { container } = render(<StepByStep title="Main title" numberedList steps={steps} />);
+      const results = await axe(container);
+      expect(results).toHaveNoViolations();
+    });
+  });
   it('wraps a string description in a paragraph', () => {
     const { getByText } = render(<StepByStep steps={[{ title: 'Step', description: 'Text description' }]} />);
     expect(getByText('Text description').tagName).toBe('P');
