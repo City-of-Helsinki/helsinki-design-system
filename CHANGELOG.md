@@ -34,6 +34,7 @@ Changes that are not related to specific components
 - [Fieldset, SelectionGroup] The assistive text, and the error text in SelectionGroup, are linked to the fieldset with `aria-describedby`, so screen readers read them when the user enters the group.
 - [StepByStep] Screen readers read the step number of a numbered step by step at the start of the step instead of after its content.
 - [LoadingSpinner] The spinner element has `aria-hidden="true"`, so screen readers do not announce it as an empty group. The loading status is still announced with `loadingText` and `loadingFinishedText`.
+- [Select][Search] Removed the fixed bottom margin below the box, which caused uneven row heights in grids. Spacing now matches TextInput.
 
 ### Core
 
