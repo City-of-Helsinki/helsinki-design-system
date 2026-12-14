@@ -81,6 +81,26 @@ describe('<Notification /> spec', () => {
     expect(alert).toHaveTextContent(body);
   });
 
+  it('sets an aria-live prop on the alert of an invisible notification instead of the section', () => {
+    const { getByRole } = render(
+      <Notification invisible aria-live="polite">
+        {body}
+      </Notification>,
+    );
+    const alert = getByRole('alert');
+    expect(alert).toHaveAttribute('aria-live', 'polite');
+    expect(alert.closest('section')).not.toHaveAttribute('aria-live');
+  });
+
+  it('sets an aria-live prop on the section of an inline notification', () => {
+    const { container } = render(
+      <Notification label={label} aria-live="polite">
+        {body}
+      </Notification>,
+    );
+    expect(container.querySelector('section')).toHaveAttribute('aria-live', 'polite');
+  });
+
   it('does not set role=alert on an inline notification', () => {
     const { queryByRole } = render(<Notification label={label}>{body}</Notification>);
     expect(queryByRole('alert')).toBeNull();

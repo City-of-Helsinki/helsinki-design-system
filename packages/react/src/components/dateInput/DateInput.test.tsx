@@ -8,29 +8,6 @@ import { axe } from 'jest-axe';
 
 import { DateInput } from './DateInput';
 
-// Mock the Notification component to be able to test aria-live announcements
-jest.mock('../notification', () => {
-  // eslint-disable-next-line @typescript-eslint/no-var-requires
-  const mockReact = jest.requireActual('react');
-  return {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    Notification: (props: any) => {
-      if (props.invisible && props.notificationAriaLabel) {
-        return mockReact.createElement(
-          'div',
-          {
-            'data-testid': 'notification',
-            'aria-live': props['aria-live'] || 'polite',
-            role: 'status',
-          },
-          props.notificationAriaLabel,
-        );
-      }
-      return null;
-    },
-  };
-});
-
 describe('<DateInput /> spec', () => {
   const RealDate = Date;
   const mockDate = (isoDate: string) => {
@@ -97,10 +74,9 @@ describe('<DateInput /> spec', () => {
       await userEvent.click(nextMonthButton);
     });
 
-    // Wait for and check that an aria-live notification appears with the correct language message and month/year
+    // Wait for and check that a polite alert appears with the month and year in the correct language
     await waitFor(() => {
-      const notification = screen.getByTestId('notification');
-      expect(notification).toBeInTheDocument();
+      const notification = screen.getByRole('alert');
       expect(notification).toHaveAttribute('aria-live', 'polite');
       expect(notification.textContent).toContain('February 2021');
     });
@@ -126,10 +102,9 @@ describe('<DateInput /> spec', () => {
       await userEvent.click(nextMonthButton);
     });
 
-    // Wait for and check that an aria-live notification appears with the correct language message and month/year
+    // Wait for and check that a polite alert appears with the month and year in the correct language
     await waitFor(() => {
-      const notification = screen.getByTestId('notification');
-      expect(notification).toBeInTheDocument();
+      const notification = screen.getByRole('alert');
       expect(notification).toHaveAttribute('aria-live', 'polite');
       expect(notification.textContent).toContain('helmikuu 2021');
     });
@@ -155,10 +130,9 @@ describe('<DateInput /> spec', () => {
       await userEvent.click(nextMonthButton);
     });
 
-    // Wait for and check that an aria-live notification appears with the correct language message and month/year
+    // Wait for and check that a polite alert appears with the month and year in the correct language
     await waitFor(() => {
-      const notification = screen.getByTestId('notification');
-      expect(notification).toBeInTheDocument();
+      const notification = screen.getByRole('alert');
       expect(notification).toHaveAttribute('aria-live', 'polite');
       expect(notification.textContent).toContain('februari 2021');
     });

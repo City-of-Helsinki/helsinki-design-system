@@ -442,7 +442,9 @@ export const DatePicker = (providedProps: DayPickerProps) => {
           onClose={() => setIsAriaNotificationActive(false)}
           notificationAriaLabel={getMonthChangeMessage(currentMonth, language)}
           aria-live="polite"
-        />
+        >
+          {getMonthChangeMessage(currentMonth, language)}
+        </Notification>
       )}
     </div>
   );
