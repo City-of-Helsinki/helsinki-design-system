@@ -1312,4 +1312,54 @@ describe('<Select />', () => {
       });
     });
   });
+
+  describe('Keyboard navigation does not scroll the page', () => {
+    // fireEvent returns false when the default action of the event was prevented.
+    it('arrow keys on the button do not scroll the page', () => {
+      const { getButtonElement } = renderWithHelpers({ groups: false });
+      expect(fireEvent.keyDown(getButtonElement(), { key: 'ArrowDown', code: 'ArrowDown' })).toBe(false);
+      expect(fireEvent.keyDown(getButtonElement(), { key: 'ArrowUp', code: 'ArrowUp' })).toBe(false);
+    });
+
+    it('Home and End keys in the open list do not scroll the page', async () => {
+      const { openList, getOptionElements } = renderWithHelpers({ groups: false });
+      await openList();
+      const option = getOptionElements()[0];
+      expect(fireEvent.keyDown(option, { key: 'Home', code: 'Home' })).toBe(false);
+      expect(fireEvent.keyDown(option, { key: 'End', code: 'End' })).toBe(false);
+    });
+
+    it('Home and End keys work normally when the list is closed', () => {
+      const { getButtonElement } = renderWithHelpers({ groups: false });
+      expect(fireEvent.keyDown(getButtonElement(), { key: 'Home', code: 'Home' })).toBe(true);
+      expect(fireEvent.keyDown(getButtonElement(), { key: 'End', code: 'End' })).toBe(true);
+    });
+
+    it('the focused option is scrolled into view without centering it in the page', async () => {
+      const scrollIntoView = jest.fn();
+      // jsdom has no scrollIntoView. It is defined in .jest/dom-functions.js.
+      const originalDescriptor = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'scrollIntoView');
+      Object.defineProperty(HTMLElement.prototype, 'scrollIntoView', {
+        configurable: true,
+        value: scrollIntoView,
+      });
+      try {
+        const { openList, getOptionElements } = renderWithHelpers({ groups: false });
+        await openList();
+        const option = getOptionElements()[0];
+        act(() => {
+          option.focus();
+        });
+        fireEvent.keyDown(option, { key: 'ArrowDown', code: 'ArrowDown' });
+        fireEvent.keyUp(option, { key: 'ArrowDown', code: 'ArrowDown' });
+        await waitFor(() => {
+          expect(document.activeElement).toBe(getOptionElements()[1]);
+        });
+        expect(scrollIntoView).toHaveBeenCalledWith({ block: 'nearest' });
+        expect(scrollIntoView).not.toHaveBeenCalledWith(expect.objectContaining({ block: 'center' }));
+      } finally {
+        Object.defineProperty(HTMLElement.prototype, 'scrollIntoView', originalDescriptor as PropertyDescriptor);
+      }
+    });
+  });
 });
