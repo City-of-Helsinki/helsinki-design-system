@@ -166,7 +166,12 @@ export function createDateInputHelpers(page: Page, selector: string) {
     });
   };
 
-  const openDialogAndMoveFocusToFirstEnabledDay = async (month: number, year: number) => {
+  const getFocusedDate = async (): Promise<string | null> => {
+    return page.evaluate(() => document.activeElement?.getAttribute('data-date') || null);
+  };
+
+  // The date picker moves focus to the selected date, today or the first date that can be chosen when it opens.
+  const openDialogWithKeyboard = async () => {
     await closeDialog();
     await getInputLocator().focus();
     await page.keyboard.press('Tab');
@@ -177,26 +182,21 @@ export function createDateInputHelpers(page: Page, selector: string) {
     await waitFor(async () => {
       return isDialogOpen();
     });
-    // move from button to the first day of the current month
-    await page.keyboard.press('Tab');
-    await page.keyboard.press('Tab');
-    await page.keyboard.press('Tab');
-    await page.keyboard.press('Tab');
-    await page.keyboard.press('Tab');
     await waitFor(async () => {
-      return isLocatorFocused(page.locator(getDateButtonSelector(1, month, year)));
+      return (await getFocusedDate()) !== null;
     });
   };
-  const moveFocusFromDayOneToGivenDay = async (dayNumber: number, month: number, year: number) => {
-    const moveBy = dayNumber - 1;
-    // move from day "1" to the target
-    const navigation = [...new Array(moveBy)].map((item, index) => async () => {
-      await page.keyboard.press('ArrowRight');
+  // Moves focus with arrow keys from the focused date to the given date in the same month and selects it.
+  const moveFocusToGivenDayAndSelectIt = async (dayNumber: number, month: number, year: number) => {
+    const focusedDay = Number(((await getFocusedDate()) || '').split('-')[2]);
+    const direction = dayNumber > focusedDay ? 1 : -1;
+    const navigation = [...new Array(Math.abs(dayNumber - focusedDay))].map((item, index) => async () => {
+      await page.keyboard.press(direction > 0 ? 'ArrowRight' : 'ArrowLeft');
       await waitFor(async () => {
-        return isLocatorFocused(page.locator(getDateButtonSelector(index + 2, month, year)));
+        return isLocatorFocused(page.locator(getDateButtonSelector(focusedDay + direction * (index + 1), month, year)));
       });
     });
-    for (const pressFn of navigation) { 
+    for (const pressFn of navigation) {
       await pressFn();
     }
     await page.keyboard.press('Space');
@@ -206,8 +206,8 @@ export function createDateInputHelpers(page: Page, selector: string) {
   };
 
   const selectDayWithKeyboard = async (dayNumber: number, month: number, year: number, closeDialogAfterSelection = false) => {
-    await openDialogAndMoveFocusToFirstEnabledDay(month, year);
-    await moveFocusFromDayOneToGivenDay(dayNumber, month, year);
+    await openDialogWithKeyboard();
+    await moveFocusToGivenDayAndSelectIt(dayNumber, month, year);
     if (closeDialogAfterSelection) {
       await page.keyboard.press('Tab');
       await page.keyboard.press('Space');
@@ -302,7 +302,7 @@ export function createDateInputHelpers(page: Page, selector: string) {
     getCurrentDateDescription,
     getSelectedDateLocator,
     getDateButtonSelector,
-    openDialogAndMoveFocusToFirstEnabledDay,
+    openDialogWithKeyboard,
     getMonthArrowLocator,
     changeMonthWithArrows,
     getAllDayNumberLocators,

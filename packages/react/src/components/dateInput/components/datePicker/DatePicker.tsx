@@ -27,7 +27,6 @@ import { scrollIntoViewIfNeeded } from '../../../../utils/scrollIntoViewIfNeeded
 
 const keyCode = {
   TAB: 9,
-  ESC: 27,
   SPACE: 32,
   LEFT: 37,
   UP: 38,
@@ -183,16 +182,26 @@ export const DatePicker = (providedProps: DayPickerProps) => {
   }, []);
 
   /**
-   * Focus the first focusable element inside the datepicker
-   * when opened.
+   * Move focus into the datepicker when it opens: to the selected date, today or the
+   * first date that can be chosen, in that order. The datepicker is hidden until popper
+   * has positioned it, and a hidden element can't be focused, so wait for that.
    */
   useEffect(() => {
     let scrollTimeout;
-    if (open === true && pickerWrapperRef.current) {
-      const focusableElements = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
-      const firstFocusableElement = pickerWrapperRef.current.querySelector(focusableElements);
-      if (firstFocusableElement) {
-        (firstFocusableElement as HTMLElement).focus();
+    if (open === true && isPopperReady && pickerWrapperRef.current) {
+      const enabledDay = 'button[data-date]:not(:disabled)';
+      const selectedDay = selectedDate && pickerWrapperRef.current.querySelector(`${enabledDay}[aria-pressed="true"]`);
+      const today = pickerWrapperRef.current.querySelector(
+        `${enabledDay}[data-date="${format(new Date(), 'yyyy-MM-dd')}"]`,
+      );
+      const firstAvailableDay = pickerWrapperRef.current.querySelector(`${enabledDay}[tabindex="0"]`);
+      const firstFocusableElement = pickerWrapperRef.current.querySelector(
+        'button:not(:disabled), [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
+      );
+      const elementToFocus = (selectedDay || today || firstAvailableDay || firstFocusableElement) as HTMLElement | null;
+      if (elementToFocus) {
+        // The scroll is done below, after the datepicker has been positioned
+        elementToFocus.focus({ preventScroll: true });
       }
       scrollTimeout = setTimeout(() => {
         scrollIntoViewIfNeeded(pickerWrapperRef.current);
@@ -201,7 +210,8 @@ export const DatePicker = (providedProps: DayPickerProps) => {
     return () => {
       clearTimeout(scrollTimeout);
     };
-  }, [open]);
+    // Only when the datepicker opens, not when the selected date changes
+  }, [open, isPopperReady]);
 
   /**
    * Handle month change and call onMonthChange callback if provided
@@ -361,6 +371,18 @@ export const DatePicker = (providedProps: DayPickerProps) => {
     return format(month, 'LLLL yyyy', { locale: getLocaleByLanguage(lang) });
   };
 
+  /**
+   * Close the datepicker and return focus to the button that opened it when Escape is pressed.
+   * Stop the event, so a dialog around the date input does not close too.
+   */
+  const handleEscape = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      event.stopPropagation();
+      onCloseButtonClick(true);
+    }
+  };
+
   const getAriaLabel = (lang: 'en' | 'fi' | 'sv') => {
     return {
       en: 'Date picker',
@@ -370,13 +392,17 @@ export const DatePicker = (providedProps: DayPickerProps) => {
   };
 
   return (
+    // The dialog handles Escape pressed on any of its controls
+    // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions
     <div
       id={id}
       ref={pickerWrapperRef}
       className={classNames(styles.pickerWrapper, isPopperReady && styles.isVisible)}
       role="dialog"
+      aria-modal="true"
       aria-label={getAriaLabel(language)}
       aria-hidden={open ? undefined : true}
+      onKeyDown={handleEscape}
       style={datePickerPopperStyles.popper}
       {...datePickerPopperAttributes.popper}
     >
@@ -410,7 +436,6 @@ export const DatePicker = (providedProps: DayPickerProps) => {
             {!disableConfirmation && (
               <Button
                 disabled={!selectedDate}
-                aria-disabled={!selectedDate}
                 size={ButtonSize.Small}
                 variant={ButtonVariant.Secondary}
                 iconStart={<IconCheck />}
