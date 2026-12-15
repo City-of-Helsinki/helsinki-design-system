@@ -15,4 +15,5 @@ export default ({ children, pageContext }) => <TabsLayout pageContext={pageConte
 - **It is advisable to use colour combinations provided by the implementation.** These combinations are ensured to comply with WCAG AA requirements. When customising colours, refer to <InternalLink href="/foundation/design-tokens/colour">colour guidelines</InternalLink> to ensure accessibility.
 - The TabPanel must appear right below the TabList in the DOM tree. This means that the next focusable element after the TabList will be the tab's content.
 - While HDS Tabs are accessible, you must ensure that the content displayed in the TabPanel is also accessible.
+- The left and right arrow keys move focus between the tabs. Focus wraps around: the right arrow key moves it from the last tab to the first, and the left arrow key from the first tab to the last.
 - HDS Tabs use manual activation. This means that when using tabs with a keyboard, each tab must be separately activated with Enter/Space, and they do not activate automatically. If you are creating custom tabs for your project, follow the same control scheme.

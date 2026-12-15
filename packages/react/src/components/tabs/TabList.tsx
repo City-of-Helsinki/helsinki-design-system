@@ -157,20 +157,18 @@ export const TabList = ({ children, className, style = {} }: TabListProps) => {
   };
 
   /**
-   * Handle keyboard arrow keys
+   * Handle keyboard arrow keys. Focus wraps around from the last tab to the first and vice versa.
    * @param event
    */
   const onKeyDown = (event: React.KeyboardEvent<HTMLUListElement>) => {
-    let nextIndex: number = null;
-    if (event.key === 'ArrowRight') {
-      nextIndex = Math.min(focusedTab + 1, tabs.length - 1);
+    if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') {
+      return;
     }
-    if (event.key === 'ArrowLeft') {
-      nextIndex = Math.max(focusedTab - 1, 0);
-    }
-    if (nextIndex !== null) {
-      setFocusedTab(nextIndex);
-    }
+    // Children that are not tabs, such as the false of a conditional tab, are null in the tabs array
+    const tabIndexes = tabs.map((tab, index) => (tab ? index : -1)).filter((index) => index > -1);
+    const step = event.key === 'ArrowRight' ? 1 : -1;
+    const nextPosition = (tabIndexes.indexOf(focusedTab) + step + tabIndexes.length) % tabIndexes.length;
+    setFocusedTab(tabIndexes[nextPosition]);
   };
 
   return (
