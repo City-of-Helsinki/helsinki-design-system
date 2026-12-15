@@ -253,6 +253,9 @@ export const DateInput = ({
     }
 
     if (value === '') {
+      // An empty field is not an invalid date, so clear the errors of the previous value
+      setDateIsInvalid(false);
+      setDateOutsideRange(false);
       return;
     }
 
