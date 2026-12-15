@@ -116,7 +116,9 @@ export const DateInput = ({
   const didMount = useRef(false);
   const [inputValue, setInputValue] = useState<string>(providedValue || defaultValue || '');
   const [showPicker, setShowPicker] = useState(false);
-  const getToggleButton = (): HTMLButtonElement | null => inputRef.current?.parentNode.querySelector('button');
+  // The clear button, when there is one, comes before the button that opens the date picker
+  const getToggleButton = (): HTMLButtonElement | null =>
+    inputRef.current?.parentNode.querySelector('button[aria-haspopup="dialog"]');
   const [dateIsInvalid, setDateIsInvalid] = useState(false);
   const [dateOutsideRange, setDateOutsideRange] = useState(false);
   /**

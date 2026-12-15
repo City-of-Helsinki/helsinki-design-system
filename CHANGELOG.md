@@ -41,6 +41,7 @@ Changes that are not related to specific components
 - [DateInput] Dates that cannot be chosen are disabled buttons, like the other dates, instead of `span` elements with `aria-pressed` and `aria-disabled`, which a `span` cannot have.
 - [DateInput] Focus moves into the date picker when it opens, to the selected date, today or the first date that can be chosen, in that order. Before, the date picker was still hidden when focus was moved, so focus stayed on the button.
 - [DateInput] Escape closes the date picker and returns focus to the button that opened it. The Escape key press does not close a dialog that contains the date input.
+- [DateInput] When the input has a clear button, closing the date picker returns focus to the button that opened it instead of the clear button.
 - [DateInput] The date picker's month change announcement puts the month and year inside the alert, so screen readers read it.
 - [Link] Numbers in the link text are kept in the aria-label of an external link.
 - [Notification] Toast and invisible notifications set `role="alert"` on the notification content instead of the whole notification, so screen readers no longer read the close button's name as part of the alert. An `aria-live` prop is set on that alert too.

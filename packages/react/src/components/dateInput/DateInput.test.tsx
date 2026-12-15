@@ -283,6 +283,33 @@ describe('<DateInput /> spec', () => {
     expect(openButton).toHaveFocus();
   });
 
+  it('returns focus to the open button, not to the clear button, when the date picker closes', async () => {
+    const { container } = render(<DateInput id="date" label="Date" clearButton defaultValue="20.1.2021" />);
+    const openButton = screen.getByLabelText('Choose date');
+    const openAndWaitForFocus = async () => {
+      await act(async () => {
+        await userEvent.click(openButton);
+      });
+      await waitFor(() => {
+        expect(container.querySelector('[data-date="2021-01-20"]')).toHaveFocus();
+      });
+    };
+
+    await openAndWaitForFocus();
+    await act(async () => {
+      await userEvent.keyboard('{Escape}');
+    });
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(openButton).toHaveFocus();
+
+    await openAndWaitForFocus();
+    await act(async () => {
+      await userEvent.click(screen.getByTestId('selectButton'));
+    });
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(openButton).toHaveFocus();
+  });
+
   it('does not let Escape in the date picker reach the document, so a surrounding dialog stays open', async () => {
     const onDocumentKeyDown = jest.fn();
     document.addEventListener('keydown', onDocumentKeyDown);
