@@ -73,7 +73,7 @@ describe('<Breadcrumb /> spec', () => {
     expect(getByText('Current', { selector: 'span' }).getAttribute('aria-current')).toBe('page');
     expect(container.querySelectorAll('[aria-current]')).toHaveLength(1);
   });
-  it('renders items that have the same title without duplicate key warnings.', async () => {
+  it('renders items that have the same title without duplicate key warnings.', () => {
     const consoleErrorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
     const { container } = render(
       <Breadcrumb
