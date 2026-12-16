@@ -107,6 +107,26 @@ describe('<Link /> spec', () => {
       expect(link).toHaveAccessibleName(`Events. Opens in a new tab. ${externalLabel}`);
     });
 
+    it('includes the new tab text when the aria-label only has it as a part of another word', () => {
+      const link = renderLink({
+        'aria-label': 'View the new table',
+        external: true,
+        openInNewTab: true,
+        openInNewTabLabel: 'new tab',
+      });
+      expect(link).toHaveAccessibleName(`View the new table (new tab). ${externalLabel}`);
+    });
+
+    it('includes the default new tab text once when the aria-label already has it', () => {
+      const link = renderLink({
+        'aria-label': 'Tapahtumat, avautuu uudessa välilehdessä',
+        external: true,
+        openInNewTab: true,
+        openInNewTabLabel: undefined,
+      });
+      expect(link).toHaveAccessibleName(`Tapahtumat, avautuu uudessa välilehdessä. ${externalLabel}`);
+    });
+
     it('has only the new tab and external texts when the content has no text', () => {
       const link = renderLink({ children: <svg aria-hidden="true" />, external: true, openInNewTab: true });
       expect(link).toHaveAccessibleName(`(${newTabLabel}). ${externalLabel}`);

@@ -67,6 +67,14 @@ export type LinkProps = MergeAndOverrideProps<
   }
 >;
 
+// The words are padded with spaces, so that only whole words match. Letter case and punctuation are ignored.
+const normalizeWords = (text: string) => {
+  const words = text.toLowerCase().split(/[\s.,:;!?()]+/);
+  return ` ${words.filter(Boolean).join(' ')} `;
+};
+
+const includesWords = (text: string, words: string) => normalizeWords(text).includes(normalizeWords(words));
+
 export const Link = ({
   // aria-label is picked from "...rest", because it is sometimes built from props
   // and "...rest"  would override the built one.
@@ -95,14 +103,13 @@ export const Link = ({
   // The aria-label overrides the link content, so it must include the same new tab text that is visible in the link.
   const addNewTabLabel = (text: string) => {
     // An aria-label given by the user may already tell that the link opens in a new tab.
-    // The full stop at the end of the label is ignored, because the aria-label may not have it.
-    if (ariaLabel && ariaLabel.toLowerCase().includes(newTabLabel.toLowerCase().replace(/\.$/, ''))) {
+    if (ariaLabel && includesWords(ariaLabel, newTabLabel)) {
       return text;
     }
     if (childrenEndWithParenthesis && text.endsWith(')')) {
       return insertNewTabLabelInParentheses(text);
     }
-    return [text, `(${newTabLabel})`].filter((part) => part).join(' ');
+    return [text, `(${newTabLabel})`].filter(Boolean).join(' ');
   };
 
   const composeAriaLabel = () => {
