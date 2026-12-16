@@ -95,7 +95,8 @@ export const Link = ({
   // The aria-label overrides the link content, so it must include the same new tab text that is visible in the link.
   const addNewTabLabel = (text: string) => {
     // An aria-label given by the user may already tell that the link opens in a new tab.
-    if (ariaLabel && ariaLabel.toLowerCase().includes(newTabLabel.toLowerCase())) {
+    // The full stop at the end of the label is ignored, because the aria-label may not have it.
+    if (ariaLabel && ariaLabel.toLowerCase().includes(newTabLabel.toLowerCase().replace(/\.$/, ''))) {
       return text;
     }
     if (childrenEndWithParenthesis && text.endsWith(')')) {

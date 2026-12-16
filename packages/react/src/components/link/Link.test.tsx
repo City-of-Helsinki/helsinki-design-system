@@ -97,6 +97,16 @@ describe('<Link /> spec', () => {
       expect(link).toHaveAccessibleName(`${expected} ${externalLabel}`);
     });
 
+    it('includes the new tab text once when only the new tab label ends with a full stop', () => {
+      const link = renderLink({
+        'aria-label': 'Events. Opens in a new tab',
+        external: true,
+        openInNewTab: true,
+        openInNewTabLabel: 'Opens in a new tab.',
+      });
+      expect(link).toHaveAccessibleName(`Events. Opens in a new tab. ${externalLabel}`);
+    });
+
     it('has only the new tab and external texts when the content has no text', () => {
       const link = renderLink({ children: <svg aria-hidden="true" />, external: true, openInNewTab: true });
       expect(link).toHaveAccessibleName(`(${newTabLabel}). ${externalLabel}`);
