@@ -69,7 +69,7 @@ export type LinkProps = MergeAndOverrideProps<
 
 // The words are padded with spaces, so that only whole words match. Letter case and punctuation are ignored.
 const normalizeWords = (text: string) => {
-  const words = text.toLowerCase().split(/[\s.,:;!?()]+/);
+  const words = text.toLowerCase().split(/[\s.,:;!?()[\]{}"'“”„‘’«»/–—-]+/);
   return ` ${words.filter(Boolean).join(' ')} `;
 };
 

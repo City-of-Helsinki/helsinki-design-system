@@ -92,6 +92,9 @@ describe('<Link /> spec', () => {
       ['Events (PDF)', 'Events (PDF)', 'Events (PDF, opens in a new tab).'],
       ['Events, opens in a new tab', 'Events', 'Events, opens in a new tab.'],
       ['Events. Opens in a new tab.', 'Events', 'Events. Opens in a new tab.'],
+      ['Events [opens in a new tab]', 'Events', 'Events [opens in a new tab].'],
+      ['Events “opens in a new tab”', 'Events', 'Events “opens in a new tab”.'],
+      ['Events—opens in a new tab', 'Events', 'Events—opens in a new tab.'],
     ])('includes the new tab text once when the aria-label is "%s"', (ariaLabel, children, expected) => {
       const link = renderLink({ 'aria-label': ariaLabel, children, external: true, openInNewTab: true });
       expect(link).toHaveAccessibleName(`${expected} ${externalLabel}`);
