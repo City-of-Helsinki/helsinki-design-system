@@ -17,7 +17,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 #### Breaking
 
-- [Component] What are the breaking changes?
+- [Linkbox] The link is inside the heading and is named by it, instead of an `aria-label`. Screen readers no longer announce each Linkbox as a landmark, and the link is the only element that gets focus.
+  - `linkboxAriaLabel` and `linkAriaLabel` props are removed.
+  - `heading` and `href` props are required. A Linkbox with only custom content is no longer supported, but `children` can still be used with a heading.
+  - `headingAriaLevel` prop is renamed to `headingLevel`, and the heading is a native heading element (`h1`–`h6`).
+  - `openInNewTabLabel` is visible text in the heading, for example "Linkbox title (opens in a new tab)", instead of a part of the `aria-label`.
+  - `alt` in `imgProps` is used. Before, it was ignored. Remove it if the image is decorative.
+  - The arrow icon is removed and the external link icon is after the heading text. The paddings are smaller and the focus outline is black.
 
 #### Added
 
@@ -44,6 +50,7 @@ Changes that are not related to specific components
 - [DateInput] When the input has a clear button, closing the date picker returns focus to the button that opened it instead of the clear button.
 - [DateInput] The date picker's month change announcement puts the month and year inside the alert, so screen readers read it.
 - [Link] Numbers in the link text are kept in the aria-label of an external link.
+- [Linkbox] Clicking the Linkbox calls `onClick` and follows the link once instead of twice.
 - [Notification] Toast and invisible notifications set `role="alert"` on the notification content instead of the whole notification, so screen readers no longer read the close button's name as part of the alert. An `aria-live` prop is set on that alert too.
 - [Select] Moving between options with the keyboard no longer scrolls the page.
 - [Tooltip] The tooltip closes only when focus moves to an element outside it. It no longer closes when a screen reader moves into its content, when the user clicks its text, or when the user tabs to a link inside it.
@@ -85,7 +92,7 @@ Changes that are not related to specific components
 
 #### Added
 
-- [Component] What is added?
+- [Linkbox] Code examples for a Linkbox with tags and for a list of Linkboxes.
 
 #### Changed
 
@@ -97,6 +104,7 @@ Changes that are not related to specific components
 
 - [DateInput] The code and customisation examples have an `id` and a label, so each label is linked to its input with the `for` attribute.
 - [DateInput] The date range example shows the selected end date when only an end date is picked.
+- [Linkbox] The component lists on the front page and the components page are `ul` lists, so screen readers tell the number of items.
 - [LoadingSpinner] The core code and customisation examples have `aria-hidden="true"` on the spinner.
 - [Footer] Every link in the examples has an `href`, so screen readers announce them as links, and the icon-only social media links have an `aria-label`.
 - [NumberInput, PasswordInput, PhoneInput, SearchInput, TextArea, TextInput] The core HTML examples link the assistive and error texts to the input with `aria-describedby`, so screen readers read them when the input is focused.

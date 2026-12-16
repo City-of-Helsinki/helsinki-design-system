@@ -1,120 +1,55 @@
 .linkbox {
-  cursor: pointer;
-  position: relative;
+  --linkbox-border-width: 0px; /* stylelint-disable-line length-zero-no-unit -- used in calc() */
+  --linkbox-padding-bottom: var(--spacing-s);
+  --linkbox-padding-horizontal: var(--spacing-s);
+  --linkbox-padding-top: var(--spacing-m);
 
-  &:focus-within {
-    outline: var(--color-coat-of-arms) 3px solid;
-  }
-}
-
-.withBackground {
   background-color: var(--color-white);
+  color: var(--color-black-90);
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-default);
+
+  /* The link is stretched over this element */
+  position: relative;
 }
 
-.withoutBackground {
-  background: transparent;
-  padding-bottom: var(--spacing-2-xl) !important;
-  padding-left: 0 !important;
-  padding-right: 0 !important;
-}
-
-.paddingWithoutImageAndWithBackground {
-  padding-top: var(--spacing-m);
-}
-
-.paddingWithoutImageAndWithoutBackground {
-  padding: 0;
-}
-
-.withSmallImage {
-  padding-top: var(--spacing-s);
-}
-
-.withMediumImage {
-  padding-top: var(--spacing-s);
-}
-
-.withLargeImage {
-  padding-top: var(--spacing-m);
-}
-
-.contentSmall {
-  padding-bottom: var(--spacing-4-xl);
-  padding-left: var(--spacing-s);
-  padding-right: var(--spacing-s);
-}
-
-.contentMedium {
-  padding-bottom: var(--spacing-4-xl);
-  padding-left: var(--spacing-s);
-  padding-right: var(--spacing-s);
-}
-
-.contentLarge {
-  padding-bottom: var(--spacing-5-xl);
-  padding-left: var(--spacing-m);
-  padding-right: var(--spacing-m);
-}
-
-.icon {
-  bottom: var(--spacing-s);
-  left: var(--spacing-s);
-  position: absolute;
-  vertical-align: bottom;
+.large {
+  --linkbox-padding-bottom: var(--spacing-m);
+  --linkbox-padding-horizontal: var(--spacing-m);
+  --linkbox-padding-top: var(--spacing-l);
 }
 
 .border {
-  border: solid 2px var(--color-black-90);
+  --linkbox-border-width: 2px;
 
-  &:focus-within {
-    border: var(--color-black-90) 2px solid !important;
-    outline: var(--color-coat-of-arms) 3px solid;
-  }
+  border: var(--linkbox-border-width) solid var(--color-black-90);
+}
 
-  .contentSmall {
-    padding-bottom: 62px;
-    padding-left: 14px;
-    padding-right: 14px;
-  }
+.noBackground {
+  background-color: transparent;
 
-  .contentMedium {
-    padding-bottom: 62px;
-    padding-left: 14px;
-    padding-right: 14px;
-  }
-
-  .contentLarge {
-    padding-bottom: 70px;
-    padding-left: 22px;
-    padding-right: 22px;
-  }
-
-  .icon {
-    bottom: 14px;
-    left: 14px;
-  }
-
-  .paddingWithoutImageAndWithBackground {
-    padding-top: 22px;
+  &:not(.border) {
+    --linkbox-padding-horizontal: 0;
   }
 }
 
-.text {
-  color: var(--color-black-90);
-  font-family: var(--font-default);
-  font-size: var(--fontsize-body-m);
-  line-height: var(--lineheight-l);
-  margin-bottom: var(--spacing-s);
-  margin-top: var(--spacing-2-xs);
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-s);
+  padding: var(--linkbox-padding-top) var(--linkbox-padding-horizontal) var(--linkbox-padding-bottom);
 }
 
-.contentLarge .text {
-  margin-bottom: var(--spacing-m);
+.heading {
+  color: inherit;
+  font-family: inherit;
+  margin: 0;
+  overflow-wrap: break-word;
 }
 
 .headingSmall {
   composes: heading-s from 'hds-core/lib/utils/helpers.css';
-  padding-bottom: 0;
 }
 
 .headingMedium {
@@ -123,38 +58,45 @@
 
 .headingLarge {
   composes: heading-l from 'hds-core/lib/utils/helpers.css';
-  padding-bottom: var(--spacing-2-xs);
 }
 
-.link {
-  color: var(--color-black-90);
-  display: inline-block;
-  height:100%;
-  left: 0;
-  line-height: var(--lineheight-l);
-  position: absolute;
-  top: 0;
-  width: 100%;
-  
+.heading .link {
+  --link-color: var(--color-black-90);
+
+  /* Makes the whole linkbox clickable, and gives it the hover style of the link */
+  &:after {
+    content: '';
+    inset: calc(var(--linkbox-border-width) * -1);
+    position: absolute;
+  }
+
+  /* The focus outline is drawn around the whole linkbox instead of the link text */
   &:focus {
-    border: none;
     outline: none;
+  }
+
+  &:focus-visible:after {
+    outline: 3px solid var(--color-black-90);
+    outline-offset: 2px;
+  }
+
+  /* Link sets "white-space: pre" inline to the "opens in a new tab" text, which would overflow the linkbox */
+  > span {
+    white-space: normal !important;
   }
 }
 
-.iconWhenNoBackground {
-  bottom: 0;
-  left: 0;
-}
-
-.iconPositionForLinkboxLargeVariant {
-  bottom: 22px;
-  left: 22px;
+.text {
+  font-size: var(--fontsize-body-m);
+  line-height: var(--lineheight-l);
+  margin: 0;
 }
 
 .image {
   display: block;
+  flex-shrink: 0;
   height: auto;
   object-fit: contain;
+  order: -1;
   width: 100%;
 }

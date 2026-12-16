@@ -4,18 +4,24 @@
   display: grid;
   gap: var(--spacing-layout-xs);
   grid-template-columns: repeat(auto-fit, minmax(216px, 1fr));
+  list-style: none;
   margin-top: var(--spacing-layout-xs) !important;
+  padding: 0;
   width: 100%;
 
-  & .core-storybook div {
+  & > li {
+    margin: 0;
+  }
+
+  & .core-storybook {
     background-color: var(--color-copper-medium-light);
   }
 
-  & .react-storybook div {
+  & .react-storybook {
     background-color: var(--color-fog-medium-light);
   }
 
-  & .js-documentation div {
+  & .js-documentation {
     background-color: var(--color-engel);
   }
 }

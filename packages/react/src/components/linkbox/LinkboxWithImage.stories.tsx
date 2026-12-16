@@ -26,8 +26,6 @@ export default {
 export const Default = () => (
   <div style={{ maxWidth: '384px' }}>
     <Linkbox
-      linkboxAriaLabel="Linkbox: HDS"
-      linkAriaLabel="HDS"
       href="https://hds.hel.fi"
       heading="Linkbox title"
       text="Linkbox text"
@@ -39,8 +37,6 @@ export const Default = () => (
 export const WithBorder = () => (
   <div style={{ maxWidth: '384px' }}>
     <Linkbox
-      linkboxAriaLabel="Linkbox: HDS"
-      linkAriaLabel="HDS"
       href="https://hds.hel.fi"
       heading="Linkbox title"
       text="Linkbox text"
@@ -53,8 +49,6 @@ export const WithBorder = () => (
 export const WithoutBackground = () => (
   <div style={{ maxWidth: '384px' }}>
     <Linkbox
-      linkboxAriaLabel="Linkbox: HDS"
-      linkAriaLabel="HDS"
       href="https://hds.hel.fi"
       heading="Linkbox title"
       text="Linkbox text"
@@ -67,8 +61,18 @@ export const WithoutBackground = () => (
 export const External = () => (
   <div style={{ maxWidth: '384px' }}>
     <Linkbox
-      linkboxAriaLabel="Linkbox: HDS"
-      linkAriaLabel="HDS"
+      href="https://hds.hel.fi"
+      heading="Linkbox title"
+      text="Linkbox text"
+      external
+      imgProps={{ src: mediumImage, width: 384, height: 245 }}
+    />
+  </div>
+);
+
+export const ExternalInNewTab = () => (
+  <div style={{ maxWidth: '384px' }}>
+    <Linkbox
       href="https://hds.hel.fi"
       heading="Linkbox title"
       text="Linkbox text"
@@ -82,8 +86,6 @@ export const External = () => (
 export const SmallSize = () => (
   <div style={{ maxWidth: '284px' }}>
     <Linkbox
-      linkboxAriaLabel="Linkbox: HDS"
-      linkAriaLabel="HDS"
       href="https://hds.hel.fi"
       heading="Linkbox title"
       text="Linkbox text"
@@ -96,8 +98,6 @@ export const SmallSize = () => (
 export const MediumSize = () => (
   <div style={{ maxWidth: '384px' }}>
     <Linkbox
-      linkboxAriaLabel="Linkbox: HDS"
-      linkAriaLabel="HDS"
       href="https://hds.hel.fi"
       heading="Linkbox title"
       text="Linkbox text"
@@ -110,8 +110,6 @@ export const MediumSize = () => (
 export const LargeSize = () => (
   <div style={{ maxWidth: '567px' }}>
     <Linkbox
-      linkboxAriaLabel="Linkbox: HDS"
-      linkAriaLabel="HDS"
       href="https://hds.hel.fi"
       heading="Linkbox title"
       text="Linkbox text"

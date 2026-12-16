@@ -4,12 +4,19 @@
   display: grid;
   gap: var(--spacing-layout-xs);
   grid-template-columns: repeat(auto-fit, minmax(216px, 1fr));
+  list-style: none;
   margin-top: var(--spacing-layout-xs) !important;
+  padding: 0;
   width: 100%;
 }
 
 .linkbox-list-item {
+  margin: 0;
   width: 100%;
+}
+
+.linkbox-list-text {
+  margin: 0;
 }
 
 .linkbox-list-link {

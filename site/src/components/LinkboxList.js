@@ -7,21 +7,18 @@ import TechTags from './TechTags';
 import './LinkboxList.scss';
 
 const LinkboxList = ({ data, className }) => (
-  <div className={`linkbox-list ${className || ''}`}>
+  <ul className={`linkbox-list ${className || ''}`}>
     {data.map((item) => {
       return (
-        <div key={item.name} className="linkbox-list-item">
+        <li key={item.name} className="linkbox-list-item">
           <Linkbox
             border
             className="linkbox-list-link"
             size="small"
-            linkboxAriaLabel={item.linkboxAriaLabel}
-            linkAriaLabel={item.linkAriaLabel}
             href={withPrefix(item.href)}
             openInExternalDomainAriaLabel={item.openInExternalDomainAriaLabel}
             external={item.external}
             heading={item.name}
-            text={item.text}
             imgProps={item.imgProps ? { ...item.imgProps, src: withPrefix(item.imgProps.src) } : undefined}
             onClick={(event) => {
               if (!item.external) {
@@ -31,18 +28,18 @@ const LinkboxList = ({ data, className }) => (
             }}
           >
             <TechTags componentName={item.name} withoutHeading />
+            <p className="linkbox-list-text">{item.text}</p>
           </Linkbox>
-        </div>
+        </li>
       );
     })}
-  </div>
+  </ul>
 );
 
 LinkboxList.propTypes = {
   data: PropTypes.arrayOf(
     PropTypes.shape({
       name: PropTypes.string.isRequired,
-      linkboxAriaLabel: PropTypes.string.isRequired,
       href: PropTypes.string.isRequired,
       text: PropTypes.string.isRequired,
       openInExternalDomainAriaLabel: PropTypes.string,

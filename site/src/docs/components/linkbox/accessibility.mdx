@@ -4,6 +4,7 @@ title: 'Linkbox - Accessibility'
 ---
 
 import ExternalLink from '../../../components/ExternalLink';
+import InternalLink from '../../../components/InternalLink';
 import TabsLayout from './tabs.mdx';
 
 export default ({ children, pageContext }) => <TabsLayout pageContext={pageContext}>{children}</TabsLayout>;
@@ -11,5 +12,11 @@ export default ({ children, pageContext }) => <TabsLayout pageContext={pageConte
 ## Accessibility
 
 ### Pay attention to
-- Linkbox must have the link as its last element (in the DOM tree). This way assistive technologies will eventually find the Linkbox link.
+- The heading of the Linkbox is the link, and it is the only element that gets focus. Screen readers read only the heading when the link is focused, so it must describe where the link goes without the other content.
+- Use the `headingLevel` property to set a heading level that fits the heading structure of the page. The level does not change how the heading looks.
+- When you show several Linkboxes together, place them in a `<ul>` list. Then screen readers tell how many Linkboxes there are.
+- Do not add links, buttons or other interactive elements inside the Linkbox. The link covers the whole Linkbox, so they cannot be clicked. Use the <InternalLink href="/components/card">Card component</InternalLink> instead.
+- If you add tags to the Linkbox, place them in an element with `role="group"` and an `aria-label` that tells what the tags are. See <InternalLink href="/components/linkbox/code#with-tags">the code example</InternalLink>.
+- The image is decorative by default, and screen readers skip it. If the image has information that the text does not have, give it an `alt` text in `imgProps`.
+- The image is after the text in the DOM, although it is shown above the heading. Screen reader users who move by headings would otherwise miss it.
 - The colour contrast between the Linkbox and its background must comply with <ExternalLink href="https://www.w3.org/TR/WCAG21/#contrast-minimum">WCAG AA Level contrast ratios</ExternalLink>. If needed, you may use a Linkbox border to increase the contrast to its background.
