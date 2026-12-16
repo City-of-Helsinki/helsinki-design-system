@@ -46,6 +46,7 @@ Changes that are not related to specific components
 - [Link] Numbers in the link text are kept in the aria-label of an external link.
 - [Notification] Toast and invisible notifications set `role="alert"` on the notification content instead of the whole notification, so screen readers no longer read the close button's name as part of the alert. An `aria-live` prop is set on that alert too.
 - [Select] Moving between options with the keyboard no longer scrolls the page.
+- [Tooltip] The tooltip closes only when focus moves to an element outside it. It no longer closes when a screen reader moves into its content, when the user clicks its text, or when the user tabs to a link inside it.
 
 ### Core
 
