@@ -67,9 +67,13 @@ export type LinkProps = MergeAndOverrideProps<
   }
 >;
 
+// White space, ASCII punctuation and the Latin-1, general and CJK punctuation blocks of Unicode.
+// \p{P} is not used, because it is not supported in the ES6 build target.
+const wordSeparators = /[\s!-/:-@[-`{-~\u00a1-\u00bf\u2000-\u206f\u3000-\u303f]+/;
+
 // The words are padded with spaces, so that only whole words match. Letter case and punctuation are ignored.
 const normalizeWords = (text: string) => {
-  const words = text.toLowerCase().split(/[\s.,:;!?()[\]{}"'“”„‘’«»/–—-]+/);
+  const words = text.toLowerCase().split(wordSeparators);
   return ` ${words.filter(Boolean).join(' ')} `;
 };
 
