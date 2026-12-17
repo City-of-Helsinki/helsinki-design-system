@@ -14,7 +14,7 @@ export default ({ children, pageContext }) => <TabsLayout pageContext={pageConte
 ### Pay attention to
 - The heading of the Linkbox is the link, and it is the only element that gets focus. Screen readers read only the heading when the link is focused, so it must describe where the link goes without the other content.
 - Use the `headingLevel` property to set a heading level that fits the heading structure of the page. The level does not change how the heading looks.
-- When you show several Linkboxes together, place them in a `<ul>` list. Then screen readers tell how many Linkboxes there are.
+- When you show several Linkboxes together, place them in a `<ul>` list. Then screen readers tell how many Linkboxes there are. If you hide the list markers with `list-style: none`, add `role="list"` to the `<ul>`, because VoiceOver in Safari does not announce it as a list otherwise.
 - Do not add links, buttons or other interactive elements inside the Linkbox. The link covers the whole Linkbox, so they cannot be clicked. Use the <InternalLink href="/components/card">Card component</InternalLink> instead.
 - If you add tags to the Linkbox, place them in an element with `role="group"` and an `aria-label` that tells what the tags are. See <InternalLink href="/components/linkbox/code#with-tags">the code example</InternalLink>.
 - The image is decorative by default, and screen readers skip it. If the image has information that the text does not have, give it an `alt` text in `imgProps`.

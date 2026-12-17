@@ -43,7 +43,10 @@ export const WithTagsLarge = () => (
 );
 
 export const List = () => (
+  // Safari does not announce a list without markers as a list, unless it has the role
+  // eslint-disable-next-line jsx-a11y/no-redundant-roles
   <ul
+    role="list"
     style={{
       display: 'grid',
       gap: 'var(--spacing-s)',

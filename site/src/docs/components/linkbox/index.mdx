@@ -16,7 +16,7 @@ export default ({ children, pageContext }) => <TabsLayout pageContext={pageConte
 
 <PlaygroundPreview style={{ backgroundColor: 'var(--color-black-5)' }}>
   <div style={{ maxWidth: '320px' }}>
-    <Linkbox href="https://hds.hel.fi" heading="Linkbox title" text="Linkbox text" border />
+    <Linkbox href="https://hds.hel.fi" heading="Linkbox title" headingLevel={4} text="Linkbox text" border />
   </div>
 </PlaygroundPreview>
 
@@ -50,6 +50,7 @@ The default Linkbox has a heading, which is also the link, and an optional body 
     <Linkbox
       href="https://hds.hel.fi"
       heading="Linkbox title"
+      headingLevel={5}
       text="Linkbox text"
     />
   </div>
@@ -57,6 +58,7 @@ The default Linkbox has a heading, which is also the link, and an optional body 
     <Linkbox
       href="https://hds.hel.fi"
       heading="Linkbox title"
+      headingLevel={5}
       text="Linkbox text"
       border
     />
@@ -65,6 +67,7 @@ The default Linkbox has a heading, which is also the link, and an optional body 
     <Linkbox
       href="https://hds.hel.fi"
       heading="Linkbox title"
+      headingLevel={5}
       text="Linkbox text"
       noBackground
     />
@@ -80,6 +83,7 @@ Internal links do not have an icon. Use the property `external` to show the exte
     <Linkbox
       href="https://hds.hel.fi"
       heading="Internal link"
+      headingLevel={5}
       text="This link points to a page belonging to the same website as the current page."
       border
     />
@@ -88,6 +92,7 @@ Internal links do not have an icon. Use the property `external` to show the exte
     <Linkbox
       href="https://hds.hel.fi"
       heading="External link"
+      headingLevel={5}
       text="This link points to a different website."
       openInExternalDomainAriaLabel="Opens a different website."
       external
@@ -98,6 +103,7 @@ Internal links do not have an icon. Use the property `external` to show the exte
     <Linkbox
       href="https://hds.hel.fi"
       heading="External link"
+      headingLevel={5}
       openInNewTab
       openInNewTabLabel="opens in a new tab"
       text="This link points to a different website and opens in a new tab."
@@ -117,6 +123,7 @@ HDS offers styling for a Linkbox with an image. The image is shown above the hea
     <Linkbox
       href="https://hds.hel.fi"
       heading="Linkbox title"
+      headingLevel={5}
       text="Linkbox text"
       imgProps={{ src: withPrefix('/images/foundation/visual-assets/placeholders/image-m@3x.png'), width: 384, height: 245 }}
     />
@@ -129,7 +136,7 @@ You can add your own content, such as tags, to the Linkbox. The content must not
 
 <PlaygroundPreview style={{ backgroundColor: 'var(--color-black-5)' }}>
   <div style={{ maxWidth: '320px' }}>
-    <Linkbox href="https://hds.hel.fi" heading="Linkbox title">
+    <Linkbox href="https://hds.hel.fi" heading="Linkbox title" headingLevel={5}>
       <div
         role="group"
         aria-label="Categories"
@@ -154,6 +161,7 @@ Size variants differ in (default) heading size and inner spacing. Use the size p
     <Linkbox
       href="https://hds.hel.fi"
       heading="Linkbox title"
+      headingLevel={5}
       text="Linkbox text"
       size={LinkboxSize.Small}
       imgProps={{ src: withPrefix('/images/foundation/visual-assets/placeholders/image-m@3x.png'), width: 284, height: 181 }}
@@ -163,6 +171,7 @@ Size variants differ in (default) heading size and inner spacing. Use the size p
     <Linkbox
       href="https://hds.hel.fi"
       heading="Linkbox title"
+      headingLevel={5}
       text="Linkbox text"
       size={LinkboxSize.Medium}
       imgProps={{ src: withPrefix('/images/foundation/visual-assets/placeholders/image-m@3x.png'), width: 384, height: 245 }}
@@ -172,6 +181,7 @@ Size variants differ in (default) heading size and inner spacing. Use the size p
     <Linkbox
       href="https://hds.hel.fi"
       heading="Linkbox title"
+      headingLevel={5}
       text="Linkbox text"
       size={LinkboxSize.Large}
       imgProps={{ src: withPrefix('/images/foundation/visual-assets/placeholders/image-m@3x.png'), width: 567, height: 363 }}

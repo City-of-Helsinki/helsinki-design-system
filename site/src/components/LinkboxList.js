@@ -7,7 +7,7 @@ import TechTags from './TechTags';
 import './LinkboxList.scss';
 
 const LinkboxList = ({ data, className }) => (
-  <ul className={`linkbox-list ${className || ''}`}>
+  <ul role="list" className={`linkbox-list ${className || ''}`}>
     {data.map((item) => {
       return (
         <li key={item.name} className="linkbox-list-item">

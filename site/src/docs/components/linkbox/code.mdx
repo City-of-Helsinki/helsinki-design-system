@@ -27,6 +27,7 @@ import { Linkbox } from 'hds-react';
       <Linkbox
         href="https://hds.hel.fi"
         heading="Linkbox title"
+        headingLevel={4}
         text="Linkbox text"
       />
     </div>
@@ -34,6 +35,7 @@ import { Linkbox } from 'hds-react';
       <Linkbox
         href="https://hds.hel.fi"
         heading="Linkbox title"
+        headingLevel={4}
         text="Linkbox text"
         border
       />
@@ -42,6 +44,7 @@ import { Linkbox } from 'hds-react';
       <Linkbox
         href="https://hds.hel.fi"
         heading="Linkbox title"
+        headingLevel={4}
         text="Linkbox text"
         noBackground
       />
@@ -66,6 +69,7 @@ import { Linkbox } from 'hds-react';
       <Linkbox
         href="https://hds.hel.fi"
         heading="Internal link"
+        headingLevel={4}
         text="This link points to a page belonging to the same website as the current page."
         border
       />
@@ -74,6 +78,7 @@ import { Linkbox } from 'hds-react';
       <Linkbox
         href="https://hds.hel.fi"
         heading="External link"
+        headingLevel={4}
         text="This link points to a different website."
         openInExternalDomainAriaLabel="Opens a different website."
         external
@@ -84,6 +89,7 @@ import { Linkbox } from 'hds-react';
       <Linkbox
         href="https://hds.hel.fi"
         heading="External link"
+        headingLevel={4}
         openInNewTab
         openInNewTabLabel="opens in a new tab"
         text="This link points to a different website and opens in a new tab."
@@ -111,6 +117,7 @@ import { Linkbox } from 'hds-react';
       <Linkbox
         href="https://hds.hel.fi"
         heading="Linkbox title"
+        headingLevel={4}
         text="Linkbox text"
         imgProps={{ src: withPrefix("/images/foundation/visual-assets/placeholders/image-m@3x.png"), width: 384, height: 245 }}
       />
@@ -132,7 +139,7 @@ import { Linkbox, Tag } from 'hds-react';
 () => (
   <div style={{ backgroundColor: 'var(--color-black-5)', padding: 'var(--spacing-s)' }}>
     <div style={{ maxWidth: '320px' }}>
-      <Linkbox href="https://hds.hel.fi" heading="Linkbox title">
+      <Linkbox href="https://hds.hel.fi" heading="Linkbox title" headingLevel={4}>
         <div
           role="group"
           aria-label="Categories"
@@ -159,6 +166,7 @@ import { Linkbox } from 'hds-react';
 () => (
   <div style={{ backgroundColor: 'var(--color-black-5)', padding: 'var(--spacing-s)' }}>
     <ul
+      role="list"
       style={{
         display: 'grid',
         gap: 'var(--spacing-s)',
@@ -169,10 +177,10 @@ import { Linkbox } from 'hds-react';
       }}
     >
       <li>
-        <Linkbox href="https://hds.hel.fi" heading="Events" headingLevel={3} text="Linkbox text" />
+        <Linkbox href="https://hds.hel.fi" heading="Events" headingLevel={4} text="Linkbox text" />
       </li>
       <li>
-        <Linkbox href="https://hds.hel.fi" heading="Libraries" headingLevel={3} text="Linkbox text" />
+        <Linkbox href="https://hds.hel.fi" heading="Libraries" headingLevel={4} text="Linkbox text" />
       </li>
     </ul>
   </div>
@@ -193,6 +201,7 @@ import { Linkbox, LinkboxSize } from 'hds-react';
       <Linkbox
         href="https://hds.hel.fi"
         heading="Linkbox title"
+        headingLevel={4}
         text="Linkbox text"
         size={LinkboxSize.Small}
         imgProps={{ src: withPrefix('/images/foundation/visual-assets/placeholders/image-m@3x.png'), width: 284, height: 181 }}
@@ -202,6 +211,7 @@ import { Linkbox, LinkboxSize } from 'hds-react';
       <Linkbox
         href="https://hds.hel.fi"
         heading="Linkbox title"
+        headingLevel={4}
         text="Linkbox text"
         size={LinkboxSize.Medium}
         imgProps={{ src: withPrefix('/images/foundation/visual-assets/placeholders/image-m@3x.png'), width: 384, height: 245 }}
@@ -211,6 +221,7 @@ import { Linkbox, LinkboxSize } from 'hds-react';
       <Linkbox
         href="https://hds.hel.fi"
         heading="Linkbox title"
+        headingLevel={4}
         text="Linkbox text"
         size={LinkboxSize.Large}
         imgProps={{ src: withPrefix('/images/foundation/visual-assets/placeholders/image-m@3x.png'), width: 567, height: 363 }}
