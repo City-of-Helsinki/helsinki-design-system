@@ -35,6 +35,7 @@ Changes that are not related to specific components
 - [Fieldset, SelectionGroup] The assistive text, and the error text in SelectionGroup, are linked to the fieldset with `aria-describedby`, so screen readers read them when the user enters the group.
 - [Pagination] When the previous or next button becomes disabled after it is clicked, focus moves to the current page instead of being lost.
 - [Pagination] Selecting the same page again after the page was changed from outside the component moves focus to the current page instead of losing it.
+- [RadioButton, DataProvider] The Storybook examples put the radio buttons in a SelectionGroup and give them the same `name`, so they have a group label and work as one radio group.
 - [StepByStep] Screen readers read the step number of a numbered step by step at the start of the step instead of after its content.
 - [LoadingSpinner] The spinner element has `aria-hidden="true"`, so screen readers do not announce it as an empty group. The loading status is still announced with `loadingText` and `loadingFinishedText`.
 - [Accordion] After the close button closes the accordion, focus is no longer moved back to the header button a moment later.
@@ -75,6 +76,7 @@ Changes that are not related to specific components
 - [NumberInput, PasswordInput, PhoneInput] The invalid and success Storybook examples have the `hds-text-input--invalid` and `hds-text-input--success` classes, so the input border shows the state.
 - [Fieldset, SelectionGroup] The Storybook examples link the assistive and error texts to the fieldset with `aria-describedby`, and each story has its own input ids.
 - [Fieldset] The Storybook example's first name input no longer has an empty `aria-labelledby` attribute.
+- [RadioButton] The Storybook examples put the radio buttons in a selection group (a fieldset with a legend) and give them the same `name`, so they have a group label and work as one radio group.
 - [Table] The scroll shadows follow the scroll position in the minified CSS too. The minifier moved the `animation` shorthand after `animation-timeline`, so the shadow animations ran once on page load and left the start shadow visible on tables that cannot be scrolled.
 - [StepByStep] The step marker and number are drawn with `:before` and the connecting line with `:after`, so screen readers read the step number of a numbered step by step at the start of the step instead of after its content.
 - [LoadingSpinner, Button] The loading spinner Storybook examples have `aria-hidden="true"`, so screen readers do not announce the spinner as an empty group.
@@ -94,10 +96,11 @@ Changes that are not related to specific components
 
 Changes that are not related to specific components
 
-- [Component] What has been changed
+- [RadioButton] The usage and accessibility guidelines say that radio buttons are always used in a selection group with the same `name`, and why.
 
 #### Fixed
 
+- [RadioButton] All examples put the radio buttons in a selection group with the same `name`. Before, the radio buttons in the HTML code example each had a different `name`, so they did not work as one group.
 - [DateInput] The code and customisation examples have an `id` and a label, so each label is linked to its input with the `for` attribute.
 - [DateInput] The date range example shows the selected end date when only an end date is picked.
 - [LoadingSpinner] The core code and customisation examples have `aria-hidden="true"` on the spinner.
