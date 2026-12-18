@@ -67,6 +67,18 @@ export type LinkProps = MergeAndOverrideProps<
   }
 >;
 
+// White space, ASCII punctuation and the Latin-1, general and CJK punctuation blocks of Unicode.
+// \p{P} is not used, because it is not supported in the ES6 build target.
+const wordSeparators = /[\s!-/:-@[-`{-~\u00a1-\u00bf\u2000-\u206f\u3000-\u303f]+/;
+
+// The words are padded with spaces, so that only whole words match. Letter case and punctuation are ignored.
+const normalizeWords = (text: string) => {
+  const words = text.toLowerCase().split(wordSeparators);
+  return ` ${words.filter(Boolean).join(' ')} `;
+};
+
+const includesWords = (text: string, words: string) => normalizeWords(text).includes(normalizeWords(words));
+
 export const Link = ({
   // aria-label is picked from "...rest", because it is sometimes built from props
   // and "...rest"  would override the built one.
@@ -87,8 +99,26 @@ export const Link = ({
   ref,
   ...rest
 }: LinkProps) => {
+  const newTabLabel = openInNewTabLabel ?? 'avautuu uudessa välilehdessä';
+  const childrenEndWithParenthesis = typeof children === 'string' && children.endsWith(')');
+
+  const insertNewTabLabelInParentheses = (text: string) => `${text.slice(0, -1)}, ${newTabLabel})`;
+
+  // The aria-label overrides the link content, so it must include the same new tab text that is visible in the link.
+  const addNewTabLabel = (text: string) => {
+    // An aria-label given by the user may already tell that the link opens in a new tab.
+    if (ariaLabel && includesWords(ariaLabel, newTabLabel)) {
+      return text;
+    }
+    if (childrenEndWithParenthesis && text.endsWith(')')) {
+      return insertNewTabLabelInParentheses(text);
+    }
+    return [text, `(${newTabLabel})`].filter(Boolean).join(' ');
+  };
+
   const composeAriaLabel = () => {
-    let childrenText = ariaLabel || getPlainTextContent(children);
+    const linkText = ariaLabel || getPlainTextContent(children);
+    let childrenText = openInNewTab ? addNewTabLabel(linkText) : linkText;
     const externalText = external ? openInExternalDomainAriaLabel || 'Siirtyy toiseen sivustoon.' : '';
 
     if (childrenText && childrenText.slice(-1) !== '.') {
@@ -98,15 +128,12 @@ export const Link = ({
     return [childrenText, externalText].filter((text) => text).join(' ');
   };
 
-  const newTabLabel = openInNewTabLabel ?? 'avautuu uudessa välilehdessä';
-
   const renderChildren = () => {
     if (!openInNewTab) {
       return useButtonStyles ? <span className={styles.buttonLabel}>{children}</span> : children;
     }
-    if (typeof children === 'string' && children.endsWith(')')) {
-      const lastParen = children.lastIndexOf(')');
-      const modified = `${children.slice(0, lastParen)}, ${newTabLabel}${children.slice(lastParen)}`;
+    if (childrenEndWithParenthesis) {
+      const modified = insertNewTabLabelInParentheses(children);
       return useButtonStyles ? <span className={styles.buttonLabel}>{modified}</span> : modified;
     }
     const newTabFragment = <span style={{ whiteSpace: 'pre' }}> {`(${newTabLabel})`}</span>;
