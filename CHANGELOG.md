@@ -18,6 +18,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 #### Breaking
 
+- [Card] The Card is no longer a landmark (`role="region"`), because it had no accessible name. The built-in heading is a native heading element.
+  - `headingAriaLevel` prop is renamed to `headingLevel`, and the heading is `h1`–`h6` instead of a `div` with `role="heading"`.
+  - If a Card has to be a landmark, add `role="region"` and `aria-labelledby` to it. An `aria-label` on a Card without a role has no effect.
 - [Component] What are the breaking changes?
 
 #### Added
@@ -67,6 +70,7 @@ Changes that are not related to specific components
 
 Changes that are not related to specific components
 
+- [Card] The Card examples have no `role="region"`, because it had no accessible name. The heading is a native heading element with the new `hds-card__heading` class, which removes the heading's default margin.
 - [Component] What has been changed
 
 #### Fixed
@@ -130,6 +134,7 @@ Changes that are not related to specific components
 
 Changes that are not related to specific components
 
+- [Card] The accessibility guidelines say when a Card needs a heading and how to set the heading level, instead of requiring a heading or an `aria-label` on every Card. The examples have heading levels that fit the page.
 - [Component] What has been changed
 
 #### Fixed

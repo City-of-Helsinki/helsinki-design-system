@@ -50,11 +50,13 @@ import { Card } from 'hds-react';
 () => (<>
   <Card
     heading="Card"
+    headingLevel={5}
     text="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
   />
   <Card
     border
     heading="Card"
+    headingLevel={5}
     text="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
   />
 </>)
@@ -64,7 +66,7 @@ import { Card } from 'hds-react';
 <div>
   <div class="hds-card">
     <div class="hds-card__body">
-      <div class="heading-m" role="heading" aria-level="2">Card</div>
+      <h5 class="hds-card__heading heading-m">Card</h5>
       <div class="hds-card__text">
         Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore
         magna aliqua.
@@ -74,7 +76,7 @@ import { Card } from 'hds-react';
 
   <div class="hds-card hds-card--border">
     <div class="hds-card__body">
-      <div class="heading-m" role="heading" aria-level="2">Card</div>
+      <h5 class="hds-card__heading heading-m">Card</h5>
       <div class="hds-card__text">
         Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore
         magna aliqua.
@@ -98,6 +100,7 @@ import { Card, Button, ButtonPresetTheme, ButtonVariant } from 'hds-react';
 () => (<>
   <Card
     heading="Card"
+    headingLevel={5}
     text="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
   >
     <Button variant={ButtonVariant.Secondary} theme={ButtonPresetTheme.Black} role="link">
@@ -107,6 +110,7 @@ import { Card, Button, ButtonPresetTheme, ButtonVariant } from 'hds-react';
   <Card
     border
     heading="Card"
+    headingLevel={5}
     text="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
   >
     <Button variant={ButtonVariant.Secondary} theme={ButtonPresetTheme.Black} role="link">
@@ -120,7 +124,7 @@ import { Card, Button, ButtonPresetTheme, ButtonVariant } from 'hds-react';
 <div>
   <div class="hds-card">
     <div class="hds-card__body">
-      <div class="heading-m" role="heading" aria-level="2">Card</div>
+      <h5 class="hds-card__heading heading-m">Card</h5>
       <div class="hds-card__text">
         Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore
         magna aliqua.
@@ -133,7 +137,7 @@ import { Card, Button, ButtonPresetTheme, ButtonVariant } from 'hds-react';
 
   <div class="hds-card hds-card--border">
     <div class="hds-card__body">
-      <div class="heading-m" role="heading" aria-level="2">Card</div>
+      <h5 class="hds-card__heading heading-m">Card</h5>
       <div class="hds-card__text">
         Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore
         magna aliqua.
@@ -165,7 +169,7 @@ Note! You can find the full list of properties in the <Link openInNewTab openInN
 | `border`  | If set to true, a border will be drawn around the card. | boolean | false         |
 | `boxShadow `  | Boolean indicating whether Card will have box shadow or not. | boolean | false         
 | `heading` | Heading of the Card (uses the built-in heading)         | string           | -             |
-| `headingAriaLevel `  | Heading aria-level. | string | -         |
+| `headingLevel` | Heading level of the built-in heading (`h1`–`h6`). Does not affect the size of the heading. | 1, 2, 3, 4, 5, 6 | 2 |
 | `theme `  | Custom theme styles | CardTheme | -     
 | `text`    | Content text of the Card (uses the built-in text)       | string           | -             |
 

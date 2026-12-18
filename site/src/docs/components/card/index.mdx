@@ -17,6 +17,7 @@ export default ({ children, pageContext }) => <TabsLayout pageContext={pageConte
   <Card
     border
     heading="Card"
+    headingLevel={4}
     text="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
   />
 </PlaygroundPreview>
@@ -43,7 +44,7 @@ export default ({ children, pageContext }) => <TabsLayout pageContext={pageConte
 
 #### Empty
 
-Currently, HDS offers empty base Cards. These and other HDS components can be used to create custom Cards for your project. By default, HDS recommends Cards without border style.
+Currently, HDS offers empty base Cards. These and other HDS components can be used to create custom Cards for your project. By default, HDS recommends Cards without border style. If the custom Card is a section of content of its own, add a heading to it. See the <InternalLink href="/components/card/accessibility">accessibility guidelines</InternalLink>.
 
 <PlaygroundPreview style={{ backgroundColor: 'var(--color-black-5)' }}>
   <Card />
@@ -57,12 +58,14 @@ Additionally, HDS offers styling for basic heading and body text inside the Card
 <PlaygroundPreview style={{ backgroundColor: 'var(--color-black-5)' }}>
   <Card
     heading="Card"
+    headingLevel={5}
     text="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
   />
   <Card
     style={{ marginTop: 'var(--spacing-s)' }}
     border
     heading="Card"
+    headingLevel={5}
     text="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
   />
 </PlaygroundPreview>
@@ -74,6 +77,7 @@ Custom Cards can be easily built by using other HDS components and typography in
 <PlaygroundPreview style={{ backgroundColor: 'var(--color-black-5)' }}>
   <Card
     heading="Card"
+    headingLevel={5}
     text="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
   >
     <Button variant="secondary" theme="black" role="link">
@@ -84,6 +88,7 @@ Custom Cards can be easily built by using other HDS components and typography in
     style={{ marginTop: 'var(--spacing-s)' }}
     border
     heading="Card"
+    headingLevel={5}
     text="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
   >
     <Button variant="secondary" theme="black" role="link">

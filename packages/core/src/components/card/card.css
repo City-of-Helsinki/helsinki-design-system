@@ -32,6 +32,11 @@
   margin-bottom: 0;
 }
 
+/* HEADING */
+.hds-card__heading {
+  margin: 0;
+}
+
 /* BODY TEXT */
 .hds-card__text {
   font-size: var(--fontsize-body-m);
