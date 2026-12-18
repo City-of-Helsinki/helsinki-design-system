@@ -4,7 +4,7 @@ title: 'Linkbox'
 navTitle: 'Linkbox'
 ---
 
-import { Linkbox, LinkboxSize } from 'hds-react';
+import { Linkbox, LinkboxSize, Tag } from 'hds-react';
 import { withPrefix } from "gatsby"
 import TabsLayout from './tabs.mdx';
 
@@ -15,16 +15,18 @@ export default ({ children, pageContext }) => <TabsLayout pageContext={pageConte
 ### Example
 
 <PlaygroundPreview style={{ backgroundColor: 'var(--color-black-5)' }}>
-  <Linkbox linkboxAriaLabel="Linkbox: Helsinki Design System" linkAriaLabel="HDS" href="https://hds.hel.fi" border>
-    <div style={{ height: '106px' }} />
-  </Linkbox>
+  <div style={{ maxWidth: '320px' }}>
+    <Linkbox href="https://hds.hel.fi" heading="Linkbox title" headingLevel={4} text="Linkbox text" border />
+  </div>
 </PlaygroundPreview>
 
 ### Principles
 
 - **Linkbox must always be interactable in its entirety.** This means that Linkboxes must not include multiple interactable elements (e.g. buttons or multiple links). The Linkbox element only gets focused once.
-- To emphasize its interactability, the Linkbox includes a mandatory icon. Depending on the link type the icon is either an arrow or an external link icon. Do not remove or modify these icons.
+- **The heading of the Linkbox is the link.** It is always required, and it must describe where the link goes.
   - To read more about HDS recommendations about links, see <InternalLink href="/components/link">HDS Link documentation</InternalLink>.
+- If the link leads to a different website, use the `external` property to show the external link icon after the heading. Do not remove or modify the icon.
+- When you show several Linkboxes together, place them in a list.
 - **Linkboxes work very well for listing heterogenous content** such as news items, blog posts, or upcoming events.
 - **Use Linkboxes sparingly.** While they can drastically improve service's understandability and readability, overusing them may result in confusing and complex user interfaces.
 
@@ -39,68 +41,33 @@ export default ({ children, pageContext }) => <TabsLayout pageContext={pageConte
 
 ### Variations
 
-#### Empty
-
-The default empty Linkbox variant can be used to build Linkboxes with custom content.
-
-<PlaygroundPreview style={{ backgroundColor: 'var(--color-black-5)' }}>
-  <div style={{ maxWidth: '320px' }}>
-    <Linkbox linkboxAriaLabel="Linkbox: Helsinki Design System" linkAriaLabel="HDS" href="https://hds.hel.fi">
-      <div style={{ height: '106px' }} />
-    </Linkbox>
-  </div>
-  <div style={{ maxWidth: '320px', marginTop: 'var(--spacing-s)' }}>
-    <Linkbox
-      linkboxAriaLabel="Linkbox: Helsinki Design System"
-      linkAriaLabel="HDS"
-      href="https://hds.hel.fi"
-      border
-    >
-      <div style={{ height: '106px' }} />
-    </Linkbox>
-  </div>
-  <div style={{ maxWidth: '320px', marginTop: 'var(--spacing-s)' }}>
-    <Linkbox
-      linkboxAriaLabel="Linkbox: Helsinki Design System"
-      linkAriaLabel="HDS"
-      href="https://hds.hel.fi"
-      noBackground
-    >
-      <div style={{ height: '106px' }} />
-    </Linkbox>
-  </div>
-</PlaygroundPreview>
-
 #### With heading and body text
 
-Additionally, HDS offers styling for basic heading and body text inside the Linkbox component. These can be used instead of custom elements.
+The default Linkbox has a heading, which is also the link, and an optional body text.
 
 <PlaygroundPreview style={{ backgroundColor: 'var(--color-black-5)' }}>
   <div style={{ maxWidth: '320px' }}>
     <Linkbox
-      linkboxAriaLabel="Linkbox: Helsinki Design System"
-      linkAriaLabel="HDS"
       href="https://hds.hel.fi"
       heading="Linkbox title"
+      headingLevel={5}
       text="Linkbox text"
     />
   </div>
   <div style={{ maxWidth: '320px', marginTop: 'var(--spacing-s)' }}>
     <Linkbox
-      linkboxAriaLabel="Linkbox: Helsinki Design System"
-      linkAriaLabel="HDS"
       href="https://hds.hel.fi"
       heading="Linkbox title"
+      headingLevel={5}
       text="Linkbox text"
       border
     />
   </div>
   <div style={{ maxWidth: '320px', marginTop: 'var(--spacing-s)' }}>
     <Linkbox
-      linkboxAriaLabel="Linkbox: Helsinki Design System"
-      linkAriaLabel="HDS"
       href="https://hds.hel.fi"
       heading="Linkbox title"
+      headingLevel={5}
       text="Linkbox text"
       noBackground
     />
@@ -109,26 +76,24 @@ Additionally, HDS offers styling for basic heading and body text inside the Link
 
 #### Internal and external Linkboxes
 
-Depending on the link type the icon is either an arrow or an external link icon. Use the property `external` to alter the icon depending on the link type. You can also add `openInNewTab` property to make the link open in a new browser tab.
+Internal links do not have an icon. Use the property `external` to show the external link icon after the heading. You can also add `openInNewTab` property to make the link open in a new browser tab. Users are told about it in the heading.
 
 <PlaygroundPreview style={{ backgroundColor: 'var(--color-black-5)' }}>
   <div style={{ maxWidth: '320px' }}>
     <Linkbox
-      linkboxAriaLabel="Linkbox: Helsinki Design System"
-      linkAriaLabel="HDS"
       href="https://hds.hel.fi"
       heading="Internal link"
+      headingLevel={5}
       text="This link points to a page belonging to the same website as the current page."
       border
     />
   </div>
   <div style={{ maxWidth: '320px', marginTop: 'var(--spacing-s)' }}>
     <Linkbox
-      linkboxAriaLabel="Linkbox: Helsinki Design System"
-      linkAriaLabel="HDS"
       href="https://hds.hel.fi"
       heading="External link"
-      text="This link points to another page."
+      headingLevel={5}
+      text="This link points to a different website."
       openInExternalDomainAriaLabel="Opens a different website."
       external
       border
@@ -136,13 +101,12 @@ Depending on the link type the icon is either an arrow or an external link icon.
   </div>
   <div style={{ maxWidth: '320px', marginTop: 'var(--spacing-s)' }}>
     <Linkbox
-      linkboxAriaLabel="Linkbox: Helsinki Design System"
-      linkAriaLabel="HDS"
       href="https://hds.hel.fi"
       heading="External link"
+      headingLevel={5}
       openInNewTab
-      openInNewTabLabel="Opens in a new tab."
-      text="This link points to another page and opens in a new tab."
+      openInNewTabLabel="opens in a new tab"
+      text="This link points to a different website and opens in a new tab."
       openInExternalDomainAriaLabel="Opens a different website."
       external
       border
@@ -152,21 +116,39 @@ Depending on the link type the icon is either an arrow or an external link icon.
 
 #### With image
 
-HDS offers styling for a Linkbox with an image as its content.
+HDS offers styling for a Linkbox with an image. The image is shown above the heading.
 
 <PlaygroundPreview style={{ backgroundColor: 'var(--color-black-5)' }}>
   <div style={{ maxWidth: '384px' }}>
     <Linkbox
-      linkboxAriaLabel="Linkbox: Helsinki Design System"
-      linkAriaLabel="HDS"
       href="https://hds.hel.fi"
       heading="Linkbox title"
+      headingLevel={5}
       text="Linkbox text"
       imgProps={{ src: withPrefix('/images/foundation/visual-assets/placeholders/image-m@3x.png'), width: 384, height: 245 }}
     />
   </div>
 </PlaygroundPreview>
 
+#### With custom content
+
+You can add your own content, such as tags, to the Linkbox. The content must not include interactive elements.
+
+<PlaygroundPreview style={{ backgroundColor: 'var(--color-black-5)' }}>
+  <div style={{ maxWidth: '320px' }}>
+    <Linkbox href="https://hds.hel.fi" heading="Linkbox title" headingLevel={5}>
+      <div
+        role="group"
+        aria-label="Categories"
+        style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-2-xs)' }}
+      >
+        <Tag>Culture</Tag>
+        <Tag>Free</Tag>
+      </div>
+      <p style={{ margin: 0 }}>Linkbox text</p>
+    </Linkbox>
+  </div>
+</PlaygroundPreview>
 
 #### Linkbox size variants
 
@@ -177,10 +159,9 @@ Size variants differ in (default) heading size and inner spacing. Use the size p
 <PlaygroundPreview style={{ backgroundColor: 'var(--color-black-5)' }}>
   <div style={{ maxWidth: '284px' }}>
     <Linkbox
-      linkboxAriaLabel="Linkbox: Helsinki Design System"
-      linkAriaLabel="HDS"
       href="https://hds.hel.fi"
       heading="Linkbox title"
+      headingLevel={5}
       text="Linkbox text"
       size={LinkboxSize.Small}
       imgProps={{ src: withPrefix('/images/foundation/visual-assets/placeholders/image-m@3x.png'), width: 284, height: 181 }}
@@ -188,10 +169,9 @@ Size variants differ in (default) heading size and inner spacing. Use the size p
   </div>
   <div style={{ maxWidth: '384px', marginTop: 'var(--spacing-s)' }}>
     <Linkbox
-      linkboxAriaLabel="Linkbox: Helsinki Design System"
-      linkAriaLabel="HDS"
       href="https://hds.hel.fi"
       heading="Linkbox title"
+      headingLevel={5}
       text="Linkbox text"
       size={LinkboxSize.Medium}
       imgProps={{ src: withPrefix('/images/foundation/visual-assets/placeholders/image-m@3x.png'), width: 384, height: 245 }}
@@ -199,10 +179,9 @@ Size variants differ in (default) heading size and inner spacing. Use the size p
   </div>
   <div style={{ maxWidth: '567px', marginTop: 'var(--spacing-s)' }}>
     <Linkbox
-      linkboxAriaLabel="Linkbox: Helsinki Design System"
-      linkAriaLabel="HDS"
       href="https://hds.hel.fi"
       heading="Linkbox title"
+      headingLevel={5}
       text="Linkbox text"
       size={LinkboxSize.Large}
       imgProps={{ src: withPrefix('/images/foundation/visual-assets/placeholders/image-m@3x.png'), width: 567, height: 363 }}

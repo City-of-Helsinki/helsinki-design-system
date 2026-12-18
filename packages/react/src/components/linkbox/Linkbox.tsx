@@ -1,10 +1,9 @@
-import React, { useRef } from 'react';
+import React from 'react';
 
 import '../../styles/base.module.css';
 import styles from './Linkbox.module.scss';
-import { IconArrowRight, IconLinkExternal } from '../../icons';
 import classNames from '../../utils/classNames';
-import { IconSize } from '../../icons/Icon.interface';
+import { Link } from '../link';
 
 export enum LinkboxSize {
   Small = 'small',
@@ -14,172 +13,127 @@ export enum LinkboxSize {
 
 export type LinkboxProps = {
   /**
-   * Boolean indicating for external link that takes user to an entirely new web site. Defaults to false.
+   * Boolean indicating whether the Linkbox contains a border or not.
+   * @default false
+   */
+  border?: boolean;
+  /**
+   * Additional content of the linkbox, shown after the text. Must not contain interactive elements, such as links or buttons.
+   */
+  children?: React.ReactNode;
+  /**
+   * Additional class names to apply to the root element of the linkbox.
+   */
+  className?: string;
+  /**
+   * Boolean indicating for external link that takes user to an entirely new web site.
+   * @default false
    */
   external?: boolean;
   /**
-   * Optional heading of the linkbox.
+   * Heading of the linkbox. It is also the text of the link, so it must describe where the link goes.
    */
-  heading?: string;
+  heading: string;
   /**
-   * Heading level for linkbox title. Defaults to 2.
+   * Heading level of the linkbox heading. Does not affect the size of the heading.
+   * @default 2
    */
-  headingAriaLevel?: number;
+  headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
   /**
-   * The image props passed to the linkbox image. Image variant requires prop withImg set to true.
+   * Hypertext reference of the link.
+   */
+  href: string;
+  /**
+   * The props passed to the linkbox image. The image is decorative (`alt=""`), unless `alt` is given.
    */
   imgProps?: React.ComponentPropsWithoutRef<'img'>;
   /**
-   * The aria-label for the link (arrow or external icon) that is located at the bottom of the linkbox.
-   */
-  linkAriaLabel: string;
-  /**
-   * The aria-label for the whole linkbox region. Remember to tell users of assistive technology that they are inside
-   * a linkbox. Check storybook examples on how it can be done.
-   */
-  linkboxAriaLabel: string;
-  /**
-   * Boolean for the variant with no background color. Changes paddings also. Defaults to false.
+   * Boolean for the variant with no background color. Changes paddings also.
+   * @default false
    */
   noBackground?: boolean;
   /**
-   * The aria-label for opening link in an external domain. Active when external prop is true.
+   * Text telling screen reader users that the link opens an external site. Used when the external prop is true.
    */
   openInExternalDomainAriaLabel?: string;
   /**
-   * Boolean indicating whether the link will open in new tab or not. Defaults to false.
+   * Boolean indicating whether the link will open in new tab or not.
+   * @default false
    */
   openInNewTab?: boolean;
   /**
-   * The aria-label for opening link in a new tab
+   * Visible text added to the heading when the link opens in a new tab.
+   * @default 'avautuu uudessa välilehdessä'
    */
   openInNewTabLabel?: string;
+  /**
+   * Size variant for the linkbox. Affects texts and paddings.
+   * @default LinkboxSize.Medium
+   */
+  size?: LinkboxSize;
   /**
    * Optional text of the linkbox.
    */
   text?: string;
-  /**
-   * Boolean indicating whether the Linkbox contains a border or not. Defaults to false.
-   */
-  border?: boolean;
-  /**
-   * Size variant for the linkbox. Affects texts and paddings.
-   */
-  size?: LinkboxSize;
-} & Omit<React.ComponentPropsWithoutRef<'a'>, 'tabIndex'>;
+} & Omit<React.ComponentPropsWithoutRef<'a'>, 'children' | 'className' | 'href' | 'tabIndex'>;
+
+const headingSizeStyles = {
+  [LinkboxSize.Small]: styles.headingSmall,
+  [LinkboxSize.Medium]: styles.headingMedium,
+  [LinkboxSize.Large]: styles.headingLarge,
+};
 
 export const Linkbox = ({
+  border = false,
   children,
   className,
   external = false,
   heading,
-  headingAriaLevel = 2,
+  headingLevel = 2,
   href,
   imgProps,
-  linkAriaLabel,
-  linkboxAriaLabel,
   noBackground = false,
   openInExternalDomainAriaLabel,
   openInNewTab = false,
   openInNewTabLabel,
-  text,
-  border = false,
   size = LinkboxSize.Medium,
+  text,
   ...rest
 }: LinkboxProps) => {
-  const linkRef = useRef(null);
-
-  const composeAriaLabel = (ariaLabel) => {
-    const newTabText = openInNewTab ? openInNewTabLabel || 'Avautuu uudessa välilehdessä.' : '';
-    const externalText = external ? openInExternalDomainAriaLabel || 'Siirtyy toiseen sivustoon.' : '';
-    let extendedAriaLabel = '';
-
-    if (ariaLabel && ariaLabel.slice(-1) !== '.') {
-      extendedAriaLabel = `${ariaLabel}.`;
-    }
-
-    return [extendedAriaLabel, newTabText, externalText].filter((txt) => txt).join(' ');
-  };
+  const HeadingTag = `h${headingLevel}` as const;
 
   return (
-    // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions
     <div
-      role="region"
-      tabIndex={0} // eslint-disable-line jsx-a11y/no-noninteractive-tabindex
-      onKeyDown={(e) => {
-        // ignore Enter that a child element already handled or that confirms an IME composition
-        if (e.key === 'Enter' && !e.defaultPrevented && !e.nativeEvent.isComposing) {
-          linkRef.current.click();
-        }
-      }}
-      onClick={() => {
-        linkRef.current.click();
-      }}
-      className={classNames(styles.linkbox, border && styles.border, className)}
-      aria-label={composeAriaLabel(linkboxAriaLabel)}
+      className={classNames(
+        styles.linkbox,
+        size === LinkboxSize.Large && styles.large,
+        border && styles.border,
+        noBackground && styles.noBackground,
+        className,
+      )}
     >
-      {imgProps && <img {...imgProps} className={styles.image} alt="" />}
-      <div
-        className={classNames(
-          noBackground && styles.withoutBackground,
-          !noBackground && styles.withBackground,
-          noBackground && !imgProps && styles.paddingWithoutImageAndWithoutBackground,
-          !noBackground && !imgProps && styles.paddingWithoutImageAndWithBackground,
-          imgProps && size === LinkboxSize.Small && styles.withSmallImage,
-          imgProps && size === LinkboxSize.Medium && styles.withMediumImage,
-          imgProps && size === LinkboxSize.Large && styles.withLargeImage,
-          size === LinkboxSize.Small && styles.contentSmall,
-          size === LinkboxSize.Medium && styles.contentMedium,
-          size === LinkboxSize.Large && styles.contentLarge,
-        )}
-      >
-        {heading && (
-          <div
-            role="heading"
-            aria-level={headingAriaLevel}
-            className={classNames(
-              size === LinkboxSize.Small && styles.headingSmall,
-              size === LinkboxSize.Medium && styles.headingMedium,
-              size === LinkboxSize.Large && styles.headingLarge,
-            )}
+      <div className={styles.content}>
+        <HeadingTag className={classNames(styles.heading, headingSizeStyles[size])}>
+          <Link
+            {...rest}
+            className={styles.link}
+            disableVisitedStyles
+            external={external}
+            href={href}
+            openInExternalDomainAriaLabel={openInExternalDomainAriaLabel}
+            openInNewTab={openInNewTab}
+            openInNewTabLabel={openInNewTabLabel}
           >
             {heading}
-          </div>
-        )}
+          </Link>
+        </HeadingTag>
         {text && <p className={styles.text}>{text}</p>}
         {children}
       </div>
-      <a
-        className={styles.link}
-        aria-label={composeAriaLabel(linkAriaLabel)}
-        ref={linkRef}
-        tabIndex={-1}
-        href={href}
-        {...(openInNewTab && { target: '_blank', rel: 'noopener' })}
-        {...rest}
-      >
-        {external ? (
-          <IconLinkExternal
-            className={classNames(
-              styles.icon,
-              noBackground
-                ? styles.iconWhenNoBackground
-                : size === LinkboxSize.Large && styles.iconPositionForLinkboxLargeVariant,
-            )}
-            size={IconSize.Large}
-          />
-        ) : (
-          <IconArrowRight
-            className={classNames(
-              styles.icon,
-              noBackground
-                ? styles.iconWhenNoBackground
-                : size === LinkboxSize.Large && styles.iconPositionForLinkboxLargeVariant,
-            )}
-            size={IconSize.Large}
-          />
-        )}
-      </a>
+      {/* The image is after the heading, so that screen reader users moving by headings do not miss it. CSS shows it first. */}
+      {imgProps && (
+        <img {...imgProps} className={classNames(styles.image, imgProps.className)} alt={imgProps.alt ?? ''} />
+      )}
     </div>
   );
 };
