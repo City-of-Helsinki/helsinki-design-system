@@ -66,19 +66,19 @@ export type TableProps = AllElementPropsWithoutRef<'table'> & {
   // eslint-disable-next-line @typescript-eslint/naming-convention
   ariaLabelCheckboxSelection?: string;
   /**
-   * Aria-label for sort button in ascending state.
+   * Sorting state text read after the column title in the sort button, in the ascending state.
    * @default 'Järjestetty nousevaan järjestykseen'
    */
   // eslint-disable-next-line @typescript-eslint/naming-convention
   ariaLabelSortButtonAscending?: string;
   /**
-   * Aria-label for sort button in descending state.
+   * Sorting state text read after the column title in the sort button, in the descending state.
    * @default 'Järjestetty laskevaan järjestykseen'
    */
   // eslint-disable-next-line @typescript-eslint/naming-convention
   ariaLabelSortButtonDescending?: string;
   /**
-   * Aria-label for sort button in the unordered state.
+   * Sorting state text read after the column title in the sort button, in the unordered state.
    * @default ''
    */
   // eslint-disable-next-line @typescript-eslint/naming-convention

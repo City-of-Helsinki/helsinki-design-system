@@ -32,6 +32,7 @@ Changes that are not related to specific components
 
 #### Fixed
 
+- [Table] The sort buttons are named with the column title followed by the sorting state, instead of the sorting state only, and the sorted column header has `aria-sort`.
 - [Fieldset, SelectionGroup] The assistive text, and the error text in SelectionGroup, are linked to the fieldset with `aria-describedby`, so screen readers read them when the user enters the group.
 - [Pagination] When the previous or next button becomes disabled after it is clicked, focus moves to the current page instead of being lost.
 - [Pagination] Selecting the same page again after the page was changed from outside the component moves focus to the current page instead of losing it.
@@ -101,6 +102,7 @@ Changes that are not related to specific components
 #### Fixed
 
 - [RadioButton] All examples put the radio buttons in a selection group with the same `name`. Before, the radio buttons in the HTML code example each had a different `name`, so they did not work as one group.
+- [Table] The accessibility guidelines and the properties table describe how the sort buttons are named and how the sorting state is conveyed.
 - [DateInput] The code and customisation examples have an `id` and a label, so each label is linked to its input with the `for` attribute.
 - [DateInput] The date range example shows the selected end date when only an end date is picked.
 - [LoadingSpinner] The core code and customisation examples have `aria-hidden="true"` on the spinner.
