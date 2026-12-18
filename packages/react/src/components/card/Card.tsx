@@ -25,13 +25,14 @@ export type CardProps = AllElementPropsWithoutRef<'div'> & {
    */
   border?: boolean;
   /**
-   * Heading text.
+   * Heading text. Give the card a heading when it is a section of content of its own.
    */
   heading?: string;
   /**
-   * Heading aria-level.
+   * Heading level of the card heading. Does not affect the size of the heading.
+   * @default 2
    */
-  headingAriaLevel?: number;
+  headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
   /**
    * Body text.
    */
@@ -53,7 +54,7 @@ export type CardProps = AllElementPropsWithoutRef<'div'> & {
 export const Card = ({
   border,
   heading,
-  headingAriaLevel = 2,
+  headingLevel = 2,
   boxShadow = false,
   text,
   className,
@@ -65,6 +66,7 @@ export const Card = ({
   const customThemeClass = useTheme<CardCustomTheme>(styles.card, theme);
 
   const hasBody = !!heading || !!text;
+  const HeadingTag = `h${headingLevel}` as const;
   return (
     <div
       className={classNames(
@@ -74,16 +76,11 @@ export const Card = ({
         customThemeClass,
         className,
       )}
-      role="region"
       {...divProps}
     >
       {hasBody && (
         <div className={styles.body}>
-          {heading && (
-            <div className="heading-m" role="heading" aria-level={headingAriaLevel}>
-              {heading}
-            </div>
-          )}
+          {heading && <HeadingTag className={classNames('heading-m', styles.heading)}>{heading}</HeadingTag>}
           {text && <div className={styles.text}>{text}</div>}
         </div>
       )}

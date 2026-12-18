@@ -836,7 +836,7 @@ export const SimpleFormExample = (args: StepperProps) => {
       )}
       {state.activeStepIndex === 4 && (
         <div style={{ marginTop: 'var(--spacing-l)', marginBottom: 'var(--spacing-2-xl)' }}>
-          <Card className="stepper-card" border heading="Review your basic information" headingAriaLevel={3}>
+          <Card className="stepper-card" border heading="Review your basic information" headingLevel={3}>
             <p style={{ margin: 0 }}>First name: {state.fields.firstName.value}</p>
             <p style={{ margin: 0 }}>Last name: {state.fields.lastName.value}</p>
             <p style={{ margin: 0 }}>Age: {state.fields.age.value}</p>
