@@ -288,10 +288,14 @@ const validateAccept =
     const extension: string = getExtension(file.name).toLocaleLowerCase();
     const fileType: string = file.type;
     const acceptedExtensions = accept.split(',').map((str) => str.trim().toLocaleLowerCase());
-    const isMatchingType = !!acceptedExtensions.find(
-      (acceptExtension) =>
-        acceptExtension.includes(fileType) || acceptExtension.includes(`${fileType.split('/')[0]}/*`),
-    );
+    // A file without a type (the browser could not detect it) can match only by its extension
+    const isMatchingType =
+      fileType.length > 0 &&
+      !!acceptedExtensions.find(
+        (acceptExtension) =>
+          acceptExtension === fileType ||
+          (acceptExtension.endsWith('/*') && fileType.startsWith(acceptExtension.slice(0, -1))),
+      );
     const hasMatchingFileExtension = !!acceptedExtensions.find((acceptExtension) => acceptExtension === extension);
 
     return (

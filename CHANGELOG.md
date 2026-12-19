@@ -53,6 +53,7 @@ Changes that are not related to specific components
 - [Tabs] The arrow keys move focus from the last tab to the first and from the first tab to the last, instead of stopping at the ends of the tab list.
 - [Select] Moving between options with the keyboard no longer scrolls the page.
 - [Tooltip] The tooltip closes only when focus moves to an element outside it. It no longer closes when a screen reader moves into its content, when the user clicks its text, or when the user tabs to a link inside it.
+- [FileInput] A file whose type the browser cannot detect is accepted only when its extension is in `accept`.
 
 ### Core
 
