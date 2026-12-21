@@ -12,3 +12,4 @@ export default ({ children, pageContext }) => <TabsLayout pageContext={pageConte
 ### Pay attention to
 
 - Make sure that that the main heading for StepByStep is in accordance to your page's heading ranks. The default value for the `headerLevel` prop in the HDS react component is 2.
+- When the steps have content, such as a description, buttons or links, the step titles should be headings one level below the main heading, so that the content is structured under them. The HDS React component does this automatically, and the level can be set with the `stepHeaderLevel` prop. In HDS Core, use a heading element with the `hds-step-by-step__step-item-title` class. If the steps have only titles, the titles can be plain text. Headings go only to level 6, so for nested step headings, use a main heading level below 6.
