@@ -26,12 +26,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 #### Added
 
 - [TextInput] `buttonAriaHasPopup` prop sets `aria-haspopup` on the button, so screen readers can tell what the button opens.
+- [StepByStep] New `stepHeaderLevel` prop for the heading level of the step titles.
 
 #### Changed
 
 Changes that are not related to specific components
 
-- [Component] What has been changed
+- [StepByStep] When any step has a description, buttons or links, the step titles are headings one level below `headerLevel` instead of paragraphs, so that screen readers present the step content under its title.
 
 #### Fixed
 
@@ -53,6 +54,7 @@ Changes that are not related to specific components
 - [DateInput] The date picker's month change announcement puts the month and year inside the alert, so screen readers read it.
 - [Link] Numbers in the link text are kept in the aria-label of an external link.
 - [Notification] Toast and invisible notifications set `role="alert"` on the notification content instead of the whole notification, so screen readers no longer read the close button's name as part of the alert. An `aria-live` prop is set on that alert too.
+- [Tabs] The arrow keys move focus from the last tab to the first and from the first tab to the last, instead of stopping at the ends of the tab list.
 - [Select] Moving between options with the keyboard no longer scrolls the page.
 - [Tooltip] The tooltip closes only when focus moves to an element outside it. It no longer closes when a screen reader moves into its content, when the user clicks its text, or when the user tabs to a link inside it.
 
@@ -71,7 +73,7 @@ Changes that are not related to specific components
 Changes that are not related to specific components
 
 - [Card] The Card examples have no `role="region"`, because it had no accessible name. The heading is a native heading element with the new `hds-card__heading` class, which removes the heading's default margin.
-- [Component] What has been changed
+- [StepByStep] The Storybook examples use `h3` headings for the step titles.
 
 #### Fixed
 
@@ -102,6 +104,7 @@ Changes that are not related to specific components
 Changes that are not related to specific components
 
 - [RadioButton] The usage and accessibility guidelines say that radio buttons are always used in a selection group with the same `name`, and why.
+- [StepByStep] The accessibility guidelines say when the step titles should be headings, and the core HTML examples use `h3` headings for the step titles.
 
 #### Fixed
 
