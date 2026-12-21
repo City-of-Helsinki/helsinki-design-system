@@ -24,7 +24,7 @@ exports[`<Accordion /> spec renders the component 1`] = `
           <span>
             Foo
           </span>
-          <div
+          <span
             aria-hidden="true"
             class="icon"
           >
@@ -44,7 +44,7 @@ exports[`<Accordion /> spec renders the component 1`] = `
                 fill-rule="evenodd"
               />
             </svg>
-          </div>
+          </span>
         </button>
       </div>
     </div>
@@ -65,7 +65,7 @@ exports[`<Accordion /> spec renders the component 1`] = `
         <span>
           Sulje
         </span>
-        <div
+        <span
           aria-hidden="true"
           class="icon"
         >
@@ -84,7 +84,7 @@ exports[`<Accordion /> spec renders the component 1`] = `
               fill-rule="evenodd"
             />
           </svg>
-        </div>
+        </span>
       </button>
     </div>
   </div>

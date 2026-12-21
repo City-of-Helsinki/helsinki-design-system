@@ -114,15 +114,15 @@ export const Button = ({
   const customThemeClass = useTheme<ButtonPresetTheme | ButtonTheme>(styles.button, theme);
 
   const iconElementStart = iconStart ? (
-    <div className={styles.icon} aria-hidden="true">
+    <span className={styles.icon} aria-hidden="true">
       {iconStart}
-    </div>
+    </span>
   ) : null;
 
   const iconElementEnd = iconEnd ? (
-    <div className={classNames(styles.icon)} aria-hidden="true">
+    <span className={classNames(styles.icon)} aria-hidden="true">
       {iconEnd}
-    </div>
+    </span>
   ) : null;
 
   return (
