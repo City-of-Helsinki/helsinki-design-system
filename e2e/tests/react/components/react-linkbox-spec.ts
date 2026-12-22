@@ -5,7 +5,7 @@ const storybook = 'react';
 const takeStateSnapshots = false;
 
 const linkboxPrefixes = [
-  'linkbox-empty-for-custom-content',
+  'linkbox-with-custom-content',
   'linkbox-with-image',
   'linkbox-with-text-and-heading',
 ] as const;

@@ -52,12 +52,9 @@ const appendToComponentsData = (name, description, pathName, isCoreComponent) =>
     const newDataObject = {
       name,
       text: description,
-      linkboxAriaLabel: `${name} component`,
-      linkAriaLabel: `Go to the ${name} component page`,
       href: `/components/${pathName}`,
       imgProps: {
         src: "",
-        alt: `An illustration of the ${name} component.`,
         height: 180,
         width: 280
       },

@@ -3,7 +3,7 @@ slug: '/components/linkbox/code'
 title: 'Linkbox - Code'
 ---
 
-import { Linkbox, LinkboxSize } from 'hds-react';
+import { Linkbox, LinkboxSize, Tag } from 'hds-react';
 import { withPrefix } from "gatsby"
 import TabsLayout from './tabs.mdx';
 import NativeElementPropsInfo from '../../../components/NativeElementPropsInfo';
@@ -13,35 +13,6 @@ export default ({ children, pageContext }) => <TabsLayout pageContext={pageConte
 ## Code
 
 ### Code examples 
-
-#### Empty
-<Playground scope={{ Linkbox }}>
-
-```jsx
-import { Linkbox } from 'hds-react';
-
-() => (
-  <div style={{ backgroundColor: 'var(--color-black-5)', padding: 'var(--spacing-s)' }}>
-    <div style={{ maxWidth: '320px' }}>
-      <Linkbox linkboxAriaLabel="Linkbox: Helsinki Design System" linkAriaLabel="HDS" href="https://hds.hel.fi">
-        <div style={{ height: '106px' }} />
-      </Linkbox>
-    </div>
-    <div style={{ maxWidth: '320px', marginTop: 'var(--spacing-s)' }}>
-      <Linkbox linkboxAriaLabel="Linkbox: Helsinki Design System" linkAriaLabel="HDS" href="https://hds.hel.fi" border>
-        <div style={{ height: '106px' }} />
-      </Linkbox>
-    </div>
-    <div style={{ maxWidth: '320px', marginTop: 'var(--spacing-s)' }}>
-      <Linkbox linkboxAriaLabel="Linkbox: Helsinki Design System" linkAriaLabel="HDS" href="https://hds.hel.fi" noBackground>
-        <div style={{ height: '106px' }} />
-      </Linkbox>
-    </div>
-  </div>
-)
-```
-
-</Playground>
 
 ### With heading and body text
 <Playground scope={{ Linkbox }}>
@@ -54,29 +25,26 @@ import { Linkbox } from 'hds-react';
   <div style={{ backgroundColor: 'var(--color-black-5)', padding: 'var(--spacing-s)' }}>
     <div style={{ maxWidth: '320px' }}>
       <Linkbox
-        linkboxAriaLabel="Linkbox: Helsinki Design System"
-        linkAriaLabel="HDS"
         href="https://hds.hel.fi"
         heading="Linkbox title"
+        headingLevel={4}
         text="Linkbox text"
       />
     </div>
     <div style={{ maxWidth: '320px', marginTop: 'var(--spacing-s)' }}>
       <Linkbox
-        linkboxAriaLabel="Linkbox: Helsinki Design System"
-        linkAriaLabel="HDS"
         href="https://hds.hel.fi"
         heading="Linkbox title"
+        headingLevel={4}
         text="Linkbox text"
         border
       />
     </div>
     <div style={{ maxWidth: '320px', marginTop: 'var(--spacing-s)' }}>
       <Linkbox
-        linkboxAriaLabel="Linkbox: Helsinki Design System"
-        linkAriaLabel="HDS"
         href="https://hds.hel.fi"
         heading="Linkbox title"
+        headingLevel={4}
         text="Linkbox text"
         noBackground
       />
@@ -99,21 +67,19 @@ import { Linkbox } from 'hds-react';
   <div style={{ backgroundColor: 'var(--color-black-5)', padding: 'var(--spacing-s)' }}>
     <div style={{ maxWidth: '320px' }}>
       <Linkbox
-        linkboxAriaLabel="Linkbox: Helsinki Design System"
-        linkAriaLabel="HDS"
         href="https://hds.hel.fi"
         heading="Internal link"
+        headingLevel={4}
         text="This link points to a page belonging to the same website as the current page."
         border
       />
     </div>
     <div style={{ maxWidth: '320px', marginTop: 'var(--spacing-s)' }}>
       <Linkbox
-        linkboxAriaLabel="Linkbox: Helsinki Design System"
-        linkAriaLabel="HDS"
         href="https://hds.hel.fi"
         heading="External link"
-        text="This link points to another page."
+        headingLevel={4}
+        text="This link points to a different website."
         openInExternalDomainAriaLabel="Opens a different website."
         external
         border
@@ -121,13 +87,12 @@ import { Linkbox } from 'hds-react';
     </div>
     <div style={{ maxWidth: '320px', marginTop: 'var(--spacing-s)' }}>
       <Linkbox
-        linkboxAriaLabel="Linkbox: Helsinki Design System"
-        linkAriaLabel="HDS"
         href="https://hds.hel.fi"
         heading="External link"
+        headingLevel={4}
         openInNewTab
-        openInNewTabLabel="Opens in a new tab."
-        text="This link points to another page and opens in a new tab."
+        openInNewTabLabel="opens in a new tab"
+        text="This link points to a different website and opens in a new tab."
         openInExternalDomainAriaLabel="Opens a different website."
         external
         border
@@ -150,14 +115,74 @@ import { Linkbox } from 'hds-react';
   <div style={{ backgroundColor: 'var(--color-black-5)', padding: 'var(--spacing-s)' }}>
     <div style={{ maxWidth: '384px' }}>
       <Linkbox
-        linkboxAriaLabel="Linkbox: Helsinki Design System"
-        linkAriaLabel="HDS"
         href="https://hds.hel.fi"
         heading="Linkbox title"
+        headingLevel={4}
         text="Linkbox text"
         imgProps={{ src: withPrefix("/images/foundation/visual-assets/placeholders/image-m@3x.png"), width: 384, height: 245 }}
       />
     </div>
+  </div>
+)
+```
+
+</Playground>
+
+### With tags
+The tags and the text are the children of the Linkbox, because the tags are between the heading and the text. The tags are in a group with a label, so that screen reader users know what they are.
+
+<Playground scope={{ Linkbox, Tag }}>
+
+```jsx
+import { Linkbox, Tag } from 'hds-react';
+
+() => (
+  <div style={{ backgroundColor: 'var(--color-black-5)', padding: 'var(--spacing-s)' }}>
+    <div style={{ maxWidth: '320px' }}>
+      <Linkbox href="https://hds.hel.fi" heading="Linkbox title" headingLevel={4}>
+        <div
+          role="group"
+          aria-label="Categories"
+          style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-2-xs)' }}
+        >
+          <Tag>Culture</Tag>
+          <Tag>Free</Tag>
+        </div>
+        <p style={{ margin: 0 }}>Linkbox text</p>
+      </Linkbox>
+    </div>
+  </div>
+)
+```
+
+</Playground>
+
+### List of Linkboxes
+<Playground scope={{ Linkbox }}>
+
+```jsx
+import { Linkbox } from 'hds-react';
+
+() => (
+  <div style={{ backgroundColor: 'var(--color-black-5)', padding: 'var(--spacing-s)' }}>
+    <ul
+      role="list"
+      style={{
+        display: 'grid',
+        gap: 'var(--spacing-s)',
+        gridTemplateColumns: 'repeat(auto-fill, minmax(min(284px, 100%), 1fr))',
+        listStyle: 'none',
+        margin: 0,
+        padding: 0,
+      }}
+    >
+      <li>
+        <Linkbox href="https://hds.hel.fi" heading="Events" headingLevel={4} text="Linkbox text" />
+      </li>
+      <li>
+        <Linkbox href="https://hds.hel.fi" heading="Libraries" headingLevel={4} text="Linkbox text" />
+      </li>
+    </ul>
   </div>
 )
 ```
@@ -174,10 +199,9 @@ import { Linkbox, LinkboxSize } from 'hds-react';
   <div style={{ backgroundColor: 'var(--color-black-5)', padding: 'var(--spacing-s)' }}>
     <div style={{ maxWidth: '284px' }}>
       <Linkbox
-        linkboxAriaLabel="Linkbox: Helsinki Design System"
-        linkAriaLabel="HDS"
         href="https://hds.hel.fi"
         heading="Linkbox title"
+        headingLevel={4}
         text="Linkbox text"
         size={LinkboxSize.Small}
         imgProps={{ src: withPrefix('/images/foundation/visual-assets/placeholders/image-m@3x.png'), width: 284, height: 181 }}
@@ -185,10 +209,9 @@ import { Linkbox, LinkboxSize } from 'hds-react';
     </div>
     <div style={{ maxWidth: '384px', marginTop: 'var(--spacing-s)' }}>
       <Linkbox
-        linkboxAriaLabel="Linkbox: Helsinki Design System"
-        linkAriaLabel="HDS"
         href="https://hds.hel.fi"
         heading="Linkbox title"
+        headingLevel={4}
         text="Linkbox text"
         size={LinkboxSize.Medium}
         imgProps={{ src: withPrefix('/images/foundation/visual-assets/placeholders/image-m@3x.png'), width: 384, height: 245 }}
@@ -196,10 +219,9 @@ import { Linkbox, LinkboxSize } from 'hds-react';
     </div>
     <div style={{ maxWidth: '567px', marginTop: 'var(--spacing-s)' }}>
       <Linkbox
-        linkboxAriaLabel="Linkbox: Helsinki Design System"
-        linkAriaLabel="HDS"
         href="https://hds.hel.fi"
         heading="Linkbox title"
+        headingLevel={4}
         text="Linkbox text"
         size={LinkboxSize.Large}
         imgProps={{ src: withPrefix('/images/foundation/visual-assets/placeholders/image-m@3x.png'), width: 567, height: 363 }}
@@ -214,25 +236,27 @@ import { Linkbox, LinkboxSize } from 'hds-react';
 ### Packages
 | Package           | Included                                                                                        | Storybook link                                                                                                                           | Source link                                                                                                                                               |
 | ----------------- | ----------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **HDS React**     | <div style={{ display: 'flex', gap: 'var(--spacing-3-xs)' }}><IconCheckCircleFill /> Yes </div> | <Link openInNewTab openInNewTabLabel="Opens in a new tab" href="/storybook/react/?path=/story/components-linkbox-empty-for-custom-content--default">View in Storybook</Link> | <ExternalLink openInNewTab openInNewTabLabel="Opens in a new tab" href="https://github.com/City-of-Helsinki/helsinki-design-system/tree/master/packages/react/src/components/link">View source</ExternalLink> |
+| **HDS React**     | <div style={{ display: 'flex', gap: 'var(--spacing-3-xs)' }}><IconCheckCircleFill /> Yes </div> | <Link openInNewTab openInNewTabLabel="Opens in a new tab" href="/storybook/react/?path=/story/components-linkbox-with-text-and-heading--default">View in Storybook</Link> | <ExternalLink openInNewTab openInNewTabLabel="Opens in a new tab" href="https://github.com/City-of-Helsinki/helsinki-design-system/tree/master/packages/react/src/components/linkbox">View source</ExternalLink> |
 | **HDS Core**      | <div style={{ display: 'flex', gap: 'var(--spacing-3-xs)' }}><IconCrossCircle /> No </div>      | -                                                                                                                                        | -                                                                                                                                                         |
 
 ### Properties
-Note! You can find the full list of properties in the <Link openInNewTab openInNewTabLabel="Opens in a new tab" href="/storybook/react/?path=/story/components-linkbox-empty-for-custom-content--default">React Storybook.</Link>
+Note! You can find the full list of properties in the <Link openInNewTab openInNewTabLabel="Opens in a new tab" href="/storybook/react/?path=/story/components-linkbox-with-text-and-heading--default">React Storybook.</Link>
 
-| Property                        | Description                                                                                                                                                             | Values                           | Default value |
-| ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- | ------------- |
-| `heading`                       | Heading of the Linkbox (uses the built-in heading)                                                                                                                      | `string`                         | -             |
-| `headingAriaLevel`              | Controls the aria-level of the built-in heading.                                                                                                                        | `number`                         | 2             |
-| `external`                      | If set to true, the link is marked as external (points outside of the domain).                                                                                          | `boolean`                        | false         |
-| `openInExternalDomainAriaLabel` | Aria-label which is read if the link is external.                                                                                                                       | `string`                         | -             |
-| `openInNewTab`                  | If set to true, the link opens in a new tab.                                                                                                                            | `boolean`                        | false         |
-| `openInNewTabLabel`         | Aria-label which is read if the link is opened in a new tab.                                                                                                            | `string`                         | -             |
-| `size`                          | Controls the size of the Linkbox.                                                                                                                                       | `LinkboxSize` or (`"small"`, `"medium"`, `"large"`) | `"medium"` |
-| `href`                          | Hypertext reference of the link.                                                                                                                                        | `string`                         | -             |
-| `linkAriaLabel`                 | Aria-label for the link (arrow or external icon) that is located at the bottom of the linkbox.                                                                          | `string`                         | -             |
-| `linkboxAriaLabel`              | Aria label for the whole linkbox region. Remember to tell users of assistive technology that they are inside a linkbox. Check storybook examples on how it can be done. | `string`                         | -             |
-| `border`                    | If set to true, a border will be drawn around the card.                                                                                                                 | `boolean`                        | false         |
+| Property                        | Description                                                                      | Values                                              | Default value                  |
+| ------------------------------- | -------------------------------------------------------------------------------- | --------------------------------------------------- | ------------------------------ |
+| `heading`                       | Heading of the Linkbox. It is also the text of the link. **Required.**           | `string`                                            | -                              |
+| `headingLevel`                  | Heading level of the heading. Does not affect its size.                          | `1`–`6`                                             | 2                              |
+| `href`                          | Hypertext reference of the link. **Required.**                                   | `string`                                            | -                              |
+| `text`                          | Body text of the Linkbox.                                                        | `string`                                            | -                              |
+| `children`                      | Additional content, shown after the text. Must not contain interactive elements. | `ReactNode`                                         | -                              |
+| `imgProps`                      | Props of the image. The image is decorative, unless `alt` is given.              | `img` element props                                 | -                              |
+| `external`                      | If set to true, the link is marked as external (points outside of the domain).   | `boolean`                                           | false                          |
+| `openInExternalDomainAriaLabel` | Text which is read by screen readers if the link is external.                    | `string`                                            | "Siirtyy toiseen sivustoon."   |
+| `openInNewTab`                  | If set to true, the link opens in a new tab.                                     | `boolean`                                           | false                          |
+| `openInNewTabLabel`             | Visible text added to the heading if the link is opened in a new tab.            | `string`                                            | "avautuu uudessa välilehdessä" |
+| `size`                          | Controls the size of the Linkbox.                                                | `LinkboxSize` or (`"small"`, `"medium"`, `"large"`) | `"medium"`                     |
+| `border`                        | If set to true, a border will be drawn around the Linkbox.                       | `boolean`                                           | false                          |
+| `noBackground`                  | If set to true, the Linkbox has no background colour or side paddings.           | `boolean`                                           | false                          |
 
 <NativeElementPropsInfo
   nodeName="a"

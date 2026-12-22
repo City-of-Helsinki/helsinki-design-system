@@ -16,7 +16,11 @@ export const TechTags = ({ componentName, withoutHeading }) => {
     <>
       {!withoutHeading && <h4 className="heading-s">Available technologies</h4>}
       {componentTags && (
-        <div style={{ display: 'flex', gap: 'var(--spacing-2-xs)' }}>
+        <div
+          role="group"
+          aria-label="Available technologies"
+          style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-2-xs)' }}
+        >
           {componentTags.map(
             (tag) =>
               tagStyles?.[tag] && (

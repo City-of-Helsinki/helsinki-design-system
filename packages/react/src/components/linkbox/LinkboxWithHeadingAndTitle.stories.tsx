@@ -17,89 +17,46 @@ export default {
 
 export const Default = () => (
   <div style={{ width: '320px' }}>
-    <Linkbox
-      linkboxAriaLabel="Linkbox: HDS"
-      linkAriaLabel="HDS"
-      href="https://hds.hel.fi"
-      heading="Linkbox title"
-      text="Linkbox text"
-    />
+    <Linkbox href="https://hds.hel.fi" heading="Linkbox title" text="Linkbox text" />
   </div>
 );
 
 export const WithBorder = () => (
   <div style={{ width: '320px' }}>
-    <Linkbox
-      linkboxAriaLabel="Linkbox: HDS"
-      linkAriaLabel="HDS"
-      href="https://hds.hel.fi"
-      heading="Linkbox title"
-      text="Linkbox text"
-      border
-    />
+    <Linkbox href="https://hds.hel.fi" heading="Linkbox title" text="Linkbox text" border />
   </div>
 );
 
 export const WithoutBackground = () => (
   <div style={{ width: '320px' }}>
-    <Linkbox
-      linkboxAriaLabel="Linkbox: HDS"
-      linkAriaLabel="HDS"
-      href="https://hds.hel.fi"
-      heading="Linkbox title"
-      text="Linkbox text"
-      noBackground
-    />
+    <Linkbox href="https://hds.hel.fi" heading="Linkbox title" text="Linkbox text" noBackground />
   </div>
 );
 
 export const External = () => (
   <div style={{ width: '320px' }}>
-    <Linkbox
-      linkboxAriaLabel="Linkbox: HDS"
-      linkAriaLabel="HDS"
-      href="https://hds.hel.fi"
-      heading="Linkbox title"
-      text="Linkbox text"
-      external
-      openInNewTab
-    />
+    <Linkbox href="https://hds.hel.fi" heading="Linkbox title" text="Linkbox text" external />
+  </div>
+);
+
+export const ExternalInNewTab = () => (
+  <div style={{ width: '320px' }}>
+    <Linkbox href="https://hds.hel.fi" heading="Linkbox title" text="Linkbox text" external openInNewTab />
   </div>
 );
 
 export const SmallSize = () => (
   <div style={{ width: '288px' }}>
-    <Linkbox
-      linkboxAriaLabel="Linkbox: HDS"
-      linkAriaLabel="HDS"
-      href="https://hds.hel.fi"
-      heading="Linkbox title"
-      text="Linkbox text"
-      size={LinkboxSize.Small}
-    />
+    <Linkbox href="https://hds.hel.fi" heading="Linkbox title" text="Linkbox text" size={LinkboxSize.Small} />
   </div>
 );
 
 export const MediumSize = () => (
   <div style={{ width: '320px' }}>
-    <Linkbox
-      linkboxAriaLabel="Linkbox: HDS"
-      linkAriaLabel="HDS"
-      href="https://hds.hel.fi"
-      heading="Linkbox title"
-      text="Linkbox text"
-      size={LinkboxSize.Medium}
-    />
+    <Linkbox href="https://hds.hel.fi" heading="Linkbox title" text="Linkbox text" size={LinkboxSize.Medium} />
   </div>
 );
 
 export const LargeSize = () => (
-  <Linkbox
-    linkboxAriaLabel="Linkbox: HDS"
-    linkAriaLabel="HDS"
-    href="https://hds.hel.fi"
-    heading="Linkbox title"
-    text="Linkbox text"
-    size={LinkboxSize.Large}
-  />
+  <Linkbox href="https://hds.hel.fi" heading="Linkbox title" text="Linkbox text" size={LinkboxSize.Large} />
 );
