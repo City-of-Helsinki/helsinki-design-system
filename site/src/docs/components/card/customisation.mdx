@@ -38,6 +38,7 @@ import { Card } from 'hds-react';
 <Card
   border
   heading="Customised card"
+  headingLevel={4}
   text="In order to customise the card component, use the theme property."
   theme={{
     '--background-color': 'var(--color-black-5)',
@@ -53,12 +54,11 @@ import { Card } from 'hds-react';
 ```html
 <div
   class="hds-card hds-card--border"
-  role="region"
   style="--background-color:var(--color-black-5); --border-color:var(--color-black-90); --border-width:3px;
   --color:var(--color-black-90); --padding-horizontal:var(--spacing-l); --padding-vertical:var(--spacing-m);"
 >
   <div class="hds-card__body">
-    <div class="heading-m" role="heading" aria-level="2">Customised card</div>
+    <h4 class="hds-card__heading heading-m">Customised card</h4>
     <div class="hds-card__text">In order to customise the card component, use the theme properties.</div>
   </div>
 </div>

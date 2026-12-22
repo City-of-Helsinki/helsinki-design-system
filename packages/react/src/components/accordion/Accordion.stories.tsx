@@ -124,10 +124,17 @@ export const CustomAccordion = () => {
   const icon = isOpen ? <IconAngleUp /> : <IconAngleDown />;
   return (
     <>
-      <Button iconStart={icon} {...buttonProps}>
+      <Button id="advanced-filters-button" aria-controls="advanced-filters" iconStart={icon} {...buttonProps}>
         Advanced filters
       </Button>
-      <Card border aria-label="Advanced filters" style={{ marginTop: 'var(--spacing-m)' }} {...contentProps}>
+      <Card
+        border
+        id="advanced-filters"
+        role="region"
+        aria-labelledby="advanced-filters-button"
+        style={{ marginTop: 'var(--spacing-m)' }}
+        {...contentProps}
+      >
         <Select
           multiSelect
           noTags

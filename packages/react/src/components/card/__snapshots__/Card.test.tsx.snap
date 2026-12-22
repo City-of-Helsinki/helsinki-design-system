@@ -4,7 +4,6 @@ exports[`<Card /> spec renders the component 1`] = `
 <DocumentFragment>
   <div
     class="card"
-    role="region"
   />
 </DocumentFragment>
 `;
@@ -13,18 +12,15 @@ exports[`<Card /> spec renders with additional props and children 1`] = `
 <DocumentFragment>
   <div
     class="card border"
-    role="region"
   >
     <div
       class="body"
     >
-      <div
-        aria-level="2"
-        class="heading-m"
-        role="heading"
+      <h2
+        class="heading-m heading"
       >
         Foo
-      </div>
+      </h2>
       <div
         class="text"
       >

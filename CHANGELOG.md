@@ -18,6 +18,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 #### Breaking
 
+- [Card] The Card is no longer a landmark (`role="region"`), because it had no accessible name. The built-in heading is a native heading element.
+  - `headingAriaLevel` prop is renamed to `headingLevel`, and the heading is `h1`–`h6` instead of a `div` with `role="heading"`.
+  - If a Card has to be a landmark, add `role="region"` to it, and name it with `aria-labelledby` referring to your own heading or another visible element, or with `aria-label`. An `aria-label` on a Card without a role has no effect.
 - [Component] What are the breaking changes?
 
 #### Added
@@ -70,6 +73,7 @@ Changes that are not related to specific components
 
 Changes that are not related to specific components
 
+- [Card] The Card examples have no `role="region"`, because it had no accessible name. The heading is a native heading element with the new `hds-card__heading` class, which removes the heading's default margin.
 - [StepByStep] The Storybook examples use `h3` headings for the step titles.
 
 #### Fixed
@@ -105,6 +109,7 @@ Changes that are not related to specific components
 
 #### Fixed
 
+- [Accordion] The custom accordion example, in the documentation and the React Storybook, names its content with `role="region"` and `aria-labelledby` that refers to the toggle button, like the Accordion component does. Before, it named the Card with an `aria-label`, which has no effect now that the Card has no role. The toggle button has `aria-controls` that points to the content.
 - [RadioButton] All examples put the radio buttons in a selection group with the same `name`. Before, the radio buttons in the HTML code example each had a different `name`, so they did not work as one group.
 - [Table] The accessibility guidelines and the properties table describe how the sort buttons are named and how the sorting state is conveyed.
 - [DateInput] The code and customisation examples have an `id` and a label, so each label is linked to its input with the `for` attribute.
@@ -134,6 +139,7 @@ Changes that are not related to specific components
 
 Changes that are not related to specific components
 
+- [Card] The accessibility guidelines say when a Card needs a heading and how to set the heading level, instead of requiring a heading or an `aria-label` on every Card. The examples have heading levels that fit the page.
 - [Component] What has been changed
 
 #### Fixed
