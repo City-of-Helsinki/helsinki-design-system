@@ -263,6 +263,35 @@ describe('<FileInput /> spec', () => {
     ).toBeInTheDocument();
   });
 
+  it('should only accept a file whose type exactly matches an accepted MIME type', async () => {
+    const inputProps = {
+      ...defaultInputProps,
+      label: 'Choose files',
+      multiple: true,
+      accept: 'application/json-patch+json',
+      maxSize: 10,
+    };
+    render(<FileInput {...inputProps} />);
+
+    // Both files have the same extension, which is not in accept, so only the MIME type decides
+    const rejectedFileName = 'test-file-a.json';
+    const rejectedFile = new File(['test-a'], rejectedFileName, { type: 'application/json' });
+    const acceptedFileName = 'test-file-b.json';
+    const acceptedFile = new File(['test-b'], acceptedFileName, { type: 'application/json-patch+json' });
+    const fileUpload = screen.getByLabelText(inputProps.label);
+    await userEvent.upload(fileUpload, [rejectedFile, acceptedFile], { applyAccept: false });
+    expect(screen.getByText(acceptedFileName)).toBeInTheDocument();
+    expect(screen.getByText('1/2 file(s) added', { exact: false })).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        `The file type, ${rejectedFileName}, is not supported. Only application/json-patch+json files.`,
+        {
+          exact: false,
+        },
+      ),
+    ).toBeInTheDocument();
+  });
+
   it('should not accept a file without a type when its extension is not accepted', async () => {
     const inputProps = {
       ...defaultInputProps,
