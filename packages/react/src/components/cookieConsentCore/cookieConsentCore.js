@@ -620,6 +620,7 @@ export class CookieConsentCore {
         groupRequired,
         isAccepted,
         timestamp,
+        this.#theme,
       );
     });
     return groupsHtml;
