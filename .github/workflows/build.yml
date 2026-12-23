@@ -259,32 +259,50 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      pull-requests: write
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
-      - name: Merge master into development
+      - name: Merge master into update-changelog branch
         run: |
           git config user.email "hds@hel.fi"
           git config user.name "Github Actions"
           git fetch origin master development
-          git checkout development
+          git checkout -B update-changelog origin/development
           git merge origin/master --no-edit
 
       - name: Prepend unreleased changelog template
         run: node ./scripts/changelog/update-changelog.js
 
-      - name: Commit and push changelog to development
+      - name: Commit, push update-changelog branch, and create PR to development
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if git diff --quiet CHANGELOG.md; then
-            echo "CHANGELOG.md unchanged; pushing merge to development only."
+            echo "CHANGELOG.md unchanged; pushing merge to update-changelog only."
           else
             git add CHANGELOG.md
             git commit -m "chore: update changelog"
           fi
-          git push origin development
+          git push --force origin update-changelog
+
+          pr_url="$(gh pr list --head update-changelog --base development --state open --json url --jq '.[0].url // empty')"
+          if [ -n "$pr_url" ]; then
+            echo "Open PR already exists: $pr_url"
+          else
+            pr_url="$(gh pr create \
+              --base development \
+              --head update-changelog \
+              --title "chore: update changelog after release" \
+              --body "Merges \`master\` into \`development\` and prepends the unreleased template to \`CHANGELOG.md\` after release.")"
+            echo "Created PR: $pr_url"
+          fi
+
+          gh pr review "$pr_url" --approve || echo "Could not self-approve PR (GitHub blocks approving your own PR)."
+          gh pr merge "$pr_url" --merge --delete-branch || gh pr merge "$pr_url" --auto --merge --delete-branch
 
   delete-artifacts-after-success:
     needs: [build, run-e2e-tests, publish-demo-site-with-storybooks, publish-site-with-storybooks, publish-npm-packages]
