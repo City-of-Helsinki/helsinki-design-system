@@ -98,4 +98,58 @@ describe('<Tabs /> spec', () => {
     expect(fireEvent.keyDown(tab, { key: ' ', code: 'Space' })).toBe(false);
     expect(tab).toHaveAttribute('aria-selected', 'true');
   });
+
+  describe('arrow keys', () => {
+    const getTab = (name: string) => screen.getByRole('tab', { name });
+
+    const renderTabs = (showLastTab = true) =>
+      render(
+        <Tabs>
+          <TabList>
+            <Tab>First</Tab>
+            <Tab>Second</Tab>
+            <Tab>Third</Tab>
+            {showLastTab && <Tab>Fourth</Tab>}
+          </TabList>
+          <TabPanel>First panel</TabPanel>
+          <TabPanel>Second panel</TabPanel>
+          <TabPanel>Third panel</TabPanel>
+          {showLastTab && <TabPanel>Fourth panel</TabPanel>}
+        </Tabs>,
+      );
+
+    it('should move focus to the next and the previous tab without selecting it', async () => {
+      renderTabs();
+      await userEvent.tab();
+      expect(getTab('First')).toHaveFocus();
+      await userEvent.keyboard('{ArrowRight}{ArrowRight}');
+      expect(getTab('Third')).toHaveFocus();
+      await userEvent.keyboard('{ArrowLeft}');
+      expect(getTab('Second')).toHaveFocus();
+      expect(getTab('First')).toHaveAttribute('aria-selected', 'true');
+    });
+
+    it('should move focus from the last tab to the first with the right arrow', async () => {
+      renderTabs();
+      await userEvent.click(getTab('Fourth'));
+      await userEvent.keyboard('{ArrowRight}');
+      expect(getTab('First')).toHaveFocus();
+    });
+
+    it('should move focus from the first tab to the last with the left arrow', async () => {
+      renderTabs();
+      await userEvent.tab();
+      await userEvent.keyboard('{ArrowLeft}');
+      expect(getTab('Fourth')).toHaveFocus();
+    });
+
+    it('should skip a conditional tab that is not rendered', async () => {
+      renderTabs(false);
+      await userEvent.tab();
+      await userEvent.keyboard('{ArrowLeft}');
+      expect(getTab('Third')).toHaveFocus();
+      await userEvent.keyboard('{ArrowRight}');
+      expect(getTab('First')).toHaveFocus();
+    });
+  });
 });

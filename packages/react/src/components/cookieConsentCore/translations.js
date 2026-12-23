@@ -141,7 +141,7 @@ export function getTranslation(translations, key, lang, directions, fallbackLang
     translation.value = translation.value.toString();
 
     // Replace double curly braces in translation with corresponding data from parameters
-    translation.value = translation.value.replace(/\{\{.+?\}\}/g, (match) => {
+    translation.value = translation.value.replace(/\{\{[^{}]+\}\}/g, (match) => {
       const stripCurlyBraces = match.replace(/(^\{\{|\}\}$)/g, '');
       const parameter = index(parameters, stripCurlyBraces);
 

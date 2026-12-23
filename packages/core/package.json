@@ -1,6 +1,6 @@
 {
   "name": "hds-core",
-  "version": "6.0.9",
+  "version": "6.0.10",
   "description": "Core styles for the Helsinki Design System",
   "homepage": "https://github.com/City-of-Helsinki/helsinki-design-system#readme",
   "repository": {
@@ -44,7 +44,7 @@
     "test": "jest"
   },
   "dependencies": {
-    "hds-design-tokens": "6.0.9"
+    "hds-design-tokens": "6.0.10"
   },
   "devDependencies": {
     "@babel/core": "^7.29.7",
@@ -64,7 +64,7 @@
     "postcss-inline-svg": "4.1.0",
     "postcss-preset-env": "^7.8.3",
     "postcss-scss": "^4.0.9",
-    "rimraf": "3.0.2",
+    "rimraf": "^6.1.3",
     "sass": "^1.101.0",
     "sass-embedded": "^1.100.0",
     "sass-loader": "^16.0.8",

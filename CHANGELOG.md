@@ -21,7 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 #### Added
 
-- [TextInput] `buttonAriaHasPopup` prop sets `aria-haspopup` on the button, so screen readers can tell what the button opens.
+- [Component] What is added?
 
 #### Changed
 
@@ -31,22 +31,7 @@ Changes that are not related to specific components
 
 #### Fixed
 
-- [Fieldset, SelectionGroup] The assistive text, and the error text in SelectionGroup, are linked to the fieldset with `aria-describedby`, so screen readers read them when the user enters the group.
-- [StepByStep] Screen readers read the step number of a numbered step by step at the start of the step instead of after its content.
-- [LoadingSpinner] The spinner element has `aria-hidden="true"`, so screen readers do not announce it as an empty group. The loading status is still announced with `loadingText` and `loadingFinishedText`.
-- [Accordion] After the close button closes the accordion, focus is no longer moved back to the header button a moment later.
-- [Breadcrumb] Items that have the same title no longer cause duplicate React key warnings.
-- [DateInput] Clearing the field removes the error of an invalid or out-of-range date.
-- [DateInput] The date picker is a modal dialog (`aria-modal="true"`), and the button that opens it has `aria-haspopup="dialog"` instead of `aria-expanded` and `aria-controls`. The date picker no longer has the hard-coded id `hds-date-picker`, which was repeated when the page had several date inputs.
-- [DateInput] Dates that cannot be chosen are disabled buttons, like the other dates, instead of `span` elements with `aria-pressed` and `aria-disabled`, which a `span` cannot have.
-- [DateInput] Focus moves into the date picker when it opens, to the selected date, today or the first date that can be chosen, in that order. Before, the date picker was still hidden when focus was moved, so focus stayed on the button.
-- [DateInput] Escape closes the date picker and returns focus to the button that opened it. The Escape key press does not close a dialog that contains the date input.
-- [DateInput] When the input has a clear button, closing the date picker returns focus to the button that opened it instead of the clear button.
-- [DateInput] The date picker's month change announcement puts the month and year inside the alert, so screen readers read it.
 - [Link] An external link no longer gets a generated `aria-label`, which replaced the link text and hid the new-tab text from screen readers. Instead, the external link icon has the `openInExternalDomainAriaLabel` text as its `aria-label`, so screen readers read the whole link text and then the icon. An `aria-label` given to an external link is used as is, without the external-site text.
-- [Notification] Toast and invisible notifications set `role="alert"` on the notification content instead of the whole notification, so screen readers no longer read the close button's name as part of the alert. An `aria-live` prop is set on that alert too.
-- [Select] Moving between options with the keyboard no longer scrolls the page.
-- [Tooltip] The tooltip closes only when focus moves to an element outside it. It no longer closes when a screen reader moves into its content, when the user clicks its text, or when the user tabs to a link inside it.
 
 ### Core
 
@@ -66,16 +51,7 @@ Changes that are not related to specific components
 
 #### Fixed
 
-- [NumberInput, PasswordInput, PhoneInput, SearchInput, TextArea, TextInput] The Storybook examples link the assistive, error, success and info texts to the input with `aria-describedby`, so screen readers read them when the input is focused.
-- [PasswordInput] The Storybook examples close the reveal password button and name it "Show password" instead of "Search".
-- [SearchInput] The Storybook example closes the search button.
-- [NumberInput, PasswordInput, PhoneInput] The invalid and success Storybook examples have the `hds-text-input--invalid` and `hds-text-input--success` classes, so the input border shows the state.
-- [Fieldset, SelectionGroup] The Storybook examples link the assistive and error texts to the fieldset with `aria-describedby`, and each story has its own input ids.
-- [Fieldset] The Storybook example's first name input no longer has an empty `aria-labelledby` attribute.
-- [Table] The scroll shadows follow the scroll position in the minified CSS too. The minifier moved the `animation` shorthand after `animation-timeline`, so the shadow animations ran once on page load and left the start shadow visible on tables that cannot be scrolled.
-- [StepByStep] The step marker and number are drawn with `:before` and the connecting line with `:after`, so screen readers read the step number of a numbered step by step at the start of the step instead of after its content.
-- [LoadingSpinner, Button] The loading spinner Storybook examples have `aria-hidden="true"`, so screen readers do not announce the spinner as an empty group.
-- [Notification] The "With close button" Storybook example sets `role="alert"` on the notification content instead of the whole notification, so the close button is not read as part of the alert.
+- [Component] What bugs/typos are fixed?
 
 ### Documentation
 
@@ -95,15 +71,7 @@ Changes that are not related to specific components
 
 #### Fixed
 
-- [DateInput] The code and customisation examples have an `id` and a label, so each label is linked to its input with the `for` attribute.
-- [DateInput] The date range example shows the selected end date when only an end date is picked.
-- [LoadingSpinner] The core code and customisation examples have `aria-hidden="true"` on the spinner.
-- [Footer] Every link in the examples has an `href`, so screen readers announce them as links, and the icon-only social media links have an `aria-label`.
-- [NumberInput, PasswordInput, PhoneInput, SearchInput, TextArea, TextInput] The core HTML examples link the assistive and error texts to the input with `aria-describedby`, so screen readers read them when the input is focused.
-- [Fieldset, SelectionGroup] The core HTML examples link the assistive text to the fieldset with `aria-describedby`.
-- [PhoneInput] The usage example has an `id`, so its label is linked to the input with the `for` attribute.
-- [Tabs] Selecting a page tab, such as Usage or Code, keeps the keyboard focus on the selected tab and keeps the scroll position after the new page has loaded, instead of moving them to the top of the page.
-- [Front page] The structure graph is a plain image, not a link to the image file.
+- [Component] What bugs/typos are fixed?
 
 ### Figma
 
@@ -164,6 +132,96 @@ Changes that are not related to specific components
 #### Fixed
 
 - [Component] What bugs/typos are fixed?
+
+## [6.0.10] - December, 23, 2026
+
+### Workspace
+
+#### Changed
+
+- [Dependencies] Updated pnpm from 11.28.7 to 12.29.0.
+- [Dependencies] Patch security vulnerabilities in dependencies and Sonar cleanup
+
+### React
+
+#### Added
+
+- [TextInput] `buttonAriaHasPopup` prop sets `aria-haspopup` on the button, so screen readers can tell what the button opens.
+- [StepByStep] New `stepHeaderLevel` prop for the heading level of the step titles.
+
+#### Changed
+
+- [StepByStep] When any step has a description, buttons or links, the step titles are headings one level below `headerLevel` instead of paragraphs, so that screen readers present the step content under its title.
+
+#### Fixed
+
+- [Table] The sort buttons are named with the column title followed by the sorting state, instead of the sorting state only, and the sorted column header has `aria-sort`.
+- [Fieldset, SelectionGroup] The assistive text, and the error text in SelectionGroup, are linked to the fieldset with `aria-describedby`, so screen readers read them when the user enters the group.
+- [Pagination] When the previous or next button becomes disabled after it is clicked, focus moves to the current page instead of being lost.
+- [Pagination] Selecting the same page again after the page was changed from outside the component moves focus to the current page instead of losing it.
+- [RadioButton, DataProvider] The Storybook examples put the radio buttons in a SelectionGroup and give them the same `name`, so they have a group label and work as one radio group.
+- [StepByStep] Screen readers read the step number of a numbered step by step at the start of the step instead of after its content.
+- [LoadingSpinner] The spinner element has `aria-hidden="true"`, so screen readers do not announce it as an empty group. The loading status is still announced with `loadingText` and `loadingFinishedText`.
+- [Accordion] After the close button closes the accordion, focus is no longer moved back to the header button a moment later.
+- [Breadcrumb] Items that have the same title no longer cause duplicate React key warnings.
+- [DateInput] Clearing the field removes the error of an invalid or out-of-range date.
+- [DateInput] The date picker is a modal dialog (`aria-modal="true"`), and the button that opens it has `aria-haspopup="dialog"` instead of `aria-expanded` and `aria-controls`. The date picker no longer has the hard-coded id `hds-date-picker`, which was repeated when the page had several date inputs.
+- [DateInput] Dates that cannot be chosen are disabled buttons, like the other dates, instead of `span` elements with `aria-pressed` and `aria-disabled`, which a `span` cannot have.
+- [DateInput] Focus moves into the date picker when it opens, to the selected date, today or the first date that can be chosen, in that order. Before, the date picker was still hidden when focus was moved, so focus stayed on the button.
+- [DateInput] Escape closes the date picker and returns focus to the button that opened it. The Escape key press does not close a dialog that contains the date input.
+- [DateInput] When the input has a clear button, closing the date picker returns focus to the button that opened it instead of the clear button.
+- [DateInput] The date picker's month change announcement puts the month and year inside the alert, so screen readers read it.
+- [Link] Numbers in the link text are kept in the aria-label of an external link.
+- [Notification] Toast and invisible notifications set `role="alert"` on the notification content instead of the whole notification, so screen readers no longer read the close button's name as part of the alert. An `aria-live` prop is set on that alert too.
+- [Button] The icons are wrapped in `span` elements instead of `div` elements, because only phrasing content is allowed inside a `button`.
+- [Tabs] The arrow keys move focus from the last tab to the first and from the first tab to the last, instead of stopping at the ends of the tab list.
+- [Select] Moving between options with the keyboard no longer scrolls the page.
+- [Tooltip] The tooltip closes only when focus moves to an element outside it. It no longer closes when a screen reader moves into its content, when the user clicks its text, or when the user tabs to a link inside it.
+- [FileInput] A file whose type the browser cannot detect is accepted only when its extension is in `accept`.
+
+### Core
+
+#### Changed
+
+- [StepByStep] The Storybook examples use `h3` headings for the step titles.
+
+#### Fixed
+
+- [NumberInput, PasswordInput, PhoneInput, SearchInput, TextArea, TextInput] The Storybook examples link the assistive, error, success and info texts to the input with `aria-describedby`, so screen readers read them when the input is focused.
+- [PasswordInput] The Storybook examples close the reveal password button and name it "Show password" instead of "Search".
+- [SearchInput] The Storybook example closes the search button.
+- [NumberInput, PasswordInput, PhoneInput] The invalid and success Storybook examples have the `hds-text-input--invalid` and `hds-text-input--success` classes, so the input border shows the state.
+- [Fieldset, SelectionGroup] The Storybook examples link the assistive and error texts to the fieldset with `aria-describedby`, and each story has its own input ids.
+- [Fieldset] The Storybook example's first name input no longer has an empty `aria-labelledby` attribute.
+- [RadioButton] The Storybook examples put the radio buttons in a selection group (a fieldset with a legend) and give them the same `name`, so they have a group label and work as one radio group.
+- [Table] The scroll shadows follow the scroll position in the minified CSS too. The minifier moved the `animation` shorthand after `animation-timeline`, so the shadow animations ran once on page load and left the start shadow visible on tables that cannot be scrolled.
+- [StepByStep] The step marker and number are drawn with `:before` and the connecting line with `:after`, so screen readers read the step number of a numbered step by step at the start of the step instead of after its content.
+- [LoadingSpinner, Button] The loading spinner Storybook examples have `aria-hidden="true"`, so screen readers do not announce the spinner as an empty group.
+- [Notification] The "With close button" Storybook example sets `role="alert"` on the notification content instead of the whole notification, so the close button is not read as part of the alert.
+
+### Documentation
+
+#### Changed
+
+- [RadioButton] The usage and accessibility guidelines say that radio buttons are always used in a selection group with the same `name`, and why.
+- [StepByStep] The accessibility guidelines say when the step titles should be headings, and the core HTML examples use `h3` headings for the step titles.
+
+#### Fixed
+
+- [RadioButton] All examples put the radio buttons in a selection group with the same `name`. Before, the radio buttons in the HTML code example each had a different `name`, so they did not work as one group.
+- [Table] The accessibility guidelines and the properties table describe how the sort buttons are named and how the sorting state is conveyed.
+- [DateInput] The code and customisation examples have an `id` and a label, so each label is linked to its input with the `for` attribute.
+- [DateInput] The date range example shows the selected end date when only an end date is picked.
+- [LoadingSpinner] The core code and customisation examples have `aria-hidden="true"` on the spinner.
+- [Footer] Every link in the examples has an `href`, so screen readers announce them as links, and the icon-only social media links have an `aria-label`.
+- [FileInput] The drag and drop example has the label "Choose files" instead of "Drag and drop files here", and the accessibility guidelines tell how to write the label.
+- [NumberInput, PasswordInput, PhoneInput, SearchInput, TextArea, TextInput] The core HTML examples link the assistive and error texts to the input with `aria-describedby`, so screen readers read them when the input is focused.
+- [Fieldset, SelectionGroup] The core HTML examples link the assistive text to the fieldset with `aria-describedby`.
+- [PhoneInput] The usage example has an `id`, so its label is linked to the input with the `for` attribute.
+- [Tabs] Selecting a page tab, such as Usage or Code, keeps the keyboard focus on the selected tab and keeps the scroll position after the new page has loaded, instead of moving them to the top of the page.
+- [Front page] The structure graph is a plain image, not a link to the image file.
+- [Notification] The accessibility guidelines say that the title must convey the type of the notification without the icon, and recommend describing the type in the name of the notification (`notificationAriaLabel` in React, `aria-label` in Core) in the language of the page.
+- [Typography] The heading examples do not have an `aria-label`, which had no effect on an element without a role. The Heading XXS example text is spelled correctly.
 
 ## [6.0.9] - November, 26, 2026
 

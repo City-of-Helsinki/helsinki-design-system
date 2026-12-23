@@ -313,7 +313,7 @@ export const DatePicker = (providedProps: DayPickerProps) => {
     return { en: english, fi: finnish, sv: swedish }[lang];
   };
 
-  const currentMonthDates: Date[] = [...Array(getDaysInMonth(currentMonth)).keys()].map((_, index) =>
+  const currentMonthDates: Date[] = [...new Array(getDaysInMonth(currentMonth)).keys()].map((_, index) =>
     addDays(currentMonth, index),
   );
 

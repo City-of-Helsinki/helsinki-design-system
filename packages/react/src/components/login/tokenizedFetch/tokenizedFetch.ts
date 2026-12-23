@@ -52,7 +52,7 @@ export function createTokenizedFetchModule(props: TokenizedFetchModuleProps): To
     responseIdentifier: string,
   ) => {
     promise
-      .then(async (response) => {
+      .then((response) => {
         dedicatedBeacon.emitEvent(responseIdentifier, response);
       })
       .catch((e) => {
@@ -111,7 +111,7 @@ export function createTokenizedFetchModule(props: TokenizedFetchModuleProps): To
     getTracker: () => {
       return apiTokenTracker;
     },
-    reset: async () => {
+    reset: () => {
       dedicatedBeacon.emitEvent(tokenizedFetchModuleEvents.TOKENIZED_FETCH_MODULE_RESET);
       apiTokenTracker.dispose();
     },

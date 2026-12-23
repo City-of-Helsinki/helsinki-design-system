@@ -106,7 +106,7 @@ export function createOidcClientTestSuite() {
     }, 100);
   }
 
-  const initTests = async (
+  const initTests = (
     testProps: InitTestProps = {},
     additionalOidcClientProps?: Partial<OidcClientProps>,
   ): Promise<InitTestResult> => {
@@ -127,7 +127,7 @@ export function createOidcClientTestSuite() {
       });
       beacon.addSignalContext(oidcClient);
     }
-    return { oidcClient, userManager, beacon };
+    return Promise.resolve({ oidcClient, userManager, beacon });
   };
 
   const getOidcClient = () => oidcClient;

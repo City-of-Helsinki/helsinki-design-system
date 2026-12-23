@@ -59,6 +59,12 @@ export type StepByStepProps = AllElementPropsWithoutRef<'div'> & {
   numberedList?: boolean;
 
   /**
+   * Heading level for the step titles, from 1 to 6. If not set, the step titles are headings one level below
+   * `headerLevel`, at most level 6, when any step has a description, buttons or links, and paragraphs otherwise.
+   */
+  stepHeaderLevel?: 1 | 2 | 3 | 4 | 5 | 6;
+
+  /**
    * Steps for the step by step component.
    */
   steps: Array<StepType>;
@@ -91,10 +97,33 @@ const getButtonOrLinkRenderer = (Tag: typeof Button | typeof Link) => (component
 const renderLink = getButtonOrLinkRenderer(Link);
 const renderButton = getButtonOrLinkRenderer(Button);
 
-const StepComponent = ({ title, description, buttons = [], links = [] }: StepType) => {
+const MAX_HEADING_LEVEL = 6;
+
+const stepHasContent = ({ description, buttons = [], links = [] }: StepType) =>
+  !!description || buttons.length > 0 || links.length > 0;
+
+const limitHeadingLevel = (level: number) => Math.min(Math.max(Math.round(level), 1), MAX_HEADING_LEVEL);
+
+const resolveStepTitleElement = (steps: StepType[], headerLevel: number, stepHeaderLevel?: number) => {
+  if (stepHeaderLevel) {
+    return `h${limitHeadingLevel(stepHeaderLevel)}`;
+  }
+  if (steps.some(stepHasContent)) {
+    return `h${Math.min(headerLevel + 1, MAX_HEADING_LEVEL)}`;
+  }
+  return 'p';
+};
+
+const StepComponent = ({
+  title,
+  description,
+  buttons = [],
+  links = [],
+  titleElement,
+}: StepType & { titleElement: string }) => {
   return (
     <li className={styles.stepItem}>
-      <p className={styles.stepItemTitle}>{title}</p>
+      {React.createElement(titleElement, { className: styles.stepItemTitle }, title)}
       <div>
         {typeof description === 'string' ? description && <p>{description}</p> : description}
         {buttons.map(renderButton)}
@@ -112,8 +141,10 @@ export const StepByStep: FC<StepByStepProps> = ({
   numberedList = false,
   headerClassName,
   headerLevel = 2,
+  stepHeaderLevel,
   ...rest
 }) => {
+  const stepTitleElement = resolveStepTitleElement(steps, headerLevel, stepHeaderLevel);
   const wrapperClassName = classNames(styles.container, className);
   const titleComponent =
     title && React.createElement(`h${headerLevel}`, { className: classNames(styles.title, headerClassName) }, title);
@@ -127,7 +158,7 @@ export const StepByStep: FC<StepByStepProps> = ({
       {React.createElement(
         numberedList ? 'ol' : 'ul',
         { className: styles.stepsContainer },
-        steps.map((step) => <StepComponent key={step.key || step.title} {...step} />),
+        steps.map((step) => <StepComponent key={step.key || step.title} {...step} titleElement={stepTitleElement} />),
       )}
     </div>
   );

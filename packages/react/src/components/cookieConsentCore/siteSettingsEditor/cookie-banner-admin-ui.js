@@ -302,7 +302,9 @@ function cookieBannerAdmin() {
   }
 
   // Initialize the editor once the page has loaded
-  initialize();
+  initialize().catch((error) => {
+    console.error('Error initializing the editor:', error);
+  });
 }
 window.onload = cookieBannerAdmin;
 

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Controls, Stories, Title } from '@storybook/blocks';
 
 import { RadioButton, RadioButtonProps } from './RadioButton';
+import { SelectionGroup } from '../selectionGroup';
 
 export default {
   component: RadioButton,
@@ -20,18 +21,79 @@ export default {
   },
 };
 
-export const Default = () => <RadioButton id="radio" label="Label" />;
+export const Default = () => {
+  const [radioValue, setRadioValue] = useState('');
+  return (
+    <SelectionGroup label="Label">
+      <RadioButton
+        id="radio-default-1"
+        name="radio-default"
+        value="1"
+        label="Option 1"
+        checked={radioValue === '1'}
+        onChange={(event) => setRadioValue(event.target.value)}
+      />
+      <RadioButton
+        id="radio-default-2"
+        name="radio-default"
+        value="2"
+        label="Option 2"
+        checked={radioValue === '2'}
+        onChange={(event) => setRadioValue(event.target.value)}
+      />
+    </SelectionGroup>
+  );
+};
 
-export const Selected = () => <RadioButton id="radio2" label="Label" checked />;
+export const Selected = () => {
+  const [radioValue, setRadioValue] = useState('1');
+  return (
+    <SelectionGroup label="Label">
+      <RadioButton
+        id="radio-selected-1"
+        name="radio-selected"
+        value="1"
+        label="Option 1"
+        checked={radioValue === '1'}
+        onChange={(event) => setRadioValue(event.target.value)}
+      />
+      <RadioButton
+        id="radio-selected-2"
+        name="radio-selected"
+        value="2"
+        label="Option 2"
+        checked={radioValue === '2'}
+        onChange={(event) => setRadioValue(event.target.value)}
+      />
+    </SelectionGroup>
+  );
+};
 
-export const Disabled = () => <RadioButton id="radio3" label="Label" disabled />;
+export const Disabled = () => (
+  <SelectionGroup label="Label">
+    <RadioButton id="radio-disabled-1" name="radio-disabled" value="1" label="Option 1" disabled />
+    <RadioButton id="radio-disabled-2" name="radio-disabled" value="2" label="Option 2" disabled />
+  </SelectionGroup>
+);
 
-export const SelectedDisabled = () => <RadioButton id="radio4" label="Label" checked disabled />;
+export const SelectedDisabled = () => (
+  <SelectionGroup label="Label">
+    <RadioButton
+      id="radio-selected-disabled-1"
+      name="radio-selected-disabled"
+      value="1"
+      label="Option 1"
+      checked
+      disabled
+    />
+    <RadioButton id="radio-selected-disabled-2" name="radio-selected-disabled" value="2" label="Option 2" disabled />
+  </SelectionGroup>
+);
 SelectedDisabled.storyName = 'Selected & disabled';
 
 export const Custom = () => {
   const [radioValue, setRadioValue] = useState('');
-  const options = ['foo', 'bar'];
+  const options = ['1', '2'];
 
   const customStyles = {
     '--size': '36px',
@@ -47,28 +109,52 @@ export const Custom = () => {
   } as React.CSSProperties;
 
   return (
-    <>
+    <SelectionGroup label="Label">
       {options.map((option) => (
         <RadioButton
-          key={`radio-${option}`}
-          id={`radio-${option}`}
+          key={`radio-custom-${option}`}
+          id={`radio-custom-${option}`}
+          name="radio-custom"
           value={option}
-          label="Label"
+          label={`Option ${option}`}
           style={customStyles}
           checked={radioValue === option}
-          onChange={(event) => setRadioValue((event.target as HTMLInputElement).value)}
+          onChange={(event) => setRadioValue(event.target.value)}
         />
       ))}
-    </>
+    </SelectionGroup>
   );
 };
 Custom.storyName = 'With custom styles';
 
-export const WithHelperText = () => <RadioButton id="radio-with-helper" label="Label" helperText="Assistive text" />;
+export const WithHelperText = () => {
+  const [radioValue, setRadioValue] = useState('');
+  return (
+    <SelectionGroup label="Label">
+      <RadioButton
+        id="radio-with-helper-1"
+        name="radio-with-helper"
+        value="1"
+        label="Option 1"
+        helperText="Assistive text"
+        checked={radioValue === '1'}
+        onChange={(event) => setRadioValue(event.target.value)}
+      />
+      <RadioButton
+        id="radio-with-helper-2"
+        name="radio-with-helper"
+        value="2"
+        label="Option 2"
+        checked={radioValue === '2'}
+        onChange={(event) => setRadioValue(event.target.value)}
+      />
+    </SelectionGroup>
+  );
+};
 
 export const Playground = (args: RadioButtonProps & Record<string, string>) => {
   const [radioValue, setRadioValue] = useState('');
-  const options = ['foo', 'bar', 'baz'];
+  const options = ['1', '2', '3'];
 
   const styles = {
     '--size': `${args.size}px`,
@@ -99,19 +185,40 @@ export const Playground = (args: RadioButtonProps & Record<string, string>) => {
 
   return (
     <>
-      {options.map((option) => (
+      <SelectionGroup label="Label">
+        {options.map((option) => (
+          <RadioButton
+            key={`radio-playground-${option}`}
+            id={`radio-playground-${option}`}
+            name="radio-playground"
+            value={option}
+            label={`Option ${option}`}
+            style={styles}
+            checked={radioValue === option}
+            onChange={(event) => setRadioValue(event.target.value)}
+          />
+        ))}
+      </SelectionGroup>
+      <br />
+      <SelectionGroup label="Disabled">
         <RadioButton
-          key={`radio-${option}`}
-          id={`radio-${option}`}
-          value={option}
-          label="Label"
+          id="radio-playground-disabled-1"
+          name="radio-playground-disabled"
+          value="1"
+          label="Option 1"
           style={styles}
-          checked={radioValue === option}
-          onChange={(event) => setRadioValue((event.target as HTMLInputElement).value)}
+          disabled
         />
-      ))}
-      <RadioButton id="radio4" label="Label" style={styles} disabled />
-      <RadioButton id="radio5" label="Label" style={styles} disabled checked />
+        <RadioButton
+          id="radio-playground-disabled-2"
+          name="radio-playground-disabled"
+          value="2"
+          label="Option 2"
+          style={styles}
+          disabled
+          checked
+        />
+      </SelectionGroup>
     </>
   );
 };

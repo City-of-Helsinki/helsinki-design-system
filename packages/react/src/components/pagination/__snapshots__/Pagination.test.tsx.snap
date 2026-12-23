@@ -25,7 +25,7 @@ exports[`<Pagination /> spec renders the component 1`] = `
         data-testid="hds-pagination-previous-button"
         type="button"
       >
-        <div
+        <span
           aria-hidden="true"
           class="icon"
         >
@@ -44,7 +44,7 @@ exports[`<Pagination /> spec renders the component 1`] = `
               fill-rule="evenodd"
             />
           </svg>
-        </div>
+        </span>
         <span>
           Previous
         </span>
@@ -130,7 +130,7 @@ exports[`<Pagination /> spec renders the component 1`] = `
         <span>
           Next
         </span>
-        <div
+        <span
           aria-hidden="true"
           class="icon"
         >
@@ -149,7 +149,7 @@ exports[`<Pagination /> spec renders the component 1`] = `
               fill-rule="evenodd"
             />
           </svg>
-        </div>
+        </span>
       </button>
     </nav>
   </div>
@@ -183,7 +183,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
         data-testid="hds-pagination-previous-button"
         type="button"
       >
-        <div
+        <span
           aria-hidden="true"
           class="icon"
         >
@@ -202,7 +202,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
               fill-rule="evenodd"
             />
           </svg>
-        </div>
+        </span>
         <span>
           Previous
         </span>
@@ -270,7 +270,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
         <span>
           Next
         </span>
-        <div
+        <span
           aria-hidden="true"
           class="icon"
         >
@@ -289,7 +289,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
               fill-rule="evenodd"
             />
           </svg>
-        </div>
+        </span>
       </button>
     </nav>
   </div>
@@ -321,7 +321,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
         data-testid="hds-pagination-previous-button"
         type="button"
       >
-        <div
+        <span
           aria-hidden="true"
           class="icon"
         >
@@ -340,7 +340,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
               fill-rule="evenodd"
             />
           </svg>
-        </div>
+        </span>
         <span>
           Previous
         </span>
@@ -432,7 +432,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
         <span>
           Next
         </span>
-        <div
+        <span
           aria-hidden="true"
           class="icon"
         >
@@ -451,7 +451,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
               fill-rule="evenodd"
             />
           </svg>
-        </div>
+        </span>
       </button>
     </nav>
   </div>
@@ -483,7 +483,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
         data-testid="hds-pagination-previous-button"
         type="button"
       >
-        <div
+        <span
           aria-hidden="true"
           class="icon"
         >
@@ -502,7 +502,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
               fill-rule="evenodd"
             />
           </svg>
-        </div>
+        </span>
         <span>
           Previous
         </span>
@@ -614,7 +614,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
         <span>
           Next
         </span>
-        <div
+        <span
           aria-hidden="true"
           class="icon"
         >
@@ -633,7 +633,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
               fill-rule="evenodd"
             />
           </svg>
-        </div>
+        </span>
       </button>
     </nav>
   </div>
@@ -665,7 +665,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
         data-testid="hds-pagination-previous-button"
         type="button"
       >
-        <div
+        <span
           aria-hidden="true"
           class="icon"
         >
@@ -684,7 +684,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
               fill-rule="evenodd"
             />
           </svg>
-        </div>
+        </span>
         <span>
           Previous
         </span>
@@ -818,7 +818,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
         <span>
           Next
         </span>
-        <div
+        <span
           aria-hidden="true"
           class="icon"
         >
@@ -837,7 +837,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
               fill-rule="evenodd"
             />
           </svg>
-        </div>
+        </span>
       </button>
     </nav>
   </div>
@@ -869,7 +869,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
         data-testid="hds-pagination-previous-button"
         type="button"
       >
-        <div
+        <span
           aria-hidden="true"
           class="icon"
         >
@@ -888,7 +888,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
               fill-rule="evenodd"
             />
           </svg>
-        </div>
+        </span>
         <span>
           Previous
         </span>
@@ -1044,7 +1044,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
         <span>
           Next
         </span>
-        <div
+        <span
           aria-hidden="true"
           class="icon"
         >
@@ -1063,7 +1063,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
               fill-rule="evenodd"
             />
           </svg>
-        </div>
+        </span>
       </button>
     </nav>
   </div>
@@ -1095,7 +1095,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
         data-testid="hds-pagination-previous-button"
         type="button"
       >
-        <div
+        <span
           aria-hidden="true"
           class="icon"
         >
@@ -1114,7 +1114,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
               fill-rule="evenodd"
             />
           </svg>
-        </div>
+        </span>
         <span>
           Previous
         </span>
@@ -1292,7 +1292,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
         <span>
           Next
         </span>
-        <div
+        <span
           aria-hidden="true"
           class="icon"
         >
@@ -1311,7 +1311,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
               fill-rule="evenodd"
             />
           </svg>
-        </div>
+        </span>
       </button>
     </nav>
   </div>
@@ -1343,7 +1343,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
         data-testid="hds-pagination-previous-button"
         type="button"
       >
-        <div
+        <span
           aria-hidden="true"
           class="icon"
         >
@@ -1362,7 +1362,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
               fill-rule="evenodd"
             />
           </svg>
-        </div>
+        </span>
         <span>
           Previous
         </span>
@@ -1426,7 +1426,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
         <span>
           Next
         </span>
-        <div
+        <span
           aria-hidden="true"
           class="icon"
         >
@@ -1445,7 +1445,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
               fill-rule="evenodd"
             />
           </svg>
-        </div>
+        </span>
       </button>
     </nav>
   </div>
@@ -1477,7 +1477,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
         data-testid="hds-pagination-previous-button"
         type="button"
       >
-        <div
+        <span
           aria-hidden="true"
           class="icon"
         >
@@ -1496,7 +1496,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
               fill-rule="evenodd"
             />
           </svg>
-        </div>
+        </span>
         <span>
           Previous
         </span>
@@ -1582,7 +1582,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
         <span>
           Next
         </span>
-        <div
+        <span
           aria-hidden="true"
           class="icon"
         >
@@ -1601,7 +1601,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
               fill-rule="evenodd"
             />
           </svg>
-        </div>
+        </span>
       </button>
     </nav>
   </div>
@@ -1633,7 +1633,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
         data-testid="hds-pagination-previous-button"
         type="button"
       >
-        <div
+        <span
           aria-hidden="true"
           class="icon"
         >
@@ -1652,7 +1652,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
               fill-rule="evenodd"
             />
           </svg>
-        </div>
+        </span>
         <span>
           Previous
         </span>
@@ -1760,7 +1760,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
         <span>
           Next
         </span>
-        <div
+        <span
           aria-hidden="true"
           class="icon"
         >
@@ -1779,7 +1779,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
               fill-rule="evenodd"
             />
           </svg>
-        </div>
+        </span>
       </button>
     </nav>
   </div>
@@ -1811,7 +1811,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
         data-testid="hds-pagination-previous-button"
         type="button"
       >
-        <div
+        <span
           aria-hidden="true"
           class="icon"
         >
@@ -1830,7 +1830,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
               fill-rule="evenodd"
             />
           </svg>
-        </div>
+        </span>
         <span>
           Previous
         </span>
@@ -1960,7 +1960,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
         <span>
           Next
         </span>
-        <div
+        <span
           aria-hidden="true"
           class="icon"
         >
@@ -1979,7 +1979,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
               fill-rule="evenodd"
             />
           </svg>
-        </div>
+        </span>
       </button>
     </nav>
   </div>
@@ -2011,7 +2011,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
         data-testid="hds-pagination-previous-button"
         type="button"
       >
-        <div
+        <span
           aria-hidden="true"
           class="icon"
         >
@@ -2030,7 +2030,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
               fill-rule="evenodd"
             />
           </svg>
-        </div>
+        </span>
         <span>
           Previous
         </span>
@@ -2182,7 +2182,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
         <span>
           Next
         </span>
-        <div
+        <span
           aria-hidden="true"
           class="icon"
         >
@@ -2201,7 +2201,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
               fill-rule="evenodd"
             />
           </svg>
-        </div>
+        </span>
       </button>
     </nav>
   </div>
@@ -2233,7 +2233,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
         data-testid="hds-pagination-previous-button"
         type="button"
       >
-        <div
+        <span
           aria-hidden="true"
           class="icon"
         >
@@ -2252,7 +2252,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
               fill-rule="evenodd"
             />
           </svg>
-        </div>
+        </span>
         <span>
           Previous
         </span>
@@ -2426,7 +2426,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
         <span>
           Next
         </span>
-        <div
+        <span
           aria-hidden="true"
           class="icon"
         >
@@ -2445,7 +2445,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
               fill-rule="evenodd"
             />
           </svg>
-        </div>
+        </span>
       </button>
     </nav>
   </div>
@@ -2477,7 +2477,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
         data-testid="hds-pagination-previous-button"
         type="button"
       >
-        <div
+        <span
           aria-hidden="true"
           class="icon"
         >
@@ -2496,7 +2496,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
               fill-rule="evenodd"
             />
           </svg>
-        </div>
+        </span>
         <span>
           Previous
         </span>
@@ -2564,7 +2564,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
         <span>
           Next
         </span>
-        <div
+        <span
           aria-hidden="true"
           class="icon"
         >
@@ -2583,7 +2583,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
               fill-rule="evenodd"
             />
           </svg>
-        </div>
+        </span>
       </button>
     </nav>
   </div>
@@ -2615,7 +2615,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
         data-testid="hds-pagination-previous-button"
         type="button"
       >
-        <div
+        <span
           aria-hidden="true"
           class="icon"
         >
@@ -2634,7 +2634,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
               fill-rule="evenodd"
             />
           </svg>
-        </div>
+        </span>
         <span>
           Previous
         </span>
@@ -2724,7 +2724,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
         <span>
           Next
         </span>
-        <div
+        <span
           aria-hidden="true"
           class="icon"
         >
@@ -2743,7 +2743,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
               fill-rule="evenodd"
             />
           </svg>
-        </div>
+        </span>
       </button>
     </nav>
   </div>
@@ -2775,7 +2775,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
         data-testid="hds-pagination-previous-button"
         type="button"
       >
-        <div
+        <span
           aria-hidden="true"
           class="icon"
         >
@@ -2794,7 +2794,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
               fill-rule="evenodd"
             />
           </svg>
-        </div>
+        </span>
         <span>
           Previous
         </span>
@@ -2906,7 +2906,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
         <span>
           Next
         </span>
-        <div
+        <span
           aria-hidden="true"
           class="icon"
         >
@@ -2925,7 +2925,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
               fill-rule="evenodd"
             />
           </svg>
-        </div>
+        </span>
       </button>
     </nav>
   </div>
@@ -2957,7 +2957,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
         data-testid="hds-pagination-previous-button"
         type="button"
       >
-        <div
+        <span
           aria-hidden="true"
           class="icon"
         >
@@ -2976,7 +2976,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
               fill-rule="evenodd"
             />
           </svg>
-        </div>
+        </span>
         <span>
           Previous
         </span>
@@ -3110,7 +3110,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
         <span>
           Next
         </span>
-        <div
+        <span
           aria-hidden="true"
           class="icon"
         >
@@ -3129,7 +3129,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
               fill-rule="evenodd"
             />
           </svg>
-        </div>
+        </span>
       </button>
     </nav>
   </div>
@@ -3161,7 +3161,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
         data-testid="hds-pagination-previous-button"
         type="button"
       >
-        <div
+        <span
           aria-hidden="true"
           class="icon"
         >
@@ -3180,7 +3180,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
               fill-rule="evenodd"
             />
           </svg>
-        </div>
+        </span>
         <span>
           Previous
         </span>
@@ -3336,7 +3336,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
         <span>
           Next
         </span>
-        <div
+        <span
           aria-hidden="true"
           class="icon"
         >
@@ -3355,7 +3355,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
               fill-rule="evenodd"
             />
           </svg>
-        </div>
+        </span>
       </button>
     </nav>
   </div>
@@ -3387,7 +3387,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
         data-testid="hds-pagination-previous-button"
         type="button"
       >
-        <div
+        <span
           aria-hidden="true"
           class="icon"
         >
@@ -3406,7 +3406,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
               fill-rule="evenodd"
             />
           </svg>
-        </div>
+        </span>
         <span>
           Previous
         </span>
@@ -3584,7 +3584,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
         <span>
           Next
         </span>
-        <div
+        <span
           aria-hidden="true"
           class="icon"
         >
@@ -3603,7 +3603,7 @@ exports[`<Pagination /> spec should render pagination correctly with different s
               fill-rule="evenodd"
             />
           </svg>
-        </div>
+        </span>
       </button>
     </nav>
   </div>
@@ -3637,7 +3637,7 @@ exports[`<Pagination /> spec should return only first page when page count is 1 
         disabled=""
         type="button"
       >
-        <div
+        <span
           aria-hidden="true"
           class="icon"
         >
@@ -3656,7 +3656,7 @@ exports[`<Pagination /> spec should return only first page when page count is 1 
               fill-rule="evenodd"
             />
           </svg>
-        </div>
+        </span>
         <span>
           Previous
         </span>
@@ -3686,7 +3686,7 @@ exports[`<Pagination /> spec should return only first page when page count is 1 
         <span>
           Next
         </span>
-        <div
+        <span
           aria-hidden="true"
           class="icon"
         >
@@ -3705,7 +3705,7 @@ exports[`<Pagination /> spec should return only first page when page count is 1 
               fill-rule="evenodd"
             />
           </svg>
-        </div>
+        </span>
       </button>
     </nav>
   </div>
