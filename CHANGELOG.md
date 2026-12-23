@@ -43,8 +43,7 @@ Changes that are not related to specific components
 - [DateInput] Escape closes the date picker and returns focus to the button that opened it. The Escape key press does not close a dialog that contains the date input.
 - [DateInput] When the input has a clear button, closing the date picker returns focus to the button that opened it instead of the clear button.
 - [DateInput] The date picker's month change announcement puts the month and year inside the alert, so screen readers read it.
-- [Link] Numbers in the link text are kept in the aria-label of an external link.
-- [Link] The aria-label of an external link that opens in a new tab includes the visible new-tab text, so screen readers tell that the link opens in a new tab.
+- [Link] An external link no longer gets a generated `aria-label`, which replaced the link text and hid the new-tab text from screen readers. Instead, the external link icon has the `openInExternalDomainAriaLabel` text as its `aria-label`, so screen readers read the whole link text and then the icon. An `aria-label` given to an external link is used as is, without the external-site text.
 - [Notification] Toast and invisible notifications set `role="alert"` on the notification content instead of the whole notification, so screen readers no longer read the close button's name as part of the alert. An `aria-live` prop is set on that alert too.
 - [Select] Moving between options with the keyboard no longer scrolls the page.
 - [Tooltip] The tooltip closes only when focus moves to an element outside it. It no longer closes when a screen reader moves into its content, when the user clicks its text, or when the user tabs to a link inside it.

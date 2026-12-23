@@ -3,7 +3,6 @@
 exports[`<Link /> spec external link that is opened in to a new tab should not have any basic accessibility issues 1`] = `
 <DocumentFragment>
   <a
-    aria-label="Test link (avautuu uudessa välilehdessä). Siirtyy toiseen sivustoon."
     class="link hasIconEnd"
     href="https://hds.hel.fi"
     rel="noopener"
@@ -16,12 +15,11 @@ exports[`<Link /> spec external link that is opened in to a new tab should not h
        (avautuu uudessa välilehdessä)
     </span>
     <div
-      aria-hidden="true"
       style="display: contents;"
     >
       <svg
-        aria-hidden="true"
-        aria-label="link-external"
+        aria-hidden="false"
+        aria-label="Siirtyy toiseen sivustoon."
         class="icon small"
         role="img"
         viewBox="0 0 24 24"
