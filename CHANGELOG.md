@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [6.X.X] - Month, XX, 202X
+## [6.0.10] - December, 23, 2026
 
 ### Workspace
 
@@ -16,18 +16,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### React
 
-#### Breaking
-
-- [Component] What are the breaking changes?
-
 #### Added
 
 - [TextInput] `buttonAriaHasPopup` prop sets `aria-haspopup` on the button, so screen readers can tell what the button opens.
 - [StepByStep] New `stepHeaderLevel` prop for the heading level of the step titles.
 
 #### Changed
-
-Changes that are not related to specific components
 
 - [StepByStep] When any step has a description, buttons or links, the step titles are headings one level below `headerLevel` instead of paragraphs, so that screen readers present the step content under its title.
 
@@ -59,17 +53,7 @@ Changes that are not related to specific components
 
 ### Core
 
-#### Breaking
-
-- [Component] What are the breaking changes?
-
-#### Added
-
-- [Component] What is added?
-
 #### Changed
-
-Changes that are not related to specific components
 
 - [StepByStep] The Storybook examples use `h3` headings for the step titles.
 
@@ -89,17 +73,7 @@ Changes that are not related to specific components
 
 ### Documentation
 
-#### Breaking
-
-- [Component] What are the breaking changes?
-
-#### Added
-
-- [Component] What is added?
-
 #### Changed
-
-Changes that are not related to specific components
 
 - [RadioButton] The usage and accessibility guidelines say that radio buttons are always used in a selection group with the same `name`, and why.
 - [StepByStep] The accessibility guidelines say when the step titles should be headings, and the core HTML examples use `h3` headings for the step titles.
@@ -120,66 +94,6 @@ Changes that are not related to specific components
 - [Front page] The structure graph is a plain image, not a link to the image file.
 - [Notification] The accessibility guidelines say that the title must convey the type of the notification without the icon, and recommend describing the type in the name of the notification (`notificationAriaLabel` in React, `aria-label` in Core) in the language of the page.
 - [Typography] The heading examples do not have an `aria-label`, which had no effect on an element without a role. The Heading XXS example text is spelled correctly.
-
-### Figma
-
-#### Breaking
-
-- [Component] What are the breaking changes?
-
-#### Added
-
-- [Component] What is added?
-
-#### Changed
-
-Changes that are not related to specific components
-
-- [Component] What has been changed
-
-#### Fixed
-
-- [Component] What bugs/typos are fixed?
-
-### Icon kit
-
-#### Breaking
-
-- [Component] What are the breaking changes?
-
-#### Added
-
-- [Component] What is added?
-
-#### Changed
-
-Changes that are not related to specific components
-
-- [Component] What has been changed
-
-#### Fixed
-
-- [Component] What bugs/typos are fixed?
-
-### Hds-js
-
-#### Breaking
-
-- [Component] What are the breaking changes?
-
-#### Added
-
-- [Component] What is added?
-
-#### Changed
-
-Changes that are not related to specific components
-
-- [Component] What has been changed
-
-#### Fixed
-
-- [Component] What bugs/typos are fixed?
 
 ## [6.0.9] - November, 26, 2026
 
