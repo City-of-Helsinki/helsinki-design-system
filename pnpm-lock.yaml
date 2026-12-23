@@ -287,7 +287,7 @@ importers:
   packages/core:
     dependencies:
       hds-design-tokens:
-        specifier: 6.0.9
+        specifier: 6.0.10
         version: link:../design-tokens
     devDependencies:
       '@babel/core':
@@ -450,7 +450,7 @@ importers:
         specifier: ^16.14.2
         version: 16.14.2
       hds-core:
-        specifier: 6.0.9
+        specifier: 6.0.10
         version: link:../core
       jwt-decode:
         specifier: ^3.1.2
@@ -640,7 +640,7 @@ importers:
         specifier: ^6.2.5
         version: 6.2.5
       hds-design-tokens:
-        specifier: 6.0.9
+        specifier: 6.0.10
         version: link:../design-tokens
       identity-obj-proxy:
         specifier: 3.0.0
@@ -787,13 +787,13 @@ importers:
         specifier: 5.16.0
         version: 5.16.0(61d172aa25b4d22177c643b5845941a4)
       hds-core:
-        specifier: 6.0.9
+        specifier: 6.0.10
         version: link:../packages/core
       hds-design-tokens:
-        specifier: 6.0.9
+        specifier: 6.0.10
         version: link:../packages/design-tokens
       hds-react:
-        specifier: 6.0.9
+        specifier: 6.0.10
         version: link:../packages/react
       html-validate:
         specifier: 6.5.0
