@@ -1,6 +1,7 @@
 /* eslint-disable react/forbid-component-props */
-import React, { HTMLAttributes } from 'react';
-import { getAllByText, render } from '@testing-library/react';
+import React, { HTMLAttributes, useState } from 'react';
+import { getAllByText, render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { axe } from 'jest-axe';
 
 import { Pagination, PaginationProps } from './Pagination';
@@ -199,5 +200,101 @@ describe('<Pagination /> spec', () => {
       />,
     );
     expect(queryByText('Opened page 5')).toBeInTheDocument();
+  });
+
+  describe('focus after the previous and next buttons', () => {
+    const ControlledPagination = ({
+      initialPageIndex,
+      resetPageIndex = 0,
+      rejectChanges = false,
+    }: {
+      initialPageIndex: number;
+      resetPageIndex?: number;
+      rejectChanges?: boolean;
+    }) => {
+      const [pageIndex, setPageIndex] = useState(initialPageIndex);
+      return (
+        <>
+          <button type="button" onClick={() => setPageIndex(resetPageIndex)}>
+            Reset
+          </button>
+          <Pagination
+            onChange={(event, index) => {
+              event.preventDefault();
+              if (!rejectChanges) {
+                setPageIndex(index);
+              }
+            }}
+            paginationAriaLabel="Pagination"
+            pageCount={10}
+            pageIndex={pageIndex}
+            pageHref={() => '#'}
+            language="en"
+          />
+        </>
+      );
+    };
+    const getCurrentPageItem = () => document.querySelector('[aria-current="page"]');
+
+    it('moves focus to the current page when the next button becomes disabled', async () => {
+      render(<ControlledPagination initialPageIndex={8} />);
+      const nextButton = screen.getByRole('button', { name: 'Next' });
+      await userEvent.click(nextButton);
+      expect(nextButton).toBeDisabled();
+      expect(getCurrentPageItem()).toHaveTextContent('10');
+      expect(getCurrentPageItem()).toHaveFocus();
+    });
+
+    it('moves focus to the current page when the previous button becomes disabled', async () => {
+      render(<ControlledPagination initialPageIndex={1} />);
+      const previousButton = screen.getByRole('button', { name: 'Previous' });
+      await userEvent.click(previousButton);
+      expect(previousButton).toBeDisabled();
+      expect(getCurrentPageItem()).toHaveTextContent('1');
+      expect(getCurrentPageItem()).toHaveFocus();
+    });
+
+    it('keeps focus on the button when it stays enabled', async () => {
+      render(<ControlledPagination initialPageIndex={3} />);
+      const nextButton = screen.getByRole('button', { name: 'Next' });
+      const previousButton = screen.getByRole('button', { name: 'Previous' });
+      await userEvent.click(nextButton);
+      expect(nextButton).toHaveFocus();
+      await userEvent.click(previousButton);
+      expect(previousButton).toHaveFocus();
+    });
+
+    it('moves focus to the current page when the same page link is clicked again after an external page change', async () => {
+      render(<ControlledPagination initialPageIndex={0} />);
+      await userEvent.click(screen.getByRole('link', { name: 'Page 5' }));
+      expect(getCurrentPageItem()).toHaveTextContent('5');
+      expect(getCurrentPageItem()).toHaveFocus();
+      await userEvent.click(screen.getByRole('button', { name: 'Reset' }));
+      await userEvent.click(screen.getByRole('link', { name: 'Page 5' }));
+      expect(getCurrentPageItem()).toHaveTextContent('5');
+      expect(getCurrentPageItem()).toHaveFocus();
+    });
+
+    it('moves focus to the current page when the next button becomes disabled again after an external page change', async () => {
+      render(<ControlledPagination initialPageIndex={8} resetPageIndex={8} />);
+      const nextButton = screen.getByRole('button', { name: 'Next' });
+      await userEvent.click(nextButton);
+      expect(getCurrentPageItem()).toHaveFocus();
+      await userEvent.click(screen.getByRole('button', { name: 'Reset' }));
+      await userEvent.click(nextButton);
+      expect(nextButton).toBeDisabled();
+      expect(getCurrentPageItem()).toHaveTextContent('10');
+      expect(getCurrentPageItem()).toHaveFocus();
+    });
+
+    it('does not move focus from another control when a rejected page change is later made from outside', async () => {
+      render(<ControlledPagination initialPageIndex={8} resetPageIndex={9} rejectChanges />);
+      await userEvent.click(screen.getByRole('button', { name: 'Next' }));
+      expect(getCurrentPageItem()).toHaveTextContent('9');
+      const resetButton = screen.getByRole('button', { name: 'Reset' });
+      await userEvent.click(resetButton);
+      expect(getCurrentPageItem()).toHaveTextContent('10');
+      expect(resetButton).toHaveFocus();
+    });
   });
 });

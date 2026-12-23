@@ -47,9 +47,9 @@ import { NumberInput } from 'hds-react';
   <div class="hds-text-input">
     <label for="core-default" class="hds-text-input__label"> Total compensation (€) </label>
     <div class="hds-text-input__input-wrapper">
-      <input id="core-default" value="1000" class="hds-text-input__input" type="number" placeholder="Placeholder" />
+      <input id="core-default" aria-describedby="core-default-helper" value="1000" class="hds-text-input__input" type="number" placeholder="Placeholder" />
     </div>
-    <span class="hds-text-input__helper-text">Assistive text</span>
+    <span id="core-default-helper" class="hds-text-input__helper-text">Assistive text</span>
   </div>
 
   <div class="hds-text-input" style="margin-top:var(--spacing-s);">
@@ -57,6 +57,7 @@ import { NumberInput } from 'hds-react';
     <div class="hds-text-input__input-wrapper">
       <input
         id="core-disabled"
+        aria-describedby="core-disabled-helper"
         value="1000"
         class="hds-text-input__input"
         type="number"
@@ -64,7 +65,7 @@ import { NumberInput } from 'hds-react';
         disabled
       />
     </div>
-    <span class="hds-text-input__helper-text">Assistive text</span>
+    <span id="core-disabled-helper" class="hds-text-input__helper-text">Assistive text</span>
   </div>
 </div>
 ```
@@ -94,9 +95,9 @@ import { NumberInput } from 'hds-react';
 <div class="hds-text-input" style="max-width:320px;">
   <label for="core-stepper" class="hds-text-input__label"> Number of attendees </label>
   <div class="hds-text-input__input-wrapper">
-    <input id="core-stepper" value="5" class="hds-text-input__input" type="number" step="1" placeholder="Placeholder" />
+    <input id="core-stepper" aria-describedby="core-stepper-helper" value="5" class="hds-text-input__input" type="number" step="1" placeholder="Placeholder" />
   </div>
-  <span class="hds-text-input__helper-text">Assistive text</span>
+  <span id="core-stepper-helper" class="hds-text-input__helper-text">Assistive text</span>
 </div>
 ```
 
@@ -129,6 +130,7 @@ import { NumberInput } from 'hds-react';
   <div class="hds-text-input__input-wrapper">
     <input
       id="core-stepper-minmax"
+      aria-describedby="core-stepper-minmax-helper"
       value="3"
       class="hds-text-input__input"
       type="number"
@@ -139,7 +141,7 @@ import { NumberInput } from 'hds-react';
       required
     />
   </div>
-  <span class="hds-text-input__helper-text">At least 3 attendees are required</span>
+  <span id="core-stepper-minmax-helper" class="hds-text-input__helper-text">At least 3 attendees are required</span>
 </div>
 ```
 

@@ -1,4 +1,4 @@
-import React, { isValidElement } from 'react';
+import React, { isValidElement, useEffect } from 'react';
 import PropTypes from 'prop-types';
 import { navigate } from 'gatsby';
 import { Tabs } from 'hds-react';
@@ -19,8 +19,32 @@ const pageTabListComponentName = 'PageTabList';
 const pageTabPanelComponentName = 'PageTabPanel';
 const pageTabComponentName = 'PageTab';
 
+const trimTrailingSlash = (path) => path.replace(/\/+$/, '') || '/';
+
+// Each tab is a separate page, so selecting one navigates and Gatsby moves focus to the top of the new page.
+// The path of the page a tab navigated to is kept here, so that the page can move focus back to its selected tab.
+let pathToFocusTabOn = null;
+
 const PageTabs = ({ pageContext, children }) => {
   const slug = pageContext.frontmatter.slug;
+
+  useEffect(() => {
+    // Gatsby renders every started navigation, so a page loaded by an earlier tab click can render before
+    // the page of a later one. Only the page the target points to clears it, so the later page still gets the focus.
+    if (pathToFocusTabOn === null || pathToFocusTabOn !== trimTrailingSlash(slug)) {
+      return undefined;
+    }
+    pathToFocusTabOn = null;
+    // Gatsby's router focuses its page wrapper in an effect of a parent component, which runs after this one.
+    // The timeout lets that happen first, so the selected tab gets the focus.
+    const timeout = setTimeout(() => {
+      const selectedTab = document.querySelector('.page-tabs-list [role="tab"][aria-selected="true"]');
+      if (selectedTab) {
+        selectedTab.focus();
+      }
+    }, 0);
+    return () => clearTimeout(timeout);
+  }, [slug]);
 
   const mdxChildren = Array.isArray(children) ? children : [children];
 
@@ -38,10 +62,17 @@ const PageTabs = ({ pageContext, children }) => {
   return (
     <Tabs initiallyActiveTab={activeIndex}>
       <Tabs.TabList className="page-tabs-list">
-        {tabs.map((tab) => (
+        {tabs.map((tab, index) => (
           <Tabs.Tab
             key={tab.props.href}
-            onClick={() => navigate(`${tab.props.href === '/' ? rootPath : rootPath + tab.props.href}`)}
+            onClick={() => {
+              const path = tab.props.href === '/' ? rootPath : rootPath + tab.props.href;
+              if (index !== activeIndex) {
+                pathToFocusTabOn = trimTrailingSlash(path);
+              }
+              // The state tells shouldUpdateScroll in gatsby-browser.js to keep the scroll position.
+              navigate(path, { state: { pageTabNavigation: true } });
+            }}
           >
             {stripParagraphAsFirstChild(tab.props.children)}
           </Tabs.Tab>

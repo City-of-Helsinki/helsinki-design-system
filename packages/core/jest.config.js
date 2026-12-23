@@ -151,7 +151,7 @@ module.exports = {
 
   // The glob patterns Jest uses to detect test files
   // testMatch: ['./src/**/?(*.)+(spec|test).[tj]s?(x)'],
-  testMatch: ['**/scripts/scss.test.js'],
+  testMatch: ['**/scripts/scss.test.js', '**/scripts/minify.test.js'],
 
   // An array of regexp pattern strings that are matched against all test paths, matched tests are skipped
   testPathIgnorePatterns: ['/node_modules/'],

@@ -34,4 +34,34 @@ describe('<SelectionGroup /> spec', () => {
     const element = getByTestId(fieldSetProps['data-testid']);
     expect(getElementAttributesMisMatches(element, fieldSetProps)).toHaveLength(0);
   });
+  it('describes the group with the error and helper texts', () => {
+    const { getByRole } = render(
+      <SelectionGroup label="Choose" errorText="Select at least one" helperText="Assistive text">
+        <Checkbox id="checkbox" label="Foo" />
+      </SelectionGroup>,
+    );
+    expect(getByRole('group', { name: 'Choose' })).toHaveAccessibleDescription('Assistive text Select at least one');
+  });
+  it('uses the id prop for the text ids and keeps a custom aria-describedby', () => {
+    const { getByRole } = render(
+      <>
+        <span id="custom-description">Custom</span>
+        <SelectionGroup id="group" label="Choose" aria-describedby="custom-description" helperText="Assistive text">
+          <Checkbox id="checkbox" label="Foo" />
+        </SelectionGroup>
+      </>,
+    );
+    const group = getByRole('group', { name: 'Choose' });
+    expect(group).toHaveAttribute('id', 'group');
+    expect(group).toHaveAttribute('aria-describedby', 'custom-description group-helper');
+    expect(group).toHaveAccessibleDescription('Custom Assistive text');
+  });
+  it('does not set aria-describedby without texts', () => {
+    const { getByRole } = render(
+      <SelectionGroup label="Choose">
+        <Checkbox id="checkbox" label="Foo" />
+      </SelectionGroup>,
+    );
+    expect(getByRole('group', { name: 'Choose' })).not.toHaveAttribute('aria-describedby');
+  });
 });

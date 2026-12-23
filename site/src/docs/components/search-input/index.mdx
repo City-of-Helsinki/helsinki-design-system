@@ -83,6 +83,7 @@ export const SearchInputExample = ({ inputId }) => {
             <div class="hds-search-input__input-wrapper">
               <input
                 id="${inputId}"
+                aria-describedby="${inputId}-helper"
                 class="hds-search-input__input"
                 type="text"
                 placeholder="Placeholder text"
@@ -107,7 +108,7 @@ export const SearchInputExample = ({ inputId }) => {
                 </button>
               </div>
             </div>
-            <span class="hds-search-input__helper-text">Assistive text</span>
+            <span id="${inputId}-helper" class="hds-search-input__helper-text">Assistive text</span>
           </div>
         `,
       }}

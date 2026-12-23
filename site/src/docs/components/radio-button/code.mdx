@@ -12,67 +12,28 @@ export default ({ children, pageContext }) => <TabsLayout pageContext={pageConte
 
 ## Code
 
-### Code examples 
+### Code examples
 
 #### Default
-<Playground scope={{ RadioButton, useState }}>
+
+Radio buttons are always used in a group. Put them inside a SelectionGroup and give them the same `name`.
+
+<Playground scope={{ RadioButton, SelectionGroup, useState }}>
 
 ```jsx
-import { RadioButton } from 'hds-react';
+import { RadioButton, SelectionGroup } from 'hds-react';
 
 () => {
   const [selectedItem, setSelectedItem] = useState("2");
   const onChange = (event) => {
     setSelectedItem(event.target.value);
   };
-  return (<>
-    <RadioButton id="radio1" name="example" label="Label" value="1" checked={selectedItem === "1"} onChange={onChange}/>
-    <RadioButton id="radio2" name="example" label="Label" value="2" checked={selectedItem === "2"} onChange={onChange} />
-    <RadioButton disabled id="radio3" name="example-disabled" label="Label" value="3" checked={selectedItem === "3"} onChange={onChange}/>
-    <RadioButton id="radio4" name="example-helper" label="Label" value="4" checked={selectedItem === "4"} onChange={onChange} helperText="Helper text"/>
-  </>)
-}
-```
-
-```html
-<div>
-  <div class="hds-radio-button">
-    <input type="radio" id="radio1-core" name="example1" class="hds-radio-button__input" />
-    <label for="radio1-core"  class="hds-radio-button__label">Label</label>
-  </div>
-
-  <div class="hds-radio-button">
-    <input type="radio" id="radio2-core" name="example2" class="hds-radio-button__input" checked />
-    <label for="radio2-core"  class="hds-radio-button__label">Label</label>
-  </div>
-
-  <div class="hds-radio-button">
-    <input type="radio" id="radio3-core" name="example3" class="hds-radio-button__input" disabled />
-    <label for="radio3-core"  class="hds-radio-button__label">Label</label>
-  </div>
-</div>
-```
-
-</Playground>
-
-#### Group
-<Playground scope={{ RadioButton, SelectionGroup, useState }}>
-
-
-```jsx
-import { RadioButton, SelectionGroup } from 'hds-react';
-
-() => {
-  const [selectedItem, setSelectedItem] = useState("1");
-  const onChange = (event) => {
-    setSelectedItem(event.target.value);
-  };
   return (
-    <SelectionGroup label="Radio button group">
-      <RadioButton id="v-radio1" name="v-radio" value="1" label="Option" checked={selectedItem === "1"} onChange={onChange} />
-      <RadioButton id="v-radio2" name="v-radio" value="2" label="Option" checked={selectedItem === "2"} onChange={onChange} />
-      <RadioButton id="v-radio3" name="v-radio" value="3" label="Option" checked={selectedItem === "3"} onChange={onChange} />
-      <RadioButton id="v-radio4" name="v-radio" value="4" label="Option" checked={selectedItem === "4"} onChange={onChange} />
+    <SelectionGroup label="Label">
+      <RadioButton id="radio1" name="example" label="Option 1" value="1" checked={selectedItem === "1"} onChange={onChange} />
+      <RadioButton id="radio2" name="example" label="Option 2" value="2" checked={selectedItem === "2"} onChange={onChange} />
+      <RadioButton disabled id="radio3" name="example" label="Option 3" value="3" checked={selectedItem === "3"} onChange={onChange} />
+      <RadioButton id="radio4" name="example" label="Option 4" value="4" checked={selectedItem === "4"} onChange={onChange} helperText="Assistive text" />
     </SelectionGroup>
   );
 }
@@ -80,30 +41,31 @@ import { RadioButton, SelectionGroup } from 'hds-react';
 
 ```html
 <fieldset class="hds-selection-group">
-  <legend class="hds-selection-group__legend">Radio button group</legend>
+  <legend class="hds-selection-group__legend">Label</legend>
   <div class="hds-selection-group__items">
     <div class="hds-selection-group__item">
       <div class="hds-radio-button">
-        <input type="radio" id="v-radio1-core" name="v-radio" class="hds-radio-button__input" value="foo" checked />
-        <label for="v-radio1-core" class="hds-radio-button__label">Option</label>
+        <input type="radio" id="radio1-core" name="example-core" class="hds-radio-button__input" value="1" />
+        <label for="radio1-core" class="hds-radio-button__label">Option 1</label>
       </div>
     </div>
     <div class="hds-selection-group__item">
       <div class="hds-radio-button">
-        <input type="radio" id="v-radio2-core" name="v-radio" class="hds-radio-button__input" value="bar" />
-        <label for="v-radio2-core" class="hds-radio-button__label">Option</label>
+        <input type="radio" id="radio2-core" name="example-core" class="hds-radio-button__input" value="2" checked />
+        <label for="radio2-core" class="hds-radio-button__label">Option 2</label>
       </div>
     </div>
     <div class="hds-selection-group__item">
       <div class="hds-radio-button">
-        <input type="radio" id="v-radio3-core" name="v-radio" class="hds-radio-button__input" value="baz" />
-        <label for="v-radio3-core" class="hds-radio-button__label">Option</label>
+        <input type="radio" id="radio3-core" name="example-core" class="hds-radio-button__input" value="3" disabled />
+        <label for="radio3-core" class="hds-radio-button__label">Option 3</label>
       </div>
     </div>
     <div class="hds-selection-group__item">
       <div class="hds-radio-button">
-        <input type="radio" id="v-radio4-core" name="v-radio" class="hds-radio-button__input" value="qux" />
-        <label for="v-radio4-core" class="hds-radio-button__label">Option</label>
+        <input type="radio" id="radio4-core" name="example-core" class="hds-radio-button__input" value="4" aria-describedby="radio4-core-helper" />
+        <label for="radio4-core" class="hds-radio-button__label">Option 4</label>
+        <span id="radio4-core-helper" class="helper-text">Assistive text</span>
       </div>
     </div>
   </div>
@@ -111,7 +73,6 @@ import { RadioButton, SelectionGroup } from 'hds-react';
 ```
 
 </Playground>
-
 
 ### Packages
 | Package           | Included                                                                                        | Storybook link                                                                                                      | Source link                                                                                                                                                      |

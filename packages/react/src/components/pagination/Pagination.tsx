@@ -204,19 +204,23 @@ export const Pagination = ({
   ...rest
 }: PaginationProps) => {
   const initialPageIndex = useRef(pageIndex);
+  const containerRef = useRef<HTMLDivElement>(null);
   const activeItemRef = useRef<HTMLSpanElement>(null);
   const userSelectedIndex = useRef(-1);
   const [hasUserChangedPage, setHasUserChangedPage] = useState<boolean>(false);
 
   const onChangeWithInternalHandler = useCallback(
     (event, index, wasButtonClick = false) => {
-      // do not shift focus away from buttons
-      userSelectedIndex.current = wasButtonClick ? -1 : index;
+      // Do not shift focus away from the previous and next buttons, unless the clicked button is
+      // disabled on the new page. A disabled button loses focus, so focus is moved to the current
+      // page item instead, as after a page link click.
+      const clickedButtonBecomesDisabled = index === 0 || index === pageCount - 1;
+      userSelectedIndex.current = wasButtonClick && !clickedButtonBecomesDisabled ? -1 : index;
       if (onChange) {
         onChange(event, index);
       }
     },
-    [onChange],
+    [onChange, pageCount],
   );
 
   useEffect(() => {
@@ -228,12 +232,19 @@ export const Pagination = ({
   }, [pageIndex, hasUserChangedPage]);
 
   useEffect(() => {
-    if (userSelectedIndex.current > -1 && activeItemRef.current) {
-      // Active element changes from <a> to <span>, so focus is lost after re-render.
-      // Move it back manually
+    // Active element changes from <a> to <span>, so focus is lost after re-render.
+    // Move it back manually. The request is consumed on every page change, so a repeated
+    // selection of the same page works and a stale request cannot move focus later.
+    // Focus is not taken from another control the user has moved to in the meantime.
+    const requestedIndex = userSelectedIndex.current;
+    userSelectedIndex.current = -1;
+    const { activeElement } = document;
+    const focusIsLostOrInPagination =
+      !activeElement || activeElement === document.body || !!containerRef.current?.contains(activeElement);
+    if (requestedIndex === pageIndex && focusIsLostOrInPagination && activeItemRef.current) {
       activeItemRef.current.focus();
     }
-  }, [userSelectedIndex.current]);
+  }, [pageIndex]);
 
   const itemList = useMemo(
     () => createPaginationItemList({ pageCount, pageIndex, siblingCount }),
@@ -247,7 +258,7 @@ export const Pagination = ({
   }
 
   return (
-    <div className={styles.container}>
+    <div className={styles.container} ref={containerRef}>
       <nav
         {...rest}
         className={classNames(

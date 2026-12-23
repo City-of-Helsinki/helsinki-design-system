@@ -26,6 +26,7 @@ export default ({ children, pageContext }) => <TabsLayout pageContext={pageConte
   <div class="hds-search-input__input-wrapper">
     <input
       id="search-example"
+      aria-describedby="search-example-helper"
       class="hds-search-input__input"
       type="text"
       placeholder="Placeholder text"
@@ -77,7 +78,7 @@ export default ({ children, pageContext }) => <TabsLayout pageContext={pageConte
       </button>
     </div>
   </div>
-  <span class="hds-search-input__helper-text">Assistive text</span>
+  <span id="search-example-helper" class="hds-search-input__helper-text">Assistive text</span>
   </div>
 </div>
 ```

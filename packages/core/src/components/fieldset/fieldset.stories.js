@@ -1,5 +1,5 @@
 import './fieldset.css';
-const getHelperText = (text = 'Assistive text') => `<div class="helper-text">${text}</div>`;
+const getHelperText = (id, text = 'Assistive text') => `<div id="${id}-helper" class="helper-text">${text}</div>`;
 
 export default {
   title: 'Components/Fieldset',
@@ -16,7 +16,6 @@ const firstNameInput = `<div class='hds-text-input'>
           name='first-name'
           class='hds-text-input__input'
           type='text'
-          aria-labelledby=''
         />
       </div>
     </div>`;
@@ -77,7 +76,7 @@ export const WithBorder = () => `
 `;
 
 export const WithHelperText = () => `
-    <fieldset class='hds-fieldset'>
+    <fieldset id='fieldset-helper-text' class='hds-fieldset' aria-describedby='fieldset-helper-text-helper'>
       <legend class='hds-fieldset-legend'>
         Applicant information
       </legend>
@@ -88,6 +87,6 @@ export const WithHelperText = () => `
       <div style='margin-top: 12px'>
        ${socialSecurityNumberInput}
       </div>
-      ${getHelperText()}
+      ${getHelperText('fieldset-helper-text')}
     </fieldset>
 `;

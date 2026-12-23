@@ -1,4 +1,4 @@
-import React, { isValidElement, ReactElement } from 'react';
+import React, { isValidElement, ReactElement, useId } from 'react';
 
 import '../../styles/base.module.css';
 import styles from './SelectionGroup.module.scss';
@@ -7,6 +7,7 @@ import { RequiredIndicator } from '../../internal/required-indicator/RequiredInd
 import { Tooltip, TooltipProps } from '../tooltip';
 import { getChildrenAsArray } from '../../utils/getChildren';
 import { AllElementPropsWithoutRef } from '../../utils/elementTypings';
+import composeAriaDescribedBy from '../../utils/composeAriaDescribedBy';
 
 export type Direction = 'vertical' | 'horizontal';
 
@@ -76,17 +77,31 @@ export const SelectionGroup = ({
   tooltip,
   children,
   className,
+  id,
+  'aria-describedby': customAriaDescribedBy,
   ...fieldSetProps
 }: SelectionGroupProps) => {
+  const generatedId = useId();
+  const fieldsetId = id || `hds-selection-group-${generatedId}`;
   const childElements = getChildrenAsArray(children);
   const labelAndToolTipProps = {
     label,
     required,
     tooltip,
   };
+  // Link the error and helper texts so screen readers read them when the user enters the group.
+  const ariaDescribedBy =
+    [customAriaDescribedBy, composeAriaDescribedBy(fieldsetId, helperText, errorText, undefined, undefined)]
+      .filter(Boolean)
+      .join(' ') || undefined;
 
   return (
-    <fieldset className={classNames(styles.selectionGroup, className)} {...fieldSetProps}>
+    <fieldset
+      className={classNames(styles.selectionGroup, className)}
+      id={id}
+      aria-describedby={ariaDescribedBy}
+      {...fieldSetProps}
+    >
       <LegendAndToolTip {...labelAndToolTipProps} />
       <div className={classNames(styles.items, styles[direction])}>
         {childElements.map(
@@ -98,8 +113,16 @@ export const SelectionGroup = ({
             ),
         )}
       </div>
-      {errorText && <div className={styles.errorText}>{errorText}</div>}
-      {helperText && <div className={styles.helperText}>{helperText}</div>}
+      {errorText && (
+        <div className={styles.errorText} id={`${fieldsetId}-error`}>
+          {errorText}
+        </div>
+      )}
+      {helperText && (
+        <div className={styles.helperText} id={`${fieldsetId}-helper`}>
+          {helperText}
+        </div>
+      )}
     </fieldset>
   );
 };

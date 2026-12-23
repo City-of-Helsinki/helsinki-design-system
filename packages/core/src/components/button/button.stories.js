@@ -139,7 +139,7 @@ export const IconsWithClasses = () => `
 
 export const Loading = () => `
   <button disabled type="button" class="hds-button hds-button--clear" style="cursor: wait;">
-    <div class="hds-loading-spinner hds-loading-spinner--small">
+    <div aria-hidden="true" class="hds-loading-spinner hds-loading-spinner--small">
       <div></div>
       <div></div>
       <div></div>

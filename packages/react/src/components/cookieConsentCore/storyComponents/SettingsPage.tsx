@@ -11,7 +11,10 @@ export const SettingsPage = (props: CreateProps) => {
   };
 
   useEffect(() => {
-    CookieConsentCore.create(props.siteSettings, options);
+    CookieConsentCore.create(props.siteSettings, options).catch((error) => {
+      // eslint-disable-next-line no-console
+      console.error('CookieConsentCore.create failed:', error);
+    });
   }, []);
 
   return <div id={elementId} />;

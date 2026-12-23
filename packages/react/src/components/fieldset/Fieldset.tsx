@@ -1,10 +1,11 @@
-import React, { ReactElement } from 'react';
+import React, { ReactElement, useId } from 'react';
 
 import '../../styles/base.module.css';
 import styles from './Fieldset.module.scss';
 import classNames from '../../utils/classNames';
 import { Tooltip, TooltipProps } from '../tooltip';
 import { AllElementPropsWithoutRef } from '../../utils/elementTypings';
+import composeAriaDescribedBy from '../../utils/composeAriaDescribedBy';
 
 export type FieldsetProps = AllElementPropsWithoutRef<'fieldset'> & {
   /**
@@ -36,14 +37,35 @@ export const Fieldset = ({
   helperText,
   tooltip,
   children,
+  id,
+  'aria-describedby': customAriaDescribedBy,
   ...fieldSetProps
-}: FieldsetProps) => (
-  <fieldset className={classNames(styles.fieldset, border && styles.border, className)} {...fieldSetProps}>
-    <legend className={tooltip ? styles.legendWithTooltip : styles.legend}>
-      {heading}
-      {tooltip && <Tooltip {...tooltip.props} buttonClassName={styles.tooltipButton} />}
-    </legend>
-    {children}
-    {helperText && <div className={styles.helperText}>{helperText}</div>}
-  </fieldset>
-);
+}: FieldsetProps) => {
+  const generatedId = useId();
+  const fieldsetId = id || `hds-fieldset-${generatedId}`;
+  // Link the helper text so screen readers read it when the user enters the fieldset.
+  const ariaDescribedBy =
+    [customAriaDescribedBy, composeAriaDescribedBy(fieldsetId, helperText, undefined, undefined, undefined)]
+      .filter(Boolean)
+      .join(' ') || undefined;
+
+  return (
+    <fieldset
+      className={classNames(styles.fieldset, border && styles.border, className)}
+      id={id}
+      aria-describedby={ariaDescribedBy}
+      {...fieldSetProps}
+    >
+      <legend className={tooltip ? styles.legendWithTooltip : styles.legend}>
+        {heading}
+        {tooltip && <Tooltip {...tooltip.props} buttonClassName={styles.tooltipButton} />}
+      </legend>
+      {children}
+      {helperText && (
+        <div className={styles.helperText} id={`${fieldsetId}-helper`}>
+          {helperText}
+        </div>
+      )}
+    </fieldset>
+  );
+};

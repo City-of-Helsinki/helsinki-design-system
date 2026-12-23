@@ -116,7 +116,9 @@ export const DateInput = ({
   const didMount = useRef(false);
   const [inputValue, setInputValue] = useState<string>(providedValue || defaultValue || '');
   const [showPicker, setShowPicker] = useState(false);
-  const getToggleButton = (): HTMLButtonElement | null => inputRef.current?.parentNode.querySelector('button');
+  // The clear button, when there is one, comes before the button that opens the date picker
+  const getToggleButton = (): HTMLButtonElement | null =>
+    inputRef.current?.parentNode.querySelector('button[aria-haspopup="dialog"]');
   const [dateIsInvalid, setDateIsInvalid] = useState(false);
   const [dateOutsideRange, setDateOutsideRange] = useState(false);
   /**
@@ -253,6 +255,9 @@ export const DateInput = ({
     }
 
     if (value === '') {
+      // An empty field is not an invalid date, so clear the errors of the previous value
+      setDateIsInvalid(false);
+      setDateOutsideRange(false);
       return;
     }
 
@@ -281,8 +286,7 @@ export const DateInput = ({
         {...textInputProps}
         buttonIcon={disableDatePicker ? undefined : <IconCalendar />}
         buttonAriaLabel={disableDatePicker ? undefined : getOpenButtonLabel()}
-        buttonAriaControlsId="hds-date-picker"
-        buttonAriaExpanded={showPicker}
+        buttonAriaHasPopup={disableDatePicker ? undefined : 'dialog'}
         onButtonClick={disableDatePicker ? undefined : onOpenButtonClick}
         onChange={handleInputChange}
         onBlur={(e) => handleBlur(e.target.value, e)}
@@ -303,7 +307,6 @@ export const DateInput = ({
       >
         {disableDatePicker === false && showPicker && (
           <DatePicker
-            id="hds-date-picker"
             language={language}
             disableConfirmation={disableConfirmation}
             selected={selected}

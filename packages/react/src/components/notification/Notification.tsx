@@ -215,9 +215,12 @@ export const Notification = ({
   headingLevel = 2,
   link = undefined,
   ref,
+  'aria-live': ariaLive,
   ...rest
 }: NotificationProps) => {
   const isToast: boolean = position !== 'inline';
+  // Toast or invisible notifications are announced with an alert on the content
+  const hasContentAlert: boolean = isToast || invisible;
   // only allow size 'large' for inline notifications
   if (isToast && size === NotificationSize.Large) {
     // eslint-disable-next-line no-console
@@ -320,18 +323,27 @@ export const Notification = ({
           className,
         )}
         aria-label={notificationAriaLabel}
-        // Toast or invisible notifications require a role alert to ensure the screen readers will notify the content change.
-        role={isToast || invisible ? 'alert' : undefined}
+        // A role from props is not forwarded, so it cannot add a second alert that also contains the close button.
+        role={undefined}
+        aria-live={hasContentAlert ? undefined : ariaLive}
       >
         {autoClose && <AnimatedDiv style={autoCloseTransition} className={styles.autoClose} />}
-        <div className={styles.content} ref={ref}>
+        <div
+          className={styles.content}
+          ref={ref}
+          // Toast or invisible notifications require a role alert to ensure the screen readers will notify the content change.
+          // The role is set on the content only, so the close button is not announced as part of the alert.
+          role={hasContentAlert ? 'alert' : undefined}
+          // An aria-live prop (e.g. "polite") applies to the alert, which is the live region.
+          aria-live={hasContentAlert ? ariaLive : undefined}
+        >
           {label && (
             // Toast or invisible notifications do not always notice heading if role heading or aria-level is present.
             <div
               className={styles.label}
               ref={labelRef}
               {...(autofocus ? { tabIndex: -1 } : {})}
-              {...(isToast || invisible ? {} : { role: 'heading', 'aria-level': headingLevel })}
+              {...(hasContentAlert ? {} : { role: 'heading', 'aria-level': headingLevel })}
             >
               <Icon className={styles.icon} />
               <ConditionalVisuallyHidden visuallyHidden={size === NotificationSize.Small}>

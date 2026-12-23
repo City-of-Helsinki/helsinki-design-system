@@ -68,6 +68,10 @@ export type TextInputProps = MergeAndOverrideProps<
      * Whether the controlled element is expanded/visible
      */
     buttonAriaExpanded?: boolean;
+    /**
+     * The type of element the button opens, e.g. 'dialog'. Sets aria-haspopup on the button.
+     */
+    buttonAriaHasPopup?: React.AriaAttributes['aria-haspopup'];
   }
 >;
 
@@ -75,6 +79,7 @@ export const TextInput = ({
   buttonAriaLabel,
   buttonAriaControlsId,
   buttonAriaExpanded,
+  buttonAriaHasPopup,
   buttonIcon,
   children,
   className = '',
@@ -199,6 +204,7 @@ export const TextInput = ({
           )}
           {buttonIcon && onButtonClick && (
             <button
+              aria-haspopup={buttonAriaHasPopup}
               aria-label={buttonAriaLabel}
               className={styles.button}
               disabled={disabled}

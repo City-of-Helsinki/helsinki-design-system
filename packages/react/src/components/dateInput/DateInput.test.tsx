@@ -8,29 +8,6 @@ import { axe } from 'jest-axe';
 
 import { DateInput } from './DateInput';
 
-// Mock the Notification component to be able to test aria-live announcements
-jest.mock('../notification', () => {
-  // eslint-disable-next-line @typescript-eslint/no-var-requires
-  const mockReact = jest.requireActual('react');
-  return {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    Notification: (props: any) => {
-      if (props.invisible && props.notificationAriaLabel) {
-        return mockReact.createElement(
-          'div',
-          {
-            'data-testid': 'notification',
-            'aria-live': props['aria-live'] || 'polite',
-            role: 'status',
-          },
-          props.notificationAriaLabel,
-        );
-      }
-      return null;
-    },
-  };
-});
-
 describe('<DateInput /> spec', () => {
   const RealDate = Date;
   const mockDate = (isoDate: string) => {
@@ -97,10 +74,9 @@ describe('<DateInput /> spec', () => {
       await userEvent.click(nextMonthButton);
     });
 
-    // Wait for and check that an aria-live notification appears with the correct language message and month/year
+    // Wait for and check that a polite alert appears with the month and year in the correct language
     await waitFor(() => {
-      const notification = screen.getByTestId('notification');
-      expect(notification).toBeInTheDocument();
+      const notification = screen.getByRole('alert');
       expect(notification).toHaveAttribute('aria-live', 'polite');
       expect(notification.textContent).toContain('February 2021');
     });
@@ -126,10 +102,9 @@ describe('<DateInput /> spec', () => {
       await userEvent.click(nextMonthButton);
     });
 
-    // Wait for and check that an aria-live notification appears with the correct language message and month/year
+    // Wait for and check that a polite alert appears with the month and year in the correct language
     await waitFor(() => {
-      const notification = screen.getByTestId('notification');
-      expect(notification).toBeInTheDocument();
+      const notification = screen.getByRole('alert');
       expect(notification).toHaveAttribute('aria-live', 'polite');
       expect(notification.textContent).toContain('helmikuu 2021');
     });
@@ -155,10 +130,9 @@ describe('<DateInput /> spec', () => {
       await userEvent.click(nextMonthButton);
     });
 
-    // Wait for and check that an aria-live notification appears with the correct language message and month/year
+    // Wait for and check that a polite alert appears with the month and year in the correct language
     await waitFor(() => {
-      const notification = screen.getByTestId('notification');
-      expect(notification).toBeInTheDocument();
+      const notification = screen.getByRole('alert');
       expect(notification).toHaveAttribute('aria-live', 'polite');
       expect(notification.textContent).toContain('februari 2021');
     });
@@ -212,5 +186,145 @@ describe('<DateInput /> spec', () => {
     fireEvent.change(input, { target: { value: '1.1' } });
     fireEvent.keyDown(input, { key: 'Enter' });
     expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['an invalid date', '32.1.2021', 'Invalid date or date format'],
+    ['a date outside the allowed range', '1.1.2020', 'Date is outside the allowed range'],
+  ])('removes the error when the field is cleared after %s', (_, value, errorText) => {
+    render(<DateInput id="date" label="Choose a date" language="en" minDate={new Date(2021, 0, 1)} />);
+    const input = screen.getByRole('textbox');
+    fireEvent.change(input, { target: { value } });
+    fireEvent.blur(input);
+    expect(input).toHaveAttribute('aria-invalid', 'true');
+    expect(screen.getByText(errorText)).toBeInTheDocument();
+
+    fireEvent.change(input, { target: { value: '' } });
+    fireEvent.blur(input);
+    expect(input).not.toHaveAttribute('aria-invalid');
+    expect(screen.queryByText(errorText)).not.toBeInTheDocument();
+  });
+
+  it('describes the open button as opening a dialog', () => {
+    render(<DateInput id="date" label="Date" />);
+    const button = screen.getByLabelText('Choose date');
+    expect(button).toHaveAttribute('aria-haspopup', 'dialog');
+    expect(button).not.toHaveAttribute('aria-expanded');
+    expect(button).not.toHaveAttribute('aria-controls');
+  });
+
+  it('renders the date picker as a modal dialog', async () => {
+    render(<DateInput id="date" label="Date" />);
+    await act(async () => {
+      await userEvent.click(screen.getByLabelText('Choose date'));
+    });
+    expect(screen.getByRole('dialog')).toHaveAttribute('aria-modal', 'true');
+  });
+
+  it('renders every day as a button and the days that cannot be chosen as disabled buttons', async () => {
+    const { container } = render(<DateInput id="date" label="Date" minDate={new Date(2021, 0, 10)} />);
+    await act(async () => {
+      await userEvent.click(screen.getByLabelText('Choose date'));
+    });
+    const days = Array.from(container.querySelectorAll('[data-date]'));
+    expect(days.length).toBeGreaterThan(0);
+    days.forEach((day) => {
+      expect(day.tagName).toBe('BUTTON');
+      expect(day).toHaveAttribute('type', 'button');
+      expect(day).not.toHaveAttribute('aria-disabled');
+    });
+    expect(container.querySelector('[data-date="2021-01-09"]')).toBeDisabled();
+    expect(container.querySelector('[data-date="2021-01-10"]')).toBeEnabled();
+  });
+
+  it('moves focus to today when the date picker opens and no date is selected', async () => {
+    const { container } = render(<DateInput id="date" label="Date" />);
+    await act(async () => {
+      await userEvent.click(screen.getByLabelText('Choose date'));
+    });
+    await waitFor(() => {
+      expect(container.querySelector('[data-date="2021-01-17"]')).toHaveFocus();
+    });
+  });
+
+  it('moves focus to the first date that can be chosen when the date picker opens and today cannot be chosen', async () => {
+    const { container } = render(<DateInput id="date" label="Date" minDate={new Date(2021, 0, 20)} />);
+    await act(async () => {
+      await userEvent.click(screen.getByLabelText('Choose date'));
+    });
+    await waitFor(() => {
+      expect(container.querySelector('[data-date="2021-01-20"]')).toHaveFocus();
+    });
+  });
+
+  it('moves focus to the selected date when the date picker opens', async () => {
+    const { container } = render(<DateInput id="date" label="Date" value="20.1.2021" onChange={() => null} />);
+    await act(async () => {
+      await userEvent.click(screen.getByLabelText('Choose date'));
+    });
+    await waitFor(() => {
+      expect(container.querySelector('[data-date="2021-01-20"]')).toHaveFocus();
+    });
+  });
+
+  it('closes the date picker and returns focus to the open button when Escape is pressed', async () => {
+    const { container } = render(<DateInput id="date" label="Date" />);
+    const openButton = screen.getByLabelText('Choose date');
+    await act(async () => {
+      await userEvent.click(openButton);
+    });
+    await waitFor(() => {
+      expect(container.querySelector('[data-date="2021-01-17"]')).toHaveFocus();
+    });
+    await act(async () => {
+      await userEvent.keyboard('{Escape}');
+    });
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(openButton).toHaveFocus();
+  });
+
+  it('returns focus to the open button, not to the clear button, when the date picker closes', async () => {
+    const { container } = render(<DateInput id="date" label="Date" clearButton defaultValue="20.1.2021" />);
+    const openButton = screen.getByLabelText('Choose date');
+    const openAndWaitForFocus = async () => {
+      await act(async () => {
+        await userEvent.click(openButton);
+      });
+      await waitFor(() => {
+        expect(container.querySelector('[data-date="2021-01-20"]')).toHaveFocus();
+      });
+    };
+
+    await openAndWaitForFocus();
+    await act(async () => {
+      await userEvent.keyboard('{Escape}');
+    });
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(openButton).toHaveFocus();
+
+    await openAndWaitForFocus();
+    await act(async () => {
+      await userEvent.click(screen.getByTestId('selectButton'));
+    });
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(openButton).toHaveFocus();
+  });
+
+  it('does not let Escape in the date picker reach the document, so a surrounding dialog stays open', async () => {
+    const onDocumentKeyDown = jest.fn();
+    document.addEventListener('keydown', onDocumentKeyDown);
+    const { container } = render(<DateInput id="date" label="Date" />);
+    await act(async () => {
+      await userEvent.click(screen.getByLabelText('Choose date'));
+    });
+    await waitFor(() => {
+      expect(container.querySelector('[data-date="2021-01-17"]')).toHaveFocus();
+    });
+    await act(async () => {
+      await userEvent.keyboard('{Escape}');
+    });
+    document.removeEventListener('keydown', onDocumentKeyDown);
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(onDocumentKeyDown).not.toHaveBeenCalled();
   });
 });

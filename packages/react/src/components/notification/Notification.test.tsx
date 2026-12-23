@@ -44,6 +44,68 @@ describe('<Notification /> spec', () => {
     expect(asFragment()).toMatchSnapshot();
   });
 
+  it('sets role=alert on the content of a toast notification, excluding the close button', () => {
+    const { getByRole } = render(
+      <Notification label={label} position="top-right" dismissible closeButtonLabelText="Close toast">
+        {body}
+      </Notification>,
+    );
+    const alert = getByRole('alert');
+    const closeButton = getByRole('button', { name: 'Close toast' });
+    expect(alert.tagName).toBe('DIV');
+    expect(alert).toHaveTextContent(label);
+    expect(alert).toHaveTextContent(body);
+    expect(closeButton.closest('[aria-live], [role="alert"], [role="status"], [role="log"]')).toBeNull();
+  });
+
+  it('does not forward a role prop to the section of a toast notification', () => {
+    const { getByRole } = render(
+      <Notification label={label} position="top-right" dismissible closeButtonLabelText="Close toast" role="alert">
+        {body}
+      </Notification>,
+    );
+    // getByRole throws if more than one alert is found
+    const alert = getByRole('alert');
+    expect(alert.tagName).toBe('DIV');
+    expect(alert.closest('section')).not.toHaveAttribute('role');
+  });
+
+  it('sets role=alert on the content of an invisible notification', () => {
+    const { getByRole } = render(
+      <Notification label={label} invisible>
+        {body}
+      </Notification>,
+    );
+    const alert = getByRole('alert');
+    expect(alert.tagName).toBe('DIV');
+    expect(alert).toHaveTextContent(body);
+  });
+
+  it('sets an aria-live prop on the alert of an invisible notification instead of the section', () => {
+    const { getByRole } = render(
+      <Notification invisible aria-live="polite">
+        {body}
+      </Notification>,
+    );
+    const alert = getByRole('alert');
+    expect(alert).toHaveAttribute('aria-live', 'polite');
+    expect(alert.closest('section')).not.toHaveAttribute('aria-live');
+  });
+
+  it('sets an aria-live prop on the section of an inline notification', () => {
+    const { container } = render(
+      <Notification label={label} aria-live="polite">
+        {body}
+      </Notification>,
+    );
+    expect(container.querySelector('section')).toHaveAttribute('aria-live', 'polite');
+  });
+
+  it('does not set role=alert on an inline notification', () => {
+    const { queryByRole } = render(<Notification label={label}>{body}</Notification>);
+    expect(queryByRole('alert')).toBeNull();
+  });
+
   it('should not have basic accessibility issues', async () => {
     const { container } = render(<Notification label={label}>{body}</Notification>);
     const results = await axe(container);

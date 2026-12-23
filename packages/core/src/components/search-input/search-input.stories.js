@@ -13,6 +13,7 @@ export const Default = () => `
     <div class="hds-search-input__input-wrapper">
       <input
         id="example"
+        aria-describedby="example-helper"
         class="hds-search-input__input"
         type="text"
         placeholder="Placeholder"
@@ -24,8 +25,9 @@ export const Default = () => `
           class="hds-search-input__button"
         >
           <i class="hds-icon hds-icon--search hds-icon--size-s" aria-hidden="true"></i>
+        </button>
       </div>
     </div>
-    <span class="hds-search-input__helper-text">Assistive text</span>
+    <span id="example-helper" class="hds-search-input__helper-text">Assistive text</span>
   </div>
 `;
