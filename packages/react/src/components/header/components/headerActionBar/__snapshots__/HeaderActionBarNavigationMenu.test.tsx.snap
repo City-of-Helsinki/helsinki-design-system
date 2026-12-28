@@ -163,7 +163,7 @@ exports[`<HeaderActionBarNavigationMenu /> spec renders the component and menu c
                         >
                           <li>
                             <span
-                              class="isSmallScreen navigationLinkWrapper depth-1 mobileLinkWrapper"
+                              class="isSmallScreen navigationLinkWrapper dropdownItem depth-1 mobileLinkWrapper"
                             >
                               <a
                                 class="link headerLink depth-1 dropdownLink isSmallScreen"
@@ -180,7 +180,7 @@ exports[`<HeaderActionBarNavigationMenu /> spec renders the component and menu c
                               >
                                 <svg
                                   aria-hidden="true"
-                                  aria-label="angle-right"
+                                  aria-label="angle-down"
                                   class="icon small chevron"
                                   role="img"
                                   viewBox="0 0 24 24"
@@ -188,20 +188,20 @@ exports[`<HeaderActionBarNavigationMenu /> spec renders the component and menu c
                                 >
                                   <path
                                     clip-rule="evenodd"
-                                    d="M13.5 12L8.5 7L10 5.5L16.5 12L10 18.5L8.5 17L13.5 12Z"
+                                    d="M12 13.5L17 8.5L18.5 10L12 16.5L5.5 10L7 8.5L12 13.5Z"
                                     fill="currentColor"
                                     fill-rule="evenodd"
                                   />
                                 </svg>
                               </button>
                               <ul
-                                class="dropdownMenu right isSmallScreen mobileLinkDropdown"
+                                class="nestedDropdownMenu isSmallScreen mobileLinkDropdown"
                                 data-testid="dropdown-menu-0"
                                 style="display: none;"
                               >
                                 <li>
                                   <span
-                                    class="isSmallScreen navigationLinkWrapper depth-2 mobileLinkWrapper"
+                                    class="isSmallScreen navigationLinkWrapper dropdownItem depth-2 mobileLinkWrapper"
                                   >
                                     <a
                                       class="link headerLink depth-2 dropdownLink isSmallScreen"
@@ -213,7 +213,7 @@ exports[`<HeaderActionBarNavigationMenu /> spec renders the component and menu c
                                 </li>
                                 <li>
                                   <span
-                                    class="isSmallScreen navigationLinkWrapper depth-2 mobileLinkWrapper"
+                                    class="isSmallScreen navigationLinkWrapper dropdownItem depth-2 mobileLinkWrapper"
                                   >
                                     <a
                                       class="link headerLink depth-2 dropdownLink isSmallScreen"
@@ -228,7 +228,7 @@ exports[`<HeaderActionBarNavigationMenu /> spec renders the component and menu c
                           </li>
                           <li>
                             <span
-                              class="isSmallScreen navigationLinkWrapper depth-1 mobileLinkWrapper"
+                              class="isSmallScreen navigationLinkWrapper dropdownItem depth-1 mobileLinkWrapper"
                             >
                               <a
                                 class="link headerLink depth-1 dropdownLink isSmallScreen"
@@ -240,7 +240,7 @@ exports[`<HeaderActionBarNavigationMenu /> spec renders the component and menu c
                           </li>
                           <li>
                             <span
-                              class="isSmallScreen navigationLinkWrapper depth-1 mobileLinkWrapper"
+                              class="isSmallScreen navigationLinkWrapper dropdownItem depth-1 mobileLinkWrapper"
                             >
                               <a
                                 class="link headerLink depth-1 dropdownLink isSmallScreen"
@@ -257,7 +257,7 @@ exports[`<HeaderActionBarNavigationMenu /> spec renders the component and menu c
                               >
                                 <svg
                                   aria-hidden="true"
-                                  aria-label="angle-right"
+                                  aria-label="angle-down"
                                   class="icon small chevron"
                                   role="img"
                                   viewBox="0 0 24 24"
@@ -265,20 +265,20 @@ exports[`<HeaderActionBarNavigationMenu /> spec renders the component and menu c
                                 >
                                   <path
                                     clip-rule="evenodd"
-                                    d="M13.5 12L8.5 7L10 5.5L16.5 12L10 18.5L8.5 17L13.5 12Z"
+                                    d="M12 13.5L17 8.5L18.5 10L12 16.5L5.5 10L7 8.5L12 13.5Z"
                                     fill="currentColor"
                                     fill-rule="evenodd"
                                   />
                                 </svg>
                               </button>
                               <ul
-                                class="dropdownMenu right isSmallScreen mobileLinkDropdown"
+                                class="nestedDropdownMenu isSmallScreen mobileLinkDropdown"
                                 data-testid="dropdown-menu-2"
                                 style="display: none;"
                               >
                                 <li>
                                   <span
-                                    class="isSmallScreen navigationLinkWrapper depth-2 mobileLinkWrapper"
+                                    class="isSmallScreen navigationLinkWrapper dropdownItem depth-2 mobileLinkWrapper"
                                   >
                                     <a
                                       class="link headerLink depth-2 dropdownLink isSmallScreen"
@@ -290,7 +290,7 @@ exports[`<HeaderActionBarNavigationMenu /> spec renders the component and menu c
                                 </li>
                                 <li>
                                   <span
-                                    class="isSmallScreen navigationLinkWrapper depth-2 mobileLinkWrapper"
+                                    class="isSmallScreen navigationLinkWrapper dropdownItem depth-2 mobileLinkWrapper"
                                   >
                                     <a
                                       class="link headerLink depth-2 dropdownLink isSmallScreen"
@@ -302,7 +302,7 @@ exports[`<HeaderActionBarNavigationMenu /> spec renders the component and menu c
                                 </li>
                                 <li>
                                   <span
-                                    class="isSmallScreen navigationLinkWrapper depth-2 mobileLinkWrapper"
+                                    class="isSmallScreen navigationLinkWrapper dropdownItem depth-2 mobileLinkWrapper"
                                   >
                                     <a
                                       class="link headerLink depth-2 dropdownLink isSmallScreen"
@@ -362,7 +362,7 @@ exports[`<HeaderActionBarNavigationMenu /> spec renders the component and menu c
                         >
                           <li>
                             <span
-                              class="isSmallScreen navigationLinkWrapper depth-1 mobileLinkWrapper"
+                              class="isSmallScreen navigationLinkWrapper dropdownItem depth-1 mobileLinkWrapper"
                             >
                               <a
                                 class="link headerLink depth-1 dropdownLink isSmallScreen"
@@ -379,7 +379,7 @@ exports[`<HeaderActionBarNavigationMenu /> spec renders the component and menu c
                               >
                                 <svg
                                   aria-hidden="true"
-                                  aria-label="angle-right"
+                                  aria-label="angle-down"
                                   class="icon small chevron"
                                   role="img"
                                   viewBox="0 0 24 24"
@@ -387,20 +387,20 @@ exports[`<HeaderActionBarNavigationMenu /> spec renders the component and menu c
                                 >
                                   <path
                                     clip-rule="evenodd"
-                                    d="M13.5 12L8.5 7L10 5.5L16.5 12L10 18.5L8.5 17L13.5 12Z"
+                                    d="M12 13.5L17 8.5L18.5 10L12 16.5L5.5 10L7 8.5L12 13.5Z"
                                     fill="currentColor"
                                     fill-rule="evenodd"
                                   />
                                 </svg>
                               </button>
                               <ul
-                                class="dropdownMenu right isSmallScreen mobileLinkDropdown"
+                                class="nestedDropdownMenu isSmallScreen mobileLinkDropdown"
                                 data-testid="dropdown-menu-0"
                                 style="display: none;"
                               >
                                 <li>
                                   <span
-                                    class="isSmallScreen navigationLinkWrapper depth-2 mobileLinkWrapper"
+                                    class="isSmallScreen navigationLinkWrapper dropdownItem depth-2 mobileLinkWrapper"
                                   >
                                     <a
                                       class="link headerLink depth-2 dropdownLink isSmallScreen"
@@ -412,7 +412,7 @@ exports[`<HeaderActionBarNavigationMenu /> spec renders the component and menu c
                                 </li>
                                 <li>
                                   <span
-                                    class="isSmallScreen navigationLinkWrapper depth-2 mobileLinkWrapper"
+                                    class="isSmallScreen navigationLinkWrapper dropdownItem depth-2 mobileLinkWrapper"
                                   >
                                     <a
                                       class="link headerLink depth-2 dropdownLink isSmallScreen"
@@ -424,7 +424,7 @@ exports[`<HeaderActionBarNavigationMenu /> spec renders the component and menu c
                                 </li>
                                 <li>
                                   <span
-                                    class="isSmallScreen navigationLinkWrapper depth-2 mobileLinkWrapper"
+                                    class="isSmallScreen navigationLinkWrapper dropdownItem depth-2 mobileLinkWrapper"
                                   >
                                     <a
                                       class="link headerLink depth-2 dropdownLink isSmallScreen"
@@ -500,7 +500,7 @@ exports[`<HeaderActionBarNavigationMenu /> spec renders the component and menu c
                         >
                           <li>
                             <span
-                              class="isSmallScreen navigationLinkWrapper depth-1 mobileLinkWrapper"
+                              class="isSmallScreen navigationLinkWrapper dropdownItem depth-1 mobileLinkWrapper"
                             >
                               <a
                                 class="link headerLink depth-1 dropdownLink isSmallScreen"
@@ -512,7 +512,7 @@ exports[`<HeaderActionBarNavigationMenu /> spec renders the component and menu c
                           </li>
                           <li>
                             <span
-                              class="isSmallScreen navigationLinkWrapper depth-1 mobileLinkWrapper"
+                              class="isSmallScreen navigationLinkWrapper dropdownItem depth-1 mobileLinkWrapper"
                             >
                               <a
                                 class="link headerLink depth-1 dropdownLink isSmallScreen"
@@ -529,7 +529,7 @@ exports[`<HeaderActionBarNavigationMenu /> spec renders the component and menu c
                               >
                                 <svg
                                   aria-hidden="true"
-                                  aria-label="angle-right"
+                                  aria-label="angle-down"
                                   class="icon small chevron"
                                   role="img"
                                   viewBox="0 0 24 24"
@@ -537,20 +537,20 @@ exports[`<HeaderActionBarNavigationMenu /> spec renders the component and menu c
                                 >
                                   <path
                                     clip-rule="evenodd"
-                                    d="M13.5 12L8.5 7L10 5.5L16.5 12L10 18.5L8.5 17L13.5 12Z"
+                                    d="M12 13.5L17 8.5L18.5 10L12 16.5L5.5 10L7 8.5L12 13.5Z"
                                     fill="currentColor"
                                     fill-rule="evenodd"
                                   />
                                 </svg>
                               </button>
                               <ul
-                                class="dropdownMenu right isSmallScreen mobileLinkDropdown"
+                                class="nestedDropdownMenu isSmallScreen mobileLinkDropdown"
                                 data-testid="dropdown-menu-1"
                                 style="display: none;"
                               >
                                 <li>
                                   <span
-                                    class="isSmallScreen navigationLinkWrapper depth-2 mobileLinkWrapper"
+                                    class="isSmallScreen navigationLinkWrapper dropdownItem depth-2 mobileLinkWrapper"
                                   >
                                     <a
                                       class="link headerLink depth-2 dropdownLink isSmallScreen"
@@ -562,7 +562,7 @@ exports[`<HeaderActionBarNavigationMenu /> spec renders the component and menu c
                                 </li>
                                 <li>
                                   <span
-                                    class="isSmallScreen navigationLinkWrapper depth-2 mobileLinkWrapper"
+                                    class="isSmallScreen navigationLinkWrapper dropdownItem depth-2 mobileLinkWrapper"
                                   >
                                     <a
                                       class="link headerLink depth-2 dropdownLink isSmallScreen"
@@ -574,7 +574,7 @@ exports[`<HeaderActionBarNavigationMenu /> spec renders the component and menu c
                                 </li>
                                 <li>
                                   <span
-                                    class="isSmallScreen navigationLinkWrapper depth-2 mobileLinkWrapper"
+                                    class="isSmallScreen navigationLinkWrapper dropdownItem depth-2 mobileLinkWrapper"
                                   >
                                     <a
                                       class="link headerLink depth-2 dropdownLink isSmallScreen"
@@ -589,7 +589,7 @@ exports[`<HeaderActionBarNavigationMenu /> spec renders the component and menu c
                           </li>
                           <li>
                             <span
-                              class="isSmallScreen navigationLinkWrapper depth-1 mobileLinkWrapper"
+                              class="isSmallScreen navigationLinkWrapper dropdownItem depth-1 mobileLinkWrapper"
                             >
                               <a
                                 class="link headerLink depth-1 dropdownLink isSmallScreen"
@@ -606,7 +606,7 @@ exports[`<HeaderActionBarNavigationMenu /> spec renders the component and menu c
                               >
                                 <svg
                                   aria-hidden="true"
-                                  aria-label="angle-right"
+                                  aria-label="angle-down"
                                   class="icon small chevron"
                                   role="img"
                                   viewBox="0 0 24 24"
@@ -614,20 +614,20 @@ exports[`<HeaderActionBarNavigationMenu /> spec renders the component and menu c
                                 >
                                   <path
                                     clip-rule="evenodd"
-                                    d="M13.5 12L8.5 7L10 5.5L16.5 12L10 18.5L8.5 17L13.5 12Z"
+                                    d="M12 13.5L17 8.5L18.5 10L12 16.5L5.5 10L7 8.5L12 13.5Z"
                                     fill="currentColor"
                                     fill-rule="evenodd"
                                   />
                                 </svg>
                               </button>
                               <ul
-                                class="dropdownMenu right isSmallScreen mobileLinkDropdown"
+                                class="nestedDropdownMenu isSmallScreen mobileLinkDropdown"
                                 data-testid="dropdown-menu-2"
                                 style="display: none;"
                               >
                                 <li>
                                   <span
-                                    class="isSmallScreen navigationLinkWrapper depth-2 mobileLinkWrapper"
+                                    class="isSmallScreen navigationLinkWrapper dropdownItem depth-2 mobileLinkWrapper"
                                   >
                                     <a
                                       class="link headerLink depth-2 dropdownLink isSmallScreen"
@@ -639,7 +639,7 @@ exports[`<HeaderActionBarNavigationMenu /> spec renders the component and menu c
                                 </li>
                                 <li>
                                   <span
-                                    class="isSmallScreen navigationLinkWrapper depth-2 mobileLinkWrapper"
+                                    class="isSmallScreen navigationLinkWrapper dropdownItem depth-2 mobileLinkWrapper"
                                   >
                                     <a
                                       class="link headerLink depth-2 dropdownLink isSmallScreen"
@@ -651,7 +651,7 @@ exports[`<HeaderActionBarNavigationMenu /> spec renders the component and menu c
                                 </li>
                                 <li>
                                   <span
-                                    class="isSmallScreen navigationLinkWrapper depth-2 mobileLinkWrapper"
+                                    class="isSmallScreen navigationLinkWrapper dropdownItem depth-2 mobileLinkWrapper"
                                   >
                                     <a
                                       class="link headerLink depth-2 dropdownLink isSmallScreen"

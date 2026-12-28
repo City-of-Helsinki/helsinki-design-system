@@ -39,6 +39,11 @@
   --nav-link-dropdown-background-color: var(--color-white);
   --nav-button-background-color: var(--color-black-5);
   --nav-button-hover-background-color: var(--color-black-5);
+
+  // These follow the other navigation colors by default, so that existing custom themes keep their contrast
+  --nav-button-open-background-color: var(--nav-link-font-color);
+  --nav-button-open-icon-color: var(--nav-link-dropdown-background-color);
+  --nav-link-nested-dropdown-background-color: var(--nav-button-background-color);
   --nav-search-color: var(--header-color);
   --nav-mobile-menu-background-color: var(--color-white);
   --nav-mobile-menu-bottom-background-color: var(--color-silver-light);

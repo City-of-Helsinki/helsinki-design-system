@@ -51,6 +51,21 @@
   }
 }
 
+// A row inside a dropdown: the link and the toggle button are side by side and a nested dropdown is below them.
+.dropdownItem {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  height: auto;
+
+  > .headerLink {
+    justify-self: start;
+  }
+
+  > ul {
+    grid-column: 1 / -1;
+  }
+}
+
 .headerLink.isSmallScreen {
   align-self: center;
   border: none;

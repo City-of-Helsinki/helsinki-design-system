@@ -21,17 +21,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 #### Added
 
-- [Component] What is added?
+- [Header] New theme variables `--nav-button-open-background-color`, `--nav-button-open-icon-color` and `--nav-link-nested-dropdown-background-color` for the open dropdown button and the third level of the navigation menu. By default they follow the existing navigation colors.
 
 #### Changed
 
 Changes that are not related to specific components
 
-- [Component] What has been changed
+- [Header] The third level of the navigation menu expands inside the dropdown instead of opening on its left or right side. It stays open until the user closes it, opens another third level menu or leaves the dropdown.
+- [Header] When the current page is on the third level of the navigation menu, that level is already expanded when the dropdown is opened.
+- [Header] The navigation menu dropdowns have dividers between the links, and the button of an open dropdown has inverted colors.
 
 #### Fixed
 
-- [Component] What bugs/typos are fixed?
+- [Header] Links in an open navigation menu dropdown keep keyboard focus when the header is rendered again, for example when the current page changes.
+- [Header] Navigation menu dropdowns remove their window resize listener when they are closed.
 
 ### Core
 
@@ -67,7 +70,7 @@ Changes that are not related to specific components
 
 Changes that are not related to specific components
 
-- [Component] What has been changed
+- [Header] The usage, accessibility and customisation pages describe how the third level of the navigation menu works and its theme variables.
 
 #### Fixed
 

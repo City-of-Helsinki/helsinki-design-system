@@ -2,16 +2,12 @@ import React, { cloneElement, isValidElement, useRef, useState } from 'react';
 
 import '../../../../../styles/base.module.css';
 import styles from './HeaderLinkDropdown.module.scss';
-import { IconAngleDown, IconAngleLeft, IconAngleRight } from '../../../../../icons';
+import { IconAngleDown } from '../../../../../icons';
 import { useHeaderContext } from '../../../HeaderContext';
 import classNames from '../../../../../utils/classNames';
 import { getChildElementsEvenIfContainersInbetween } from '../../../../../utils/getChildren';
 import useIsomorphicLayoutEffect from '../../../../../hooks/useIsomorphicLayoutEffect';
 
-export enum DropdownMenuPosition {
-  Left = 'left',
-  Right = 'right',
-}
 export type NavigationLinkDropdownProps = React.PropsWithChildren<{
   /**
    * Ref for the dropdown toggle button.
@@ -30,11 +26,6 @@ export type NavigationLinkDropdownProps = React.PropsWithChildren<{
    * Additional class names for the dropdown button.
    */
   dropdownButtonClassName?: string;
-  /**
-   * Direction for dropdown position.
-   * @default DropdownMenuPosition.Right
-   */
-  position?: DropdownMenuPosition;
   /**
    * Element index given by parent mapping.
    * @internal
@@ -59,9 +50,17 @@ export type NavigationLinkDropdownProps = React.PropsWithChildren<{
   depth: number;
 }>;
 
+type DropdownLinkProps = { active?: boolean; dropdownLinks?: React.ReactNode[] };
+
+const hasActiveDropdownLink = (link: React.ReactNode): boolean => {
+  if (!isValidElement<DropdownLinkProps>(link)) return false;
+  return getChildElementsEvenIfContainersInbetween(link.props.dropdownLinks).some(
+    (child) => (isValidElement<DropdownLinkProps>(child) && !!child.props.active) || hasActiveDropdownLink(child),
+  );
+};
+
 export const HeaderLinkDropdown = ({
   children,
-  position = DropdownMenuPosition.Right,
   className,
   index,
   open,
@@ -79,13 +78,20 @@ export const HeaderLinkDropdown = ({
 
   const ref = useRef<HTMLUListElement>(null);
 
+  const childElements = getChildElementsEvenIfContainersInbetween(children);
+
   const chevronClassName = open ? classNames(styles.chevron, styles.chevronOpen) : styles.chevron;
   const isFirstLevelDropdown = depth === 1;
   const depthClassName = styles[`depth-${depth - 1}`];
-  const dropdownDirectionClass = position ? classNames(styles.dropdownMenu, styles[position]) : styles.dropdownMenu;
+  // The first level opens on top of the page. Deeper levels expand inside it.
+  const menuClassName = isFirstLevelDropdown ? styles.dropdownMenu : styles.nestedDropdownMenu;
 
   const handleMenuButtonClick = (e) => {
     e.preventDefault();
+    if (!open) {
+      // Show the current page right away, if it is in one of the nested dropdowns
+      setOpenSubNavIndex(childElements.findIndex(hasActiveDropdownLink));
+    }
     setOpen(!open);
   };
 
@@ -94,14 +100,6 @@ export const HeaderLinkDropdown = ({
   const getDefaultButtonAriaLabel = () => {
     if (open) return closeDropdownAriaButtonLabel || defaultCloseDropdownAriaLabel;
     return openDropdownAriaButtonLabel || defaultOpenDropdownAriaLabel;
-  };
-
-  const childElements = getChildElementsEvenIfContainersInbetween(children);
-
-  const renderIcon = () => {
-    if (depth > 1 && position === DropdownMenuPosition.Right) return <IconAngleRight className={chevronClassName} />;
-    if (depth > 1 && position === DropdownMenuPosition.Left) return <IconAngleLeft className={chevronClassName} />;
-    return <IconAngleDown className={chevronClassName} />;
   };
 
   useIsomorphicLayoutEffect(() => {
@@ -116,17 +114,18 @@ export const HeaderLinkDropdown = ({
         }
       }
     };
+    const handleResize = () => setPosition(ref.current);
 
     if (isFirstLevelDropdown) {
       setPosition(ref.current);
 
       if (open) {
-        window.addEventListener('resize', () => setPosition(ref.current));
+        window.addEventListener('resize', handleResize);
       }
     }
 
     return () => {
-      window.removeEventListener('resize', () => setPosition(ref.current));
+      window.removeEventListener('resize', handleResize);
 
       setDropdownPosition({ left: 0 });
     };
@@ -137,17 +136,23 @@ export const HeaderLinkDropdown = ({
       <button
         ref={buttonRef}
         type="button"
-        className={classNames(styles.button, { isSmallScreen }, depthClassName, dropdownButtonClassName)}
+        className={classNames(
+          styles.button,
+          open && styles.buttonOpen,
+          { isSmallScreen },
+          depthClassName,
+          dropdownButtonClassName,
+        )}
         onClick={handleMenuButtonClick}
         data-testid={`dropdown-button-${index}`}
         aria-label={getDefaultButtonAriaLabel()}
         aria-expanded={open}
       >
-        {renderIcon()}
+        <IconAngleDown className={chevronClassName} />
       </button>
       <ul
         style={isFirstLevelDropdown ? dropdownPosition : {}}
-        className={classNames(dropdownDirectionClass, { isSmallScreen }, className)}
+        className={classNames(menuClassName, { isSmallScreen }, className)}
         {...(!open && { style: { display: 'none' } })}
         data-testid={`dropdown-menu-${index}`}
         ref={ref}
