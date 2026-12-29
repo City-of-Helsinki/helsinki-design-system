@@ -83,6 +83,11 @@ button.button {
     padding: 0;
     position: relative;
 
+    // Rows without a toggle button
+    &:last-child {
+      margin-right: var(--spacing-m);
+    }
+
     &:focus {
       border: 0;
     }
@@ -121,4 +126,9 @@ button.button {
   --dropdown-link-indent: calc(var(--spacing-m) + var(--spacing-s));
 
   background-color: var(--nav-link-nested-dropdown-background-color);
+
+  // The third level does not make the dropdown wider, so a long word would overflow it
+  .dropdownLink.dropdownLink {
+    overflow-wrap: anywhere;
+  }
 }

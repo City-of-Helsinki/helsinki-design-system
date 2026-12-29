@@ -80,4 +80,35 @@ test.describe(`Testing ${storybook} Header navigation dropdowns`, () => {
     expect(Math.abs(dropdownRight - (button.x + button.width))).toBeLessThanOrEqual(1);
     expect(dropdownRight).toBeLessThanOrEqual(page.viewportSize().width);
   });
+
+  test('Navigation third level is readable with dark buttons in a custom theme', async ({ page }) => {
+    await gotoStorybookUrlByName(page, 'With Full Features', componentName, storybook);
+    await page.addStyleTag({
+      content: `header {
+        --nav-button-background-color: var(--color-black-80) !important;
+        --nav-drop-down-icon-color: var(--color-white) !important;
+      }`,
+    });
+    await getDropdownButton(page, 'Yritykset ja työ').click();
+    await getDropdownButton(page, 'Työnantajat').click();
+    await expect(getLink(page, 'Yrittäjät')).toBeVisible();
+    // Includes the color contrast. Axe does not report text that has exactly the same color as its background,
+    // so the button color above differs a little from the link color.
+    await scanAccessibility(page, page.locator('header').first());
+  });
+
+  test('Navigation third level long word stays inside the dropdown', async ({ page }) => {
+    await gotoStorybookUrlByName(page, 'With Full Features', componentName, storybook);
+    await getDropdownButton(page, 'Yritykset ja työ').click();
+    const dropdown = getNavigation(page).locator('li > span ul:visible').first();
+    const link = getLink(page, 'Yrittäjät');
+    await link.evaluate((element) => {
+      element.textContent = 'Lentokonesuihkuturbiinimoottoriapumekaanikkoaliupseerioppilas';
+    });
+    await getDropdownButton(page, 'Työnantajat').click();
+    await expect(getLink(page, 'Yritykset')).toBeVisible();
+    const linkBox = await getNavigation(page).getByText('Lentokonesuihkuturbiini').boundingBox();
+    const dropdownBox = await dropdown.boundingBox();
+    expect(linkBox.x + linkBox.width).toBeLessThanOrEqual(dropdownBox.x + dropdownBox.width);
+  });
 });
