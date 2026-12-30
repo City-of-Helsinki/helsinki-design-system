@@ -45,23 +45,42 @@ button.button {
   display: none;
 }
 
-.dropdownMenu {
-  background-color: var(--nav-link-dropdown-background-color);
-  border: 1px solid var(--nav-border-color);
+.dropdownMenu,
+.nestedDropdownMenu {
   box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
   list-style: none;
-  min-width: 280px;
+  margin: 0;
   padding: 0;
+}
+
+.dropdownMenu {
+  // Each row is 48px high: a divider, the link and the space around it
+  --dropdown-divider-width: 1px;
+  --dropdown-row-padding: calc(var(--spacing-xs) - var(--dropdown-divider-width) / 2);
+  --dropdown-link-indent: var(--spacing-m);
+
+  background-color: var(--nav-link-dropdown-background-color);
+  border: var(--dropdown-divider-width) solid var(--nav-border-color);
+  min-width: 290px;
   position: absolute;
   top: 100%;
   z-index: calc(var(--header-z-index) + 1);
 
+  > li + li,
+  .nestedDropdownMenu > li {
+    border-top: var(--dropdown-divider-width) solid var(--nav-border-color);
+  }
+
   .dropdownLink {
     font-size: var(--fontsize-body-m);
-    margin: var(--spacing-xs) var(--spacing-m) var(--spacing-xs) var(--header-margin);
+    margin: var(--dropdown-row-padding) 0 var(--dropdown-row-padding) var(--dropdown-link-indent);
     padding: 0;
+    position: relative;
+
+    // Rows without a toggle button
+    &:last-child {
+      margin-right: var(--spacing-m);
+    }
 
     &:focus {
       border: 0;
@@ -72,40 +91,38 @@ button.button {
       outline-offset: var(--header-focus-outline-width);
     }
 
+    // Marks the current and the hovered link on the left edge of the row
     &:before {
-      bottom: 0;
+      bottom: calc(-1 * var(--dropdown-row-padding));
       content: '';
-      height: 100%;
-      left: 0;
-      margin: 0;
+      left: calc(-1 * var(--dropdown-link-indent));
       position: absolute;
+      top: calc(-1 * var(--dropdown-row-padding));
       width: 0;
     }
 
     &:hover:before {
-      border-left: 4px solid var(--color-black);
+      border-left: 4px solid var(--nav-link-hover-color);
       transition: border-left 100ms ease-in;
     }
   }
 
   .activeLink:before {
-    border-left: 4px solid var(--color-black);
-    padding-left: var(--spacing-xs);
+    border-left: 4px solid var(--nav-link-hover-color);
   }
 
   .button {
-    margin: 0 var(--spacing-xs) 0 var(--spacing-s);
+    margin: 0 var(--spacing-m) 0 var(--spacing-s);
   }
 }
 
-.left {
-  left: auto;
-  right: calc(100%);
-  top: -1px;
-}
+.nestedDropdownMenu {
+  --dropdown-link-indent: calc(var(--spacing-m) + var(--spacing-s));
 
-.right {
-  left: calc(100%);
-  right: auto;
-  top: -1px;
+  background-color: var(--nav-link-nested-dropdown-background-color);
+
+  // The third level does not make the dropdown wider, so a long word would overflow it
+  .dropdownLink.dropdownLink {
+    overflow-wrap: anywhere;
+  }
 }

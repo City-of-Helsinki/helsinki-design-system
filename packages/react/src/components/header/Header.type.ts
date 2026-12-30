@@ -17,6 +17,7 @@ export interface HeaderCustomTheme {
   '--nav-link-hover-color'?: string;
   '--nav-button-background-color'?: string;
   '--nav-link-dropdown-background-color'?: string;
+  '--nav-link-nested-dropdown-background-color'?: string;
   '--nav-button-hover-background-color'?: string;
   '--nav-drop-down-icon-color'?: string;
   '--universal-bar-background-color'?: string;
