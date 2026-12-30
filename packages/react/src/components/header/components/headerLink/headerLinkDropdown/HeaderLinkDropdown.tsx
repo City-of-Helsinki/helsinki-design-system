@@ -136,13 +136,7 @@ export const HeaderLinkDropdown = ({
       <button
         ref={buttonRef}
         type="button"
-        className={classNames(
-          styles.button,
-          open && styles.buttonOpen,
-          { isSmallScreen },
-          depthClassName,
-          dropdownButtonClassName,
-        )}
+        className={classNames(styles.button, { isSmallScreen }, depthClassName, dropdownButtonClassName)}
         onClick={handleMenuButtonClick}
         data-testid={`dropdown-button-${index}`}
         aria-label={getDefaultButtonAriaLabel()}

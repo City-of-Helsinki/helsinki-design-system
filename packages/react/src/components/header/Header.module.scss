@@ -40,9 +40,7 @@
   --nav-button-background-color: var(--color-black-5);
   --nav-button-hover-background-color: var(--color-black-5);
 
-  // These follow the other navigation colors by default, so that existing custom themes keep their contrast
-  --nav-button-open-background-color: var(--nav-link-font-color);
-  --nav-button-open-icon-color: var(--nav-link-dropdown-background-color);
+  // Follows the other navigation colors by default, so that existing custom themes keep their contrast
   --nav-link-nested-dropdown-background-color: color-mix(
     in srgb,
     var(--nav-link-font-color) 6%,

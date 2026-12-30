@@ -27,12 +27,6 @@ button.button {
     cursor: pointer;
   }
 
-  &.buttonOpen,
-  &.buttonOpen:hover {
-    background-color: var(--nav-button-open-background-color);
-    color: var(--nav-button-open-icon-color);
-  }
-
   &:focus-visible {
     outline: 3px solid var(--header-focus-outline-color);
     outline-offset: var(--header-focus-outline-width);
