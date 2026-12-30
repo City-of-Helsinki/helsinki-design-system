@@ -879,7 +879,7 @@ importers:
         version: 8.1.2(stylelint@17.16.0(supports-color@8.1.1)(typescript@5.9.3))
       tar:
         specifier: ^8.0.2
-        version: 8.0.5
+        version: 8.2.3
 
 packages:
 
@@ -11857,8 +11857,8 @@ packages:
     resolution: {integrity: sha512-ujeqbceABgwMZxEJnk2HDY2DlnUZ+9oEcb1KzTVfYHio0UE6dG71n60d8D2I4qNvleWrrXpmjpt7vZeF1LnMZQ==}
     engines: {node: '>=6'}
 
-  tar@8.0.5:
-    resolution: {integrity: sha512-iYroSHv/iVs5Bfy7uXCZVTye64oecqEETP3jvxksDcJlf8E3hreHYyhT+Qu7b+JgniditLaQbk4ZujNAnPEX9w==}
+  tar@8.2.3:
+    resolution: {integrity: sha512-we+Kl9CewW7UKfWyucbG0RaTM19pAroyV7nb1+/nW39rv04rj3Re08IAdsSACxGDbQLWbwTDuToWT0nWVJHBeQ==}
     engines: {node: '>=22'}
 
   terser-webpack-plugin@5.6.1:
@@ -22353,7 +22353,7 @@ snapshots:
       slash: 3.0.0
       ssri: 12.0.0
       string-width: 4.2.3
-      tar: 8.0.5
+      tar: 8.2.3
       through: 2.3.8
       tinyglobby: 0.2.12
       typescript: 5.9.3
@@ -23443,7 +23443,7 @@ snapshots:
       nopt: 9.0.0
       proc-log: 6.1.0
       semver: 7.8.5
-      tar: 8.0.5
+      tar: 8.2.3
       tinyglobby: 0.2.17
       undici: 6.29.1
       which: 6.0.1
@@ -23960,7 +23960,7 @@ snapshots:
       proc-log: 6.1.0
       sigstore: 4.1.1(supports-color@7.2.0)
       ssri: 13.0.1
-      tar: 8.0.5
+      tar: 8.2.3
     transitivePeerDependencies:
       - supports-color
 
@@ -26346,7 +26346,7 @@ snapshots:
       inherits: 2.0.4
       readable-stream: 3.6.2
 
-  tar@8.0.5: {}
+  tar@8.2.3: {}
 
   terser-webpack-plugin@5.6.1(@swc/core@1.15.43(@swc/helpers@0.5.23))(clean-css@5.3.3)(cssnano@5.1.15(postcss@8.5.34))(csso@4.2.0)(esbuild@0.28.1)(html-minifier-terser@6.1.0)(postcss@8.5.34)(uglify-js@3.19.3)(webpack@5.108.4(@swc/core@1.15.43(@swc/helpers@0.5.23))(clean-css@5.3.3)(cssnano@5.1.15(postcss@8.5.34))(csso@4.2.0)(esbuild@0.28.1)(html-minifier-terser@6.1.0)(postcss@8.5.34)(uglify-js@3.19.3)):
     dependencies:
