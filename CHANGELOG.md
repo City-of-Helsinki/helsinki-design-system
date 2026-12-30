@@ -31,7 +31,7 @@ Changes that are not related to specific components
 
 #### Fixed
 
-- [Component] What bugs/typos are fixed?
+- [Link] An external link no longer gets a generated `aria-label`, which replaced the link text and hid the new-tab text from screen readers. Instead, the external link icon has the `openInExternalDomainAriaLabel` text as its `aria-label`, so screen readers read the whole link text and then the icon. An `aria-label` given to an external link is used as is, without the external-site text.
 
 ### Core
 

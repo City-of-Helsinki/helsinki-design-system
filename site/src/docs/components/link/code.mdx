@@ -222,14 +222,14 @@ Note! You can find the full list of properties in the <Link openInNewTab openInN
 
 | Property                        | Description                                                                    | Values              | Default value |
 | ------------------------------- | ------------------------------------------------------------------------------ | ------------------- | ------------- |
-| `aria-label`                    | Applied to the anchor when provided. For external links the component composes the accessible name (e.g. appends external-domain text); for internal links the value is used as-is. | `string`            | -             |
+| `aria-label`                    | Applied to the anchor when provided. It replaces the whole link content for screen readers, including the new-tab text and the label of the external link icon. | `string`            | -             |
 | `external`                      | If set to true, the link is marked as external (points outside of the domain). Will override the `iconEnd` if it is given. | `boolean`           | false         |
 | `href`                          | Hypertext reference of the link.                                               | `string`            | -             |
 | `iconEnd`                       | An icon or element placed on the end side of the link text. Will not display if the link given the `external` prop.  | `ReactNode`         | -             |
 | `iconStart`                     | An icon placed on the start side of the link.                                  | `ReactNode`         | -             |
-| `openInExternalDomainAriaLabel` | Aria-label which is read if the link is external.                              | `string`            | -             |
+| `openInExternalDomainAriaLabel` | Aria-label of the external link icon. Screen readers read it after the link text (default: 'Siirtyy toiseen sivustoon.'). | `string`            | -             |
 | `openInNewTab`                  | If set to true, the link opens in a new tab.                                   | `boolean`           | false         |
-| `openInNewTabLabel`             | Visible label appended when the link opens in a new tab (default: '(avautuu uudessa välilehdessä)'). This text is shown in the link but is not added to the aria-label. | `string`            | -             |
+| `openInNewTabLabel`             | Visible label appended when the link opens in a new tab (default: '(avautuu uudessa välilehdessä)'). | `string`            | -             |
 | `size`                          | Controls the size of the link. If unset, inherits from parent.                 | `LinkSize` or (`"small"`, `"medium"`, `"large"`) | - |
 | `useButtonStyles`               | Change the appearance to button.                                               | `boolean`           | false         |
 

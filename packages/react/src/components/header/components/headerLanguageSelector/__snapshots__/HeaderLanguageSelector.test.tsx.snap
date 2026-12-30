@@ -110,18 +110,16 @@ exports[`<Header.LanguageSelector /> spec renders the consumer component correct
                   Dropdown heading
                 </h4>
                 <a
-                  aria-label="Selkosuomi. Siirtyy toiseen sivustoon."
                   class="link hasIconEnd"
                   href="www.example.com"
                 >
                   Selkosuomi
                   <div
-                    aria-hidden="true"
                     style="display: contents;"
                   >
                     <svg
-                      aria-hidden="true"
-                      aria-label="link-external"
+                      aria-hidden="false"
+                      aria-label="Siirtyy toiseen sivustoon."
                       class="icon small"
                       role="img"
                       viewBox="0 0 24 24"
@@ -290,18 +288,16 @@ exports[`<Header.LanguageSelector /> spec renders the consumer component with pr
                         Dropdown heading
                       </h4>
                       <a
-                        aria-label="Selkosuomi. Siirtyy toiseen sivustoon."
                         class="link hasIconEnd"
                         href="www.example.com"
                       >
                         Selkosuomi
                         <div
-                          aria-hidden="true"
                           style="display: contents;"
                         >
                           <svg
-                            aria-hidden="true"
-                            aria-label="link-external"
+                            aria-hidden="false"
+                            aria-label="Siirtyy toiseen sivustoon."
                             class="icon small"
                             role="img"
                             viewBox="0 0 24 24"

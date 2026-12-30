@@ -4,7 +4,6 @@ import '../../styles/base.module.css';
 import styles from './Link.module.scss';
 import { IconLinkExternal } from '../../icons';
 import classNames from '../../utils/classNames';
-import { getPlainTextContent } from '../../utils/getPlainTextContent';
 import { AllElementPropsWithRef, MergeAndOverrideProps } from '../../utils/elementTypings';
 
 export enum LinkSize {
@@ -49,7 +48,7 @@ export type LinkProps = MergeAndOverrideProps<
      */
     openInNewTabLabel?: string;
     /**
-     * The aria-label for opening link in an external domain
+     * The aria-label of the external link icon. Screen readers read it after the link text (default: 'Siirtyy toiseen sivustoon.').
      */
     openInExternalDomainAriaLabel?: string;
     /**
@@ -68,9 +67,6 @@ export type LinkProps = MergeAndOverrideProps<
 >;
 
 export const Link = ({
-  // aria-label is picked from "...rest", because it is sometimes built from props
-  // and "...rest"  would override the built one.
-  'aria-label': ariaLabel,
   children,
   className,
   disableVisitedStyles = false,
@@ -87,17 +83,6 @@ export const Link = ({
   ref,
   ...rest
 }: LinkProps) => {
-  const composeAriaLabel = () => {
-    let childrenText = ariaLabel || getPlainTextContent(children);
-    const externalText = external ? openInExternalDomainAriaLabel || 'Siirtyy toiseen sivustoon.' : '';
-
-    if (childrenText && childrenText.slice(-1) !== '.') {
-      childrenText = `${childrenText}.`;
-    }
-
-    return [childrenText, externalText].filter((text) => text).join(' ');
-  };
-
   const newTabLabel = openInNewTabLabel ?? 'avautuu uudessa välilehdessä';
 
   const renderChildren = () => {
@@ -131,15 +116,12 @@ export const Link = ({
     iconEnd || external ? styles.hasIconEnd : '',
   );
 
-  const resolvedAriaLabel = external ? composeAriaLabel() : (ariaLabel ?? undefined);
-
   return (
     <a
       className={classNames(!useButtonStyles ? linkStyles : styles.button, className)}
       href={href}
       style={style}
       {...(openInNewTab && { target: '_blank', rel: 'noopener' })}
-      {...(resolvedAriaLabel && { 'aria-label': resolvedAriaLabel })}
       ref={ref}
       {...rest}
     >
@@ -149,9 +131,17 @@ export const Link = ({
         </div>
       ) : null}
       {renderChildren()}
-      {external || iconEnd ? (
+      {external ? (
+        <div style={{ display: 'contents' }}>
+          <IconLinkExternal
+            aria-hidden={false}
+            aria-label={openInExternalDomainAriaLabel || 'Siirtyy toiseen sivustoon.'}
+          />
+        </div>
+      ) : null}
+      {!external && iconEnd ? (
         <div style={{ display: 'contents' }} aria-hidden>
-          {external ? <IconLinkExternal /> : iconEnd}
+          {iconEnd}
         </div>
       ) : null}
     </a>
