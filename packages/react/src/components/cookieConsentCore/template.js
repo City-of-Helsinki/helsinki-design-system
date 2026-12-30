@@ -102,6 +102,16 @@ export function getNotificationHtml(message, notificationAriaLabel, type = 'succ
 }
 
 /**
+ * Button theme modifier, e.g. `hds-button--theme-black`. The button styles only
+ * apply a theme through this class, so the banner's `hds-theme--*` class is not enough.
+ * @param {string} theme - The theme for the banner.
+ * @return {string} The modifier class, or an empty string when no theme is set.
+ */
+function getButtonThemeClass(theme) {
+  return theme ? `hds-button--theme-${theme}` : '';
+}
+
+/**
  * Generates the HTML for the cookie banner.
  *
  * @param {Object} translations - The translations object containing the text for the banner.
@@ -128,6 +138,8 @@ export function getCookieBannerHtml(
   if (!isBanner) {
     optionalAriaLiveElement = getAriaLiveHtml(true);
   }
+
+  const themeButtonClass = getButtonThemeClass(theme);
 
   // Get translations for the group
   const translated = getTranslationObjects(
@@ -166,7 +178,7 @@ export function getCookieBannerHtml(
 
       <button
         type="button"
-        class="hds-cc__accordion-button ${CONSTANTS.accordionButtonDetailsClass} hds-button hds-button--small hds-button--supplementary"
+        class="hds-cc__accordion-button ${CONSTANTS.accordionButtonDetailsClass} hds-button hds-button--small hds-button--supplementary ${themeButtonClass}"
         aria-controls="hds-cc-form"
         aria-expanded="false"
         aria-live="polite">
@@ -187,13 +199,13 @@ export function getCookieBannerHtml(
       </form>
       ${optionalAriaLiveElement}
       <div class="hds-cc__buttons">
-        <button type="submit" class="hds-button hds-button--secondary hds-cc__selected-cookies-button" data-approved="selected">
+        <button type="submit" class="hds-button hds-button--secondary ${themeButtonClass} hds-cc__selected-cookies-button" data-approved="selected">
         <span class="hds-button__label" ${getLangAttributes(translated.approveRequiredAndSelectedConsents)}>${translated.approveRequiredAndSelectedConsents.value}</span>
         </button>
-        <button type="submit" class="hds-button hds-button--secondary hds-cc__all-cookies-button" data-approved="all">
+        <button type="submit" class="hds-button hds-button--secondary ${themeButtonClass} hds-cc__all-cookies-button" data-approved="all">
           <span class="hds-button__label" ${getLangAttributes(translated.approveAllConsents)}>${translated.approveAllConsents.value}</span>
         </button>
-        <button type="submit" class="hds-button hds-button--secondary hds-cc__required-cookies-button" data-approved="required">
+        <button type="submit" class="hds-button hds-button--secondary ${themeButtonClass} hds-cc__required-cookies-button" data-approved="required">
           <span class="hds-button__label" ${getLangAttributes(translated.approveOnlyRequiredConsents)}>${translated.approveOnlyRequiredConsents.value}</span>
         </button>
       </div>
@@ -245,6 +257,7 @@ export function formatTimestamp(timestamp, groupId, translations, lang, directio
  * @param {boolean} groupRequired - Indicates if the group is required.
  * @param {boolean} isAccepted - Indicates if the group is accepted.
  * @param {Object} timestamp - Contains the date and time for category acceptance.
+ * @param {string} theme - The theme for the banner.
  * @return {string} The generated HTML for the cookie group.
  */
 export function getGroupHtml(
@@ -258,6 +271,7 @@ export function getGroupHtml(
   groupRequired,
   isAccepted,
   timestamp,
+  theme,
 ) {
   const required = groupRequired ? ' checked disabled' : '';
   const accepted = isAccepted ? 'checked' : '';
@@ -312,7 +326,7 @@ export function getGroupHtml(
 
               <button
                 type="button"
-                class="hds-cc__accordion-button hds-cc__accordion-button--group-details hds-button hds-button--small hds-button--supplementary"
+                class="hds-cc__accordion-button hds-cc__accordion-button--group-details hds-button hds-button--small hds-button--supplementary ${getButtonThemeClass(theme)}"
                 aria-controls="hds-cc-group-details-${groupId}"
                 aria-expanded="false"
                 aria-live="polite">
