@@ -29,7 +29,8 @@ export type NavigationLinkProps<ReactElement> = {
    */
   className?: string;
   /**
-   * Aria-label for the dropdown button to describe closing the dropdown.
+   * Aria-label for the dropdown button when the dropdown is open. Defaults to the link's label.
+   * Usually not needed, because the open state is already told by aria-expanded.
    */
   closeDropdownAriaButtonLabel?: string;
   /**
@@ -72,7 +73,8 @@ export type NavigationLinkProps<ReactElement> = {
    */
   onDropdownButtonClick?: () => void;
   /**
-   * Aria-label for the dropdown button to describe opening the dropdown.
+   * Aria-label for the dropdown button when the dropdown is closed. Defaults to the link's label.
+   * Usually not needed, because the open state is already told by aria-expanded.
    */
   openDropdownAriaButtonLabel?: string;
   /**
@@ -230,6 +232,7 @@ export const HeaderLink = <T extends React.ElementType = 'a'>({
           open={isDropdownOpen}
           setOpen={handleDropdownOpen}
           index={index}
+          label={label}
           depth={depth + 1}
           className={dropdownClassName}
           openDropdownAriaButtonLabel={openDropdownAriaButtonLabel}

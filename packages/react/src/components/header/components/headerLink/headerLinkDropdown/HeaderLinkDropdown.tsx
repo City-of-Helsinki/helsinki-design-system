@@ -19,7 +19,7 @@ export type NavigationLinkDropdownProps = React.PropsWithChildren<{
    */
   className?: string;
   /**
-   * Aria-label for the dropdown button to describe closing the dropdown.
+   * Aria-label for the dropdown button when the dropdown is open. Defaults to the label.
    */
   closeDropdownAriaButtonLabel?: string;
   /**
@@ -32,11 +32,15 @@ export type NavigationLinkDropdownProps = React.PropsWithChildren<{
    */
   index?: number;
   /**
+   * Label of the link the dropdown belongs to. Names the dropdown button.
+   */
+  label: string;
+  /**
    * Is dropdown open.
    */
   open: boolean;
   /**
-   * Aria-label for the dropdown button to describe opening the dropdown.
+   * Aria-label for the dropdown button when the dropdown is closed. Defaults to the label.
    */
   openDropdownAriaButtonLabel?: string;
   /**
@@ -63,6 +67,7 @@ export const HeaderLinkDropdown = ({
   children,
   className,
   index,
+  label,
   open,
   setOpen,
   depth = 0,
@@ -95,12 +100,8 @@ export const HeaderLinkDropdown = ({
     setOpen(!open);
   };
 
-  const defaultOpenDropdownAriaLabel = 'Avaa alasvetovalikko.';
-  const defaultCloseDropdownAriaLabel = 'Sulje alasvetovalikko.';
-  const getDefaultButtonAriaLabel = () => {
-    if (open) return closeDropdownAriaButtonLabel || defaultCloseDropdownAriaLabel;
-    return openDropdownAriaButtonLabel || defaultOpenDropdownAriaLabel;
-  };
+  // The name tells which menu the button controls. The open state is told by aria-expanded, so it is not in the name.
+  const buttonAriaLabel = (open ? closeDropdownAriaButtonLabel : openDropdownAriaButtonLabel) || label;
 
   useIsomorphicLayoutEffect(() => {
     const setPosition = (current: HTMLUListElement) => {
@@ -139,7 +140,7 @@ export const HeaderLinkDropdown = ({
         className={classNames(styles.button, { isSmallScreen }, depthClassName, dropdownButtonClassName)}
         onClick={handleMenuButtonClick}
         data-testid={`dropdown-button-${index}`}
-        aria-label={getDefaultButtonAriaLabel()}
+        aria-label={buttonAriaLabel}
         aria-expanded={open}
       >
         <IconAngleDown className={chevronClassName} />

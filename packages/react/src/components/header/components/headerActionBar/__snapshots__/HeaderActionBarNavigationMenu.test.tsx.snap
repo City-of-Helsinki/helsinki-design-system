@@ -135,7 +135,7 @@ exports[`<HeaderActionBarNavigationMenu /> spec renders the component and menu c
                         </a>
                         <button
                           aria-expanded="false"
-                          aria-label="Avaa alasvetovalikko."
+                          aria-label="TestLabel_0"
                           class="button isSmallScreen depth-0 mobileLinkDropdownButton"
                           data-testid="dropdown-button-0"
                           type="button"
@@ -173,7 +173,7 @@ exports[`<HeaderActionBarNavigationMenu /> spec renders the component and menu c
                               </a>
                               <button
                                 aria-expanded="false"
-                                aria-label="Avaa alasvetovalikko."
+                                aria-label="TestLabel_0_0"
                                 class="button isSmallScreen depth-1 mobileLinkDropdownButton"
                                 data-testid="dropdown-button-0"
                                 type="button"
@@ -250,7 +250,7 @@ exports[`<HeaderActionBarNavigationMenu /> spec renders the component and menu c
                               </a>
                               <button
                                 aria-expanded="false"
-                                aria-label="Avaa alasvetovalikko."
+                                aria-label="TestLabel_0_2"
                                 class="button isSmallScreen depth-1 mobileLinkDropdownButton"
                                 data-testid="dropdown-button-2"
                                 type="button"
@@ -334,7 +334,7 @@ exports[`<HeaderActionBarNavigationMenu /> spec renders the component and menu c
                         </a>
                         <button
                           aria-expanded="false"
-                          aria-label="Avaa alasvetovalikko."
+                          aria-label="TestLabel_1"
                           class="button isSmallScreen depth-0 mobileLinkDropdownButton"
                           data-testid="dropdown-button-1"
                           type="button"
@@ -372,7 +372,7 @@ exports[`<HeaderActionBarNavigationMenu /> spec renders the component and menu c
                               </a>
                               <button
                                 aria-expanded="false"
-                                aria-label="Avaa alasvetovalikko."
+                                aria-label="TestLabel_1_0"
                                 class="button isSmallScreen depth-1 mobileLinkDropdownButton"
                                 data-testid="dropdown-button-0"
                                 type="button"
@@ -472,7 +472,7 @@ exports[`<HeaderActionBarNavigationMenu /> spec renders the component and menu c
                         </a>
                         <button
                           aria-expanded="false"
-                          aria-label="Avaa alasvetovalikko."
+                          aria-label="TestLabel_3"
                           class="button isSmallScreen depth-0 mobileLinkDropdownButton"
                           data-testid="dropdown-button-3"
                           type="button"
@@ -522,7 +522,7 @@ exports[`<HeaderActionBarNavigationMenu /> spec renders the component and menu c
                               </a>
                               <button
                                 aria-expanded="false"
-                                aria-label="Avaa alasvetovalikko."
+                                aria-label="TestLabel_3_1"
                                 class="button isSmallScreen depth-1 mobileLinkDropdownButton"
                                 data-testid="dropdown-button-1"
                                 type="button"
@@ -599,7 +599,7 @@ exports[`<HeaderActionBarNavigationMenu /> spec renders the component and menu c
                               </a>
                               <button
                                 aria-expanded="false"
-                                aria-label="Avaa alasvetovalikko."
+                                aria-label="TestLabel_3_2"
                                 class="button isSmallScreen depth-1 mobileLinkDropdownButton"
                                 data-testid="dropdown-button-2"
                                 type="button"

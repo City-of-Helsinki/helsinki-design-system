@@ -43,6 +43,37 @@ describe('<HeaderLink /> spec', () => {
     expect(screen.getByTestId('dropdown-menu-0')).toBeVisible();
   });
 
+  it('names the dropdown buttons after their links, both when open and closed', async () => {
+    render(
+      <HeaderLink
+        href="#"
+        label="Link"
+        dropdownLinks={[<HeaderLink href="#" label="Nested" dropdownLinks={[<HeaderLink href="#" label="Deep" />]} />]}
+      />,
+      { wrapper: HeaderNavigationMenuWrapper },
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'Link', expanded: false }));
+    expect(screen.getByRole('button', { name: 'Link', expanded: true })).toBeVisible();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Nested', expanded: false }));
+    expect(screen.getByRole('button', { name: 'Nested', expanded: true })).toBeVisible();
+  });
+
+  it('uses the given aria-labels for the dropdown button', async () => {
+    render(
+      <HeaderLink
+        href="#"
+        label="Link"
+        openDropdownAriaButtonLabel="Open Link menu"
+        closeDropdownAriaButtonLabel="Close Link menu"
+        dropdownLinks={[<HeaderLink href="#" label="Nested" />]}
+      />,
+      { wrapper: HeaderNavigationMenuWrapper },
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'Open Link menu', expanded: false }));
+    expect(screen.getByRole('button', { name: 'Close Link menu', expanded: true })).toBeVisible();
+  });
+
   it('should have only one main dropdown active', async () => {
     render(
       <>

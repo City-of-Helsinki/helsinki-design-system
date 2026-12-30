@@ -30,6 +30,7 @@ Changes that are not related to specific components
 - [Header] The third level of the navigation menu expands inside the dropdown instead of opening on its left or right side. It stays open until the user closes it, opens another third level menu or leaves the dropdown.
 - [Header] When the current page is on the third level of the navigation menu, that level is already expanded when the dropdown is opened.
 - [Header] The navigation menu dropdowns have dividers between the links.
+- [Header] The navigation menu dropdown buttons are named after their link by default, instead of "Avaa alasvetovalikko." and "Sulje alasvetovalikko.". Tests that find the buttons by the old names need to be updated.
 
 #### Fixed
 

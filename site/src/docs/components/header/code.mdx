@@ -908,21 +908,21 @@ import { Header, Logo, logoFi, IconSignin } from 'hds-react';
 
 #### Properties
 
-| Property                          | Description                                                                 | Values            | Default value                                               |
-| --------------------------------- | --------------------------------------------------------------------------- | ----------------- | ----------------------------------------------------------- |
-| `active`                          | Set the link as the current page, giving it proper styles.                  | `boolean`         | -                                                           |
-| `as`                              | Element or component to use instead of Header.Link.                         | `Element`         | <InternalLink href="/components/Link">`Link`</InternalLink> |
-| `className`                       | Additional classNames to apply to the link.                                 | `string`          | -                                                           |
-| `closeDropdownAriaButtonLabel`    | Aria-label for the dropdown button to describe the closing of the dropdown. | `string`          | -                                                           |
-| `dropdownButtonClassName`         | Additional classNames to apply to the dropdown button.                      | `string`          | -                                                           |
-| `dropdownClassName`               | Additional classNames to apply to the dropdown menu.                        | `string`          | -                                                           |
-| `dropdownLinkClassName`           | Additional classNames to apply to the dropdown links.                       | `string`          | -                                                           |
-| `dropdownLinks`                   | Array of NavigationLink components to render in a dropdown.                 | `[<Header.Link>]` | -                                                           |
-| `href`                            | Hypertext Reference of the link.                                            | `string`          | -                                                           |
-| `label`                           | Label for the link.                                                         | `string`          | -                                                           |
-| `onDropdownButtonClick`           | Callback fired when the dropdown button is clicked.                         | `function`        | -                                                           |
-| `openDropdownAriaButtonLabel`     | Aria-label for the dropdown button to describe the opening of the dropdown. | `string`          | -                                                           |
-| `wrapperClassName`                | Additional classNames for the element wrapping the link.                    | `string`          | -                                                           |
+| Property                          | Description                                                                                                     | Values            | Default value                                               |
+| --------------------------------- | --------------------------------------------------------------------------------------------------------------- | ----------------- | ----------------------------------------------------------- |
+| `active`                          | Set the link as the current page, giving it proper styles.                                                      | `boolean`         | -                                                           |
+| `as`                              | Element or component to use instead of Header.Link.                                                             | `Element`         | <InternalLink href="/components/Link">`Link`</InternalLink> |
+| `className`                       | Additional classNames to apply to the link.                                                                     | `string`          | -                                                           |
+| `closeDropdownAriaButtonLabel`    | Aria-label for the dropdown button when the dropdown is open. Usually not needed, see the accessibility page.   | `string`          | Value of `label`                                            |
+| `dropdownButtonClassName`         | Additional classNames to apply to the dropdown button.                                                          | `string`          | -                                                           |
+| `dropdownClassName`               | Additional classNames to apply to the dropdown menu.                                                            | `string`          | -                                                           |
+| `dropdownLinkClassName`           | Additional classNames to apply to the dropdown links.                                                           | `string`          | -                                                           |
+| `dropdownLinks`                   | Array of NavigationLink components to render in a dropdown.                                                     | `[<Header.Link>]` | -                                                           |
+| `href`                            | Hypertext Reference of the link.                                                                                | `string`          | -                                                           |
+| `label`                           | Label for the link.                                                                                             | `string`          | -                                                           |
+| `onDropdownButtonClick`           | Callback fired when the dropdown button is clicked.                                                             | `function`        | -                                                           |
+| `openDropdownAriaButtonLabel`     | Aria-label for the dropdown button when the dropdown is closed. Usually not needed, see the accessibility page. | `string`          | Value of `label`                                            |
+| `wrapperClassName`                | Additional classNames for the element wrapping the link.                                                        | `string`          | -                                                           |
 | [Table 11:Header.Link properties] |
 
 <NativeElementPropsInfo nodeName="a" />
